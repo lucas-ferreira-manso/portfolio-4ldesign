@@ -593,7 +593,11 @@ img { display: block; max-width: 100%; }
 <div id="case-cover">
   <div class="cover-bg-shape s1"></div>
   <div class="cover-bg-shape s2"></div>
-  <img src="assets/airia/cover.jpg" alt="Omni Web App — My Tasks view" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;">
+  <div class="cover-placeholder">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="8" y="8" width="24" height="24" rx="6" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/><path d="M14 20h12M20 14v12" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="cover-placeholder-label">Project Cover Image</span>
+    <span style="font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.06em;margin-top:4px;">1440 × 720 px &nbsp;·&nbsp; 2:1</span>
+  </div>
 </div>
 
 <!-- ═══ 4. OVERVIEW ══════════════════════════════════════════ -->
@@ -611,10 +615,16 @@ img { display: block; max-width: 100%; }
 <!-- ═══ 5. IMAGE PAIR ════════════════════════════════════════ -->
 <div class="image-pair">
   <div class="img-slot img-slot-gradient-a reveal">
-    <img src="assets/airia/pair-l.jpg" alt="Chat Interface — Triple iPhone mockup" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;">
+    <div class="img-slot-inner">
+      <span class="img-label">Chat Interface</span>
+      <span class="img-dim">1440 × 960 px · 3:2</span>
+    </div>
   </div>
   <div class="img-slot img-slot-gradient-b reveal reveal-d1">
-    <img src="assets/airia/pair-r.jpg" alt="Deep Research — MacBook mockup" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;">
+    <div class="img-slot-inner">
+      <span class="img-label">Deep Research</span>
+      <span class="img-dim">1440 × 960 px · 3:2</span>
+    </div>
   </div>
 </div>
 
@@ -667,13 +677,22 @@ img { display: block; max-width: 100%; }
 <!-- ═══ 9. GALLERY ═══════════════════════════════════════════ -->
 <div id="gallery">
   <div class="gallery-slot tall gallery-slot-a reveal">
-    <img src="assets/airia/gallery-tall.jpg" alt="Full platform — MacBook and iPhone mockups" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;">
+    <div class="img-slot-inner">
+      <span class="img-label">Scheduled Tasks</span>
+      <span class="img-dim">1920 × 1600 px · 6:5</span>
+    </div>
   </div>
   <div class="gallery-slot gallery-slot-b reveal reveal-d1">
-    <img src="assets/airia/gallery-rt.jpg" alt="Mobile — Meeting View" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;">
+    <div class="img-slot-inner">
+      <span class="img-label">Mobile — Meeting View</span>
+      <span class="img-dim">960 × 800 px · 6:5</span>
+    </div>
   </div>
   <div class="gallery-slot gallery-slot-c reveal reveal-d2">
-    <img src="assets/airia/gallery-rb.jpg" alt="Onboarding Flow" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center center;">
+    <div class="img-slot-inner">
+      <span class="img-label">Onboarding Flow</span>
+      <span class="img-dim">960 × 800 px · 6:5</span>
+    </div>
   </div>
 </div>
 
