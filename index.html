@@ -1025,9 +1025,36 @@ footer {
   .contact-email-row { flex-direction: column; align-items: flex-start; gap: 8px; }
   .contact-headline { font-size: clamp(48px, 14vw, 80px); margin-bottom: 48px; }
   .testimonials-grid { grid-template-columns: 1fr; }
+  .testi-row { grid-template-columns: 1fr; gap: 32px; padding: 40px 0; }
   .footer-inner { grid-template-columns: 1fr; gap: 20px; text-align: center; }
   .footer-copy { text-align: center; }
   .about-stats { gap: 32px; }
+  .btn-nav { display: none; }
+  .nav-links { gap: 24px; }
+}
+
+@media (max-width: 480px) {
+  nav { padding: 0 16px; }
+  .container { padding: 0 16px; }
+  .nav-links { gap: 16px; }
+  #hero { padding: 90px 16px 48px; }
+  .hero-label { font-size: 9px; }
+  .hero-left h1 { font-size: clamp(44px, 14vw, 72px); }
+  .hero-right { height: 240px; }
+  #work, #services, #about, #testimonials, #contact { padding: 72px 0; }
+  .work-title, .services-title, .about-h2, .contact-headline { font-size: clamp(36px, 12vw, 60px); }
+  .project-rows { grid-template-columns: 1fr; }
+  .project-card:nth-child(1),
+  .project-card:nth-child(2),
+  .project-card:nth-child(3),
+  .project-card:nth-child(4),
+  .project-card:nth-child(5),
+  .project-card:nth-child(6),
+  .project-card:nth-child(7) { grid-column: span 1; min-height: 200px; }
+  .services-item { padding: 28px 0; }
+  .about-photo { height: 240px; }
+  .testi-row { padding: 32px 0; }
+  .testi-quote { font-size: 17px; }
 }
 </style>
 </head>
