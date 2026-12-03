@@ -588,7 +588,7 @@ img { display: block; max-width: 100%; }
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
   background: none;
   border: none;
   cursor: pointer;
@@ -598,14 +598,13 @@ img { display: block; max-width: 100%; }
 .nav-hamburger span {
   display: block;
   width: 22px;
-  height: 1.5px;
+  height: 2px;
   background: rgba(255,255,255,.85);
-  transition: all .3s ease;
+  transition: transform .35s ease;
   transform-origin: center;
 }
-.nav-hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
-.nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.nav-hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.nav-hamburger.open span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
 
 @media (max-width: 768px) {
   .nav-hamburger { display: flex; }
@@ -661,7 +660,7 @@ img { display: block; max-width: 100%; }
     <a href="./#contact" class="btn-nav">Let's Talk</a>
   </div>
   <button class="nav-hamburger" id="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
+    <span></span><span></span>
   </button>
 </nav>
 
