@@ -608,6 +608,7 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 768px) {
   .nav-hamburger { display: flex; }
+  #nav.menu-open { background: #080808 !important; border-bottom: 1px solid rgba(255,255,255,.08); }
   .btn-nav { display: none !important; }
   .nav-cta { display: none !important; }
   .nav-links {
@@ -909,15 +910,18 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
 (function(){
   var btn = document.getElementById('hamburger');
   var links = document.querySelector('.nav-links');
+  var nav = document.getElementById('nav');
   if (!btn || !links) return;
   btn.addEventListener('click', function(){
     var isOpen = btn.classList.toggle('open');
     links.classList.toggle('open', isOpen);
+    if (nav) nav.classList.toggle('menu-open', isOpen);
   });
   links.querySelectorAll('a').forEach(function(a){
     a.addEventListener('click', function(){
       btn.classList.remove('open');
       links.classList.remove('open');
+      if (nav) nav.classList.remove('menu-open');
     });
   });
 })();
