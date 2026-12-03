@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nicoya — Case Study · 4LDESIGN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark:    #080808;
+  --dark2:   #121212;
+  --light:   #EEF0F2;
+  --accent:  #0DCFBE;
+  --white:   #F5F2EF;
+  --muted:   rgba(255,255,255,.55);
+  --muted2:  rgba(255,255,255,.35);
+  --border-d: rgba(255,255,255,.08);
+  --ff-display: "Inter", system-ui, sans-serif;
+  --ff-body:    "Inter", system-ui, sans-serif;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { font-family: var(--ff-body); background: var(--dark); color: var(--white); overflow-x: hidden; cursor: none; }
+a { text-decoration: none; color: inherit; }
+img { display: block; max-width: 100%; }
+
+#cursor { position: fixed; top: 0; left: 0; width: 6px; height: 6px; background: #fff; border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); }
+#cursor-ring { position: fixed; top: 0; left: 0; width: 32px; height: 32px; border: 1px solid rgba(255,255,255,.4); border-radius: 50%; pointer-events: none; z-index: 9997; transform: translate(-50%,-50%); }
+
+#nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 80px; height: 72px; transition: background .4s ease, border-bottom .4s ease; }
+#nav.scrolled { background: rgba(8,8,8,.92); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border-d); }
+.nav-logo { display: flex; align-items: center; gap: 10px; }
+.nav-by-lucas { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.45); }
+.nav-links { display: flex; gap: 40px; list-style: none; }
+.nav-links a { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.85); transition: color .2s; }
+.nav-links a:hover { color: #fff; }
+.btn-nav { display: inline-flex; align-items: center; padding: 9px 20px; background: var(--white); color: var(--dark); font-size: 13px; font-weight: 500; border-radius: 100px; cursor: none; transition: opacity .2s; }
+.btn-nav:hover { opacity: .9; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease-out-expo), transform .8s var(--ease-out-expo); }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-d1 { transition-delay: .1s; }
+.reveal-d2 { transition-delay: .2s; }
+
+#case-entry { height: 100vh; min-height: 600px; background: var(--dark); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.entry-cross { position: absolute; font-size: 13px; font-weight: 300; color: rgba(255,255,255,.25); line-height: 1; pointer-events: none; user-select: none; }
+.entry-cross.tl { top: 80px; left: 80px; }
+.entry-cross.tr { top: 80px; right: 80px; }
+.entry-cross.bl { bottom: 80px; left: 80px; }
+.entry-cross.br { bottom: 80px; right: 80px; }
+.entry-label { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); text-align: center; margin-bottom: 20px; }
+.entry-name { font-family: var(--ff-display); font-size: clamp(72px, 11vw, 160px); font-weight: 700; letter-spacing: -.06em; line-height: .9; color: #fff; text-align: center; }
+.entry-scroll { position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.35); }
+.entry-scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,.2); animation: scrollPulse 2s ease-in-out infinite; }
+@keyframes scrollPulse { 0%,100% { opacity:.3; transform:scaleY(1); } 50% { opacity:1; transform:scaleY(.6); } }
+
+#project-header { background: var(--dark); padding: 80px 80px 0; border-top: 1px solid var(--border-d); }
+.ph-back { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 60px; transition: color .2s; cursor: none; }
+.ph-back:hover { color: rgba(255,255,255,.8); }
+.ph-back svg { transition: transform .2s; }
+.ph-back:hover svg { transform: translateX(-3px); }
+.ph-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border-d); margin-bottom: 32px; }
+.ph-name { font-family: var(--ff-display); font-size: clamp(56px, 8vw, 120px); font-weight: 700; letter-spacing: -.06em; line-height: .9; color: #fff; }
+.ph-date { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.4); white-space: nowrap; padding-bottom: 8px; }
+.ph-description { font-size: 18px; font-weight: 300; line-height: 1.65; color: rgba(255,255,255,.65); max-width: 680px; margin-bottom: 48px; }
+.ph-meta-row { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border-d); }
+.ph-meta-item { padding: 24px 0; border-right: 1px solid var(--border-d); padding-right: 32px; padding-left: 0; }
+.ph-meta-item:not(:first-child) { padding-left: 32px; }
+.ph-meta-item:last-child { border-right: none; }
+.ph-meta-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.ph-meta-val { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.75); line-height: 1.4; }
+
+#case-cover { width: 100%; height: 65vh; min-height: 440px; background: linear-gradient(135deg, #060e0c 0%, #0a1a16 30%, #0d201c 60%, #060e0c 100%); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.cover-placeholder { display: flex; flex-direction: column; align-items: center; gap: 16px; opacity: .25; }
+.cover-placeholder-label { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.6); }
+.cover-bg-shape { position: absolute; border-radius: 50%; background: rgba(13,207,190,.05); filter: blur(60px); }
+.cover-bg-shape.s1 { width: 600px; height: 600px; top: -150px; right: 150px; }
+.cover-bg-shape.s2 { width: 350px; height: 350px; bottom: -80px; left: 80px; background: rgba(13,207,190,.04); }
+.cover-bg-shape.s3 { width: 200px; height: 200px; top: 40%; left: 40%; background: rgba(13,207,190,.03); }
+
+#overview { padding: 120px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; border-bottom: 1px solid var(--border-d); }
+.overview-section-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
+.overview-statement { font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; color: #fff; }
+.overview-right { padding-top: 44px; }
+.overview-body { font-size: 17px; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,.6); }
+.overview-body + .overview-body { margin-top: 20px; }
+
+.image-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+.image-pair .img-slot { height: 480px; background: var(--dark2); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.img-slot-gradient-a { background: linear-gradient(160deg, #060e0c 0%, #0d1e18 50%, #081410 100%); }
+.img-slot-gradient-b { background: linear-gradient(200deg, #060c0a 0%, #0a1a14 50%, #060e0c 100%); }
+.img-slot-inner { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.img-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.28); }
+.img-dim { font-size: 11px; font-weight: 500; color: rgba(255,255,255,.14); letter-spacing: .06em; }
+
+.cs-section { padding: 100px 80px; border-bottom: 1px solid var(--border-d); display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; }
+.cs-section-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
+.cs-heading { font-family: var(--ff-display); font-size: clamp(28px, 3vw, 42px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; color: #fff; }
+.cs-body { font-size: 17px; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,.6); }
+.cs-body + .cs-body { margin-top: 20px; }
+.cs-list { list-style: none; margin-top: 32px; }
+.cs-list li { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 400; color: rgba(255,255,255,.65); padding: 14px 0; border-bottom: 1px solid var(--border-d); }
+.cs-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+
+#gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 400px 400px; gap: 2px; }
+.gallery-slot { background: var(--dark2); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
+.gallery-slot.tall { grid-row: span 2; }
+.gallery-slot-a { background: linear-gradient(135deg, #060e0c 0%, #0d2018 100%); }
+.gallery-slot-b { background: linear-gradient(135deg, #060c0a 0%, #0a1a12 100%); }
+.gallery-slot-c { background: linear-gradient(135deg, #060e0c 0%, #081610 100%); }
+
+#outcome { padding: 120px 80px; border-bottom: 1px solid var(--border-d); background: var(--dark2); }
+.outcome-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 32px; }
+.outcome-statement { font-family: var(--ff-display); font-size: clamp(32px, 4.5vw, 64px); font-weight: 700; letter-spacing: -.05em; line-height: 1.05; color: #fff; max-width: 900px; margin-bottom: 48px; }
+.outcome-statement em { color: var(--accent); font-style: normal; }
+.outcome-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-top: 64px; border: 1px solid var(--border-d); }
+.metric-box { padding: 36px 32px; border-right: 1px solid var(--border-d); }
+.metric-box:last-child { border-right: none; }
+.metric-num { font-family: var(--ff-display); font-size: clamp(40px, 5vw, 64px); font-weight: 700; letter-spacing: -.05em; color: var(--accent); line-height: 1; margin-bottom: 8px; }
+.metric-desc { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.45); letter-spacing: .01em; line-height: 1.4; }
+
+#next-project { padding: 120px 80px; display: flex; flex-direction: column; border-bottom: 1px solid var(--border-d); }
+.next-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.35); margin-bottom: 32px; }
+.next-link { display: flex; align-items: center; justify-content: space-between; gap: 40px; cursor: none; }
+.next-name { font-family: var(--ff-display); font-size: clamp(48px, 8vw, 120px); font-weight: 700; letter-spacing: -.06em; line-height: .9; color: rgba(255,255,255,.18); transition: color .4s var(--ease-out-expo); }
+.next-link:hover .next-name { color: #fff; }
+.next-arrow { width: 72px; height: 72px; border: 1px solid var(--border-d); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background .3s, border-color .3s, transform .3s; }
+.next-link:hover .next-arrow { background: var(--accent); border-color: var(--accent); transform: rotate(45deg); }
+.next-arrow svg { color: rgba(255,255,255,.5); transition: color .3s; }
+.next-link:hover .next-arrow svg { color: #fff; }
+
+#footer { padding: 48px 80px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-d); }
+.footer-brand { font-size: 12px; font-weight: 500; color: rgba(255,255,255,.35); letter-spacing: .06em; }
+.footer-copy { font-size: 12px; color: rgba(255,255,255,.25); }
+.footer-back-top { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.35); display: flex; align-items: center; gap: 8px; transition: color .2s; cursor: none; }
+.footer-back-top:hover { color: rgba(255,255,255,.8); }
+</style>
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<nav id="nav">
+  <a href="/" class="nav-logo">
+    <svg width="81" height="14" viewBox="0 0 81 14" fill="none"><text x="0" y="12" font-family="Inter,sans-serif" font-weight="700" font-size="13" letter-spacing=".06em" fill="white">4LDESIGN</text></svg>
+    <span class="nav-by-lucas">by Lucas</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/#about">About</a></li>
+    <li><a href="/#contact">Contact</a></li>
+  </ul>
+  <a href="/#contact" class="btn-nav">Let's Talk</a>
+</nav>
+
+<!-- ═══ 1. ENTRY ══════════════════════════════════════════════ -->
+<section id="case-entry">
+  <span class="entry-cross tl">+</span>
+  <span class="entry-cross tr">+</span>
+  <span class="entry-cross bl">+</span>
+  <span class="entry-cross br">+</span>
+  <div style="text-align:center;">
+    <p class="entry-label">Case Study</p>
+    <h1 class="entry-name">NICOYA</h1>
+  </div>
+  <div class="entry-scroll">
+    <div class="entry-scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══ 2. PROJECT HEADER ══════════════════════════════════════ -->
+<section id="project-header">
+  <a href="/#work" class="ph-back reveal">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    Back to Work
+  </a>
+  <div class="ph-title-row reveal">
+    <h2 class="ph-name">Nicoya</h2>
+    <span class="ph-date">2026</span>
+  </div>
+  <p class="ph-description reveal reveal-d1">
+    Redesign of a health platform connecting wearables, labs and medical records into one patient experience. I designed every screen in Figma, built the SwiftUI component library that powers them, and shipped native flows running on device via TestFlight — closing the full loop from design decision to native app.
+  </p>
+  <div class="ph-meta-row reveal reveal-d2">
+    <div class="ph-meta-item">
+      <div class="ph-meta-label">Client</div>
+      <div class="ph-meta-val">Arii Wellness</div>
+    </div>
+    <div class="ph-meta-item">
+      <div class="ph-meta-label">Industry</div>
+      <div class="ph-meta-val">Health · Digital Wellness</div>
+    </div>
+    <div class="ph-meta-item">
+      <div class="ph-meta-label">Role</div>
+      <div class="ph-meta-val">Product Design · Design Engineering</div>
+    </div>
+    <div class="ph-meta-item">
+      <div class="ph-meta-label">Timeline</div>
+      <div class="ph-meta-val">4 Months</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 3. COVER ═══════════════════════════════════════════════ -->
+<div id="case-cover">
+  <div class="cover-bg-shape s1"></div>
+  <div class="cover-bg-shape s2"></div>
+  <div class="cover-bg-shape s3"></div>
+  <div class="cover-placeholder">
+    <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="8" y="8" width="24" height="24" rx="6" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/><path d="M14 20h12M20 14v12" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <span class="cover-placeholder-label">Project Cover Image</span>
+    <span style="font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.06em;margin-top:4px;">2880 × 1872 px · 21:9</span>
+  </div>
+</div>
+
+<!-- ═══ 4. OVERVIEW ════════════════════════════════════════════ -->
+<section id="overview">
+  <div class="overview-left reveal">
+    <p class="overview-section-label">Overview</p>
+    <h3 class="overview-statement">Medical data doesn't have to feel clinical — but it has to feel true.</h3>
+  </div>
+  <div class="overview-right reveal reveal-d2">
+    <p class="overview-body">Nicoya is Arii Wellness's patient-facing health platform. When I joined, the product had the right data — wearables, CGMs, lab results from Quest Diagnostics, care team notes — but the wrong architecture. Data was siloed. The Today Screen showed generic widgets. My Care was a list of tasks. Onboarding was a gate.</p>
+    <p class="overview-body">The redesign had a clear north star: transform Nicoya into an app where patients genuinely understand their health — and where every screen reflects what their provider actually wants them to focus on. I did the product design and built the design system that made it real.</p>
+  </div>
+</section>
+
+<!-- ═══ 5. IMAGE PAIR ══════════════════════════════════════════ -->
+<div class="image-pair">
+  <div class="img-slot img-slot-gradient-a reveal">
+    <div class="img-slot-inner">
+      <span class="img-label">Onboarding — Splash & Value Props</span>
+      <span class="img-dim">1440 × 960 px · 3:2</span>
+    </div>
+  </div>
+  <div class="img-slot img-slot-gradient-b reveal reveal-d1">
+    <div class="img-slot-inner">
+      <span class="img-label">Today Screen — Personalized Widgets</span>
+      <span class="img-dim">1440 × 960 px · 3:2</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 6. ONBOARDING ══════════════════════════════════════════ -->
+<section class="cs-section">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">01 — Onboarding</p>
+    <h3 class="cs-heading">Every question builds the screen the patient will live in.</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <p class="cs-body">The original onboarding was sequential gates — legal, permissions, done. It had no connection to what the app would look like on the other side. We redesigned it as a setup flow: each step collects the preference data that determines which widgets appear on Today, what goals are pre-filled, and what data sources are connected from day one.</p>
+    <p class="cs-body">The result is an onboarding that feels personal from the first screen. Nature photography replaces clinical imagery — warmth before data. Notification permission is requested in context, at the moment it's relevant, not at cold start. By the time the patient sees Today, it already reflects them.</p>
+  </div>
+</section>
+
+<!-- ═══ 7. MY CARE ═════════════════════════════════════════════ -->
+<section class="cs-section">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">02 — My Care</p>
+    <h3 class="cs-heading">From task list to the center of the patient's health world.</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <p class="cs-body">My Care was the biggest structural decision in the redesign. Before: a list of care tasks assigned by the provider. After: a hub where the patient sees everything that matters — their care plan, lab results, assessments, notes — organized around what the provider understands they need to focus on right now.</p>
+    <p class="cs-body">The key shift is provider intent surfaced to the patient. Instead of "here are your tasks," My Care answers "here is what your team is tracking for you, and here is why." Lab results appear in context. Assessments are framed by the clinical question they answer. The patient feels accompanied, not administered.</p>
+  </div>
+</section>
+
+<!-- ═══ 8. WIDGETS & SYSTEM ════════════════════════════════════ -->
+<section class="cs-section">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">03 — Widgets & System</p>
+    <h3 class="cs-heading">Numbers without context are noise. We built the context in.</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <p class="cs-body">Every Today widget was redesigned to show meaning alongside data. Not just "Glucose: 112 mg/dL" — but "High · Reference 65–99 · ↑8 since January." The trend, the reference range, and the direction of change, in one glance. For a patient managing a chronic condition, that difference is the whole product.</p>
+    <p class="cs-body">All of this runs on the Liquid Design System — built entirely by me, from Figma to Xcode. I designed the components in Figma, implemented the 57-component SwiftUI library with Claude as a coding partner, and shipped native flows running on device via TestFlight. The token pipeline goes DTCG → Style Dictionary → Swift, with 32 automated CI checks that catch drift before it reaches production.</p>
+    <p class="cs-body">No handoff. No "I'll pass to engineering." Every screen the patient sees in the app was designed by the same person who wrote the SwiftUI code rendering it. That compression — designer and engineer as one — is what made four months enough.</p>
+    <ul class="cs-list">
+      <li>Today Screen — fully personalized widget layout</li>
+      <li>My Care Hub — care plan, labs, assessments, notes unified</li>
+      <li>Onboarding — 8-step setup flow feeding Today personalization</li>
+      <li>Exam & Reports — lab results with historical charts and reference bands</li>
+      <li>Assessments — clinical questionnaires (PHQ-9 and others) in-app</li>
+      <li>Liquid DS — 57 SwiftUI components, multi-brand token pipeline</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══ 9. GALLERY ═════════════════════════════════════════════ -->
+<div id="gallery">
+  <div class="gallery-slot tall gallery-slot-a reveal">
+    <div class="img-slot-inner">
+      <span class="img-label">My Care — Patient Hub</span>
+      <span class="img-dim">1920 × 1600 px · 6:5</span>
+    </div>
+  </div>
+  <div class="gallery-slot gallery-slot-b reveal reveal-d1">
+    <div class="img-slot-inner">
+      <span class="img-label">Exam Report — Lab Results</span>
+      <span class="img-dim">960 × 800 px · 6:5</span>
+    </div>
+  </div>
+  <div class="gallery-slot gallery-slot-c reveal reveal-d2">
+    <div class="img-slot-inner">
+      <span class="img-label">Questionnaire Flow</span>
+      <span class="img-dim">960 × 800 px · 6:5</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 10. OUTCOME ════════════════════════════════════════════ -->
+<section id="outcome">
+  <p class="outcome-label reveal">Impact</p>
+  <h3 class="outcome-statement reveal reveal-d1">A redesign that became <em>the product direction</em> — designed in Figma, built in SwiftUI, running natively on device. By one person.</h3>
+  <div class="outcome-metrics reveal reveal-d2">
+    <div class="metric-box">
+      <div class="metric-num">57</div>
+      <div class="metric-desc">SwiftUI components, Figma<br>to native in one pipeline</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">TestFlight</div>
+      <div class="metric-desc">Native flows running on<br>device — not a prototype</div>
+    </div>
+    <div class="metric-box">
+      <div class="metric-num">1</div>
+      <div class="metric-desc">Person closing the loop:<br>design, code, CI, ship</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 11. NEXT ════════════════════════════════════════════════ -->
+<section id="next-project">
+  <p class="next-label">Next Case Study</p>
+  <a href="/helios.html" class="next-link reveal">
+    <span class="next-name">HELIOS Hockey</span>
+    <span class="next-arrow">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </span>
+  </a>
+</section>
+
+<!-- ═══ 12. FOOTER ═════════════════════════════════════════════ -->
+<footer id="footer">
+  <span class="footer-brand">4LDESIGN®</span>
+  <span class="footer-copy">© 2025 Lucas Ferreira. All rights reserved.</span>
+  <a href="#" class="footer-back-top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top ↑</a>
+</footer>
+
+<script>
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursor-ring');
+let mx = -200, my = -200, rx = -200, ry = -200;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; cursor.style.left = mx+'px'; cursor.style.top = my+'px'; });
+(function followRing() { rx += (mx-rx)*.10; ry += (my-ry)*.10; ring.style.left=rx+'px'; ring.style.top=ry+'px'; requestAnimationFrame(followRing); })();
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
+const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+document.querySelector('.entry-name').style.cssText = 'opacity:0;transform:translateY(30px);transition:opacity .9s .2s cubic-bezier(0.16,1,0.3,1),transform .9s .2s cubic-bezier(0.16,1,0.3,1)';
+document.querySelector('.entry-label').style.cssText = 'opacity:0;transform:translateY(16px);transition:opacity .6s .05s cubic-bezier(0.16,1,0.3,1),transform .6s .05s cubic-bezier(0.16,1,0.3,1)';
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  document.querySelector('.entry-name').style.opacity = '1';
+  document.querySelector('.entry-name').style.transform = 'translateY(0)';
+  document.querySelector('.entry-label').style.opacity = '1';
+  document.querySelector('.entry-label').style.transform = 'translateY(0)';
+}));
+</script>
+</body>
+</html>
