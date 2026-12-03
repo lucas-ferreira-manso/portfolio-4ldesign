@@ -186,7 +186,7 @@ img { display: block; max-width: 100%; }
     <span class="ph-date">2026</span>
   </div>
   <p class="ph-description reveal reveal-d1">
-    Design and build of the Nicoya provider console — 30 navigable screens, a multi-brand design system, and a living storybook kept in sync with the code by CI. Plain HTML, CSS and JavaScript. No framework. No bundler. What runs in the browser is what I shipped.
+    Design and build of the Nicoya provider console: 30 navigable screens, a multi-brand design system, and a living storybook kept in sync with the code by CI. Plain HTML, CSS and JavaScript. No framework. No bundler. What runs in the browser is what I shipped.
   </p>
   <div class="ph-meta-row reveal reveal-d2">
     <div class="ph-meta-item">
@@ -227,8 +227,8 @@ img { display: block; max-width: 100%; }
     <h3 class="overview-statement">A design system built to serve three brands without a single framework dependency.</h3>
   </div>
   <div class="overview-right reveal reveal-d2">
-    <p class="overview-body">The Nicoya provider console is where clinicians manage their patients — reviewing lab results, tracking care programs, communicating through the platform, generating reports. It needed to work across three white-label brands (Nicoya, Arii, HeadsUp), each with its own visual identity, in one codebase.</p>
-    <p class="overview-body">I designed the full product in Figma and built it in plain HTML, CSS and JavaScript — no framework, no bundler, no npm install. The constraint was deliberate: the PM opens the prototype in two clicks. What's on disk runs. And a Figma-to-CSS token pipeline with CI checks ensures the code never drifts from the design.</p>
+    <p class="overview-body">The Nicoya provider console is where clinicians manage their patients: reviewing lab results, tracking care programs, communicating through the platform, generating reports. It needed to work across three white-label brands (Nicoya, Arii, HeadsUp), each with its own visual identity, in one codebase.</p>
+    <p class="overview-body">I designed the full product in Figma and built it in plain HTML, CSS and JavaScript, with no framework, no bundler, no npm install. The constraint was deliberate: the PM opens the prototype in two clicks. What's on disk runs. And a Figma-to-CSS token pipeline with CI checks ensures the code never drifts from the design.</p>
   </div>
 </section>
 
@@ -236,13 +236,13 @@ img { display: block; max-width: 100%; }
 <div class="image-pair">
   <div class="img-slot img-slot-gradient-a reveal">
     <div class="img-slot-inner">
-      <span class="img-label">Provider Dashboard — Overview</span>
+      <span class="img-label">Provider Dashboard: Overview</span>
       <span class="img-dim">1440 × 960 px · 3:2</span>
     </div>
   </div>
   <div class="img-slot img-slot-gradient-b reveal reveal-d1">
     <div class="img-slot-inner">
-      <span class="img-label">Liquid DS — Component Storybook</span>
+      <span class="img-label">Liquid DS: Component Storybook</span>
       <span class="img-dim">1440 × 960 px · 3:2</span>
     </div>
   </div>
@@ -251,24 +251,24 @@ img { display: block; max-width: 100%; }
 <!-- ═══ 6. MULTI-BRAND ════════════════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
-    <p class="cs-section-label">01 — Multi-Brand System</p>
+    <p class="cs-section-label">01. Multi-Brand System</p>
     <h3 class="cs-heading">Three brands. One cascade. Zero overrides.</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">The design system had to serve Nicoya, Arii and HeadsUp — each with its own color identity, each in light and dark themes. The architecture is a cascade: design tokens → layout → components → pages → responsive. Each layer builds on the previous one and can't break it.</p>
-    <p class="cs-body">The hardest part was CSS specificity. The brand selector and the theme selector had to be declared in a precise order — <code style="font-family:monospace;font-size:14px;color:var(--accent);">[data-brand][data-theme]</code> — because getting it wrong means the brand's light values silently erase the base dark theme. That's the kind of subtle failure that only surfaces two weeks later, in a demo, in front of a client. The token pipeline and CI check stop it at the PR.</p>
+    <p class="cs-body">The design system had to serve Nicoya, Arii and HeadsUp, each with its own color identity, each in light and dark themes. The architecture is a cascade: design tokens → layout → components → pages → responsive. Each layer builds on the previous one and can't break it.</p>
+    <p class="cs-body">The hardest part was CSS specificity. The brand selector and the theme selector had to be declared in a precise order: <code style="font-family:monospace;font-size:14px;color:var(--accent);">[data-brand][data-theme]</code>. Getting it wrong means the brand's light values silently erase the base dark theme. That's the kind of subtle failure that only surfaces two weeks later, in a demo, in front of a client. The token pipeline and CI check stop it at the PR.</p>
   </div>
 </section>
 
 <!-- ═══ 7. 30 SCREENS ══════════════════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
-    <p class="cs-section-label">02 — 30 Screens</p>
+    <p class="cs-section-label">02. 30 Screens</p>
     <h3 class="cs-heading">The full surface of a clinical practice, designed and built.</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
     <p class="cs-body">The console covers every workflow a provider needs: patient overview, lab markers, care programs (the practitioner's view and the patient's view of the same program), Chat, Report Studio and Report Builder, Notification Center, Billing, Branding configurator, Practice Integrations, ADHD Review, Cohort management, and more.</p>
-    <p class="cs-body">Every screen was designed in Figma and built in production-ready HTML and CSS — 49 components, ~23k lines of CSS, ~15k of JavaScript. The same design decisions that show up in the Figma frame show up in the browser with no translation layer in between.</p>
+    <p class="cs-body">Every screen was designed in Figma and built in production-ready HTML and CSS: 49 components, ~23k lines of CSS, ~15k of JavaScript. The same design decisions that show up in the Figma frame show up in the browser with no translation layer in between.</p>
     <ul class="cs-list">
       <li>Patient Overview · Charts · Lab Markers · Programs</li>
       <li>Chat · Report Studio · Report Builder · Report Agent</li>
@@ -283,11 +283,11 @@ img { display: block; max-width: 100%; }
 <!-- ═══ 8. LIVING DOCUMENTATION ═══════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
-    <p class="cs-section-label">03 — Living Documentation</p>
+    <p class="cs-section-label">03. Living Documentation</p>
     <h3 class="cs-heading">A storybook that CI won't let fall behind the code.</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">Every design system document becomes outdated. The fix isn't discipline — it's a gate. I built a 12k-line storybook of every component in the system, and a sync script (<code style="font-family:monospace;font-size:14px;color:var(--accent);">sync-doc-components.py</code>) that checks it on every PR. If a component and its documentation diverge, the build fails. The storybook is always current, not aspirationally.</p>
+    <p class="cs-body">Every design system document becomes outdated. The fix isn't discipline; it's a gate. I built a 12k-line storybook of every component in the system, and a sync script (<code style="font-family:monospace;font-size:14px;color:var(--accent);">sync-doc-components.py</code>) that checks it on every PR. If a component and its documentation diverge, the build fails. The storybook is always current, not aspirationally.</p>
     <p class="cs-body">The Figma-to-CSS token pipeline works the same way: a plugin exports the design variables, a build script resolves them, and a CI check fails the PR when the CSS has moved away from what Figma says. The source of truth is Figma. The pipeline enforces it. The documentation proves it.</p>
   </div>
 </section>
@@ -302,7 +302,7 @@ img { display: block; max-width: 100%; }
   </div>
   <div class="gallery-slot gallery-slot-b reveal reveal-d1">
     <div class="img-slot-inner">
-      <span class="img-label">Patient — Lab Markers</span>
+      <span class="img-label">Patient: Lab Markers</span>
       <span class="img-dim">960 × 800 px · 6:5</span>
     </div>
   </div>
@@ -317,7 +317,7 @@ img { display: block; max-width: 100%; }
 <!-- ═══ 10. OUTCOME ════════════════════════════════════════════ -->
 <section id="outcome">
   <p class="outcome-label reveal">Impact</p>
-  <h3 class="outcome-statement reveal reveal-d1">30 screens. 49 components. <em>Three brands from one codebase</em> — with a CI check that stops the design and the code from ever telling different stories.</h3>
+  <h3 class="outcome-statement reveal reveal-d1">30 screens. 49 components. <em>Three brands from one codebase</em>, with a CI check that stops the design and the code from ever telling different stories.</h3>
   <div class="outcome-metrics reveal reveal-d2">
     <div class="metric-box">
       <div class="metric-num">30</div>
