@@ -105,6 +105,14 @@ img { display: block; max-width: 100%; }
 .cs-list li { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 400; color: rgba(255,255,255,.65); padding: 14px 0; border-bottom: 1px solid var(--border-d); }
 .cs-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
+.screen-row { display: grid; gap: 2px; }
+.screen-row-3 { grid-template-columns: repeat(3, 1fr); }
+.screen-row-2 { grid-template-columns: repeat(2, 1fr); }
+.screen-slot { overflow: hidden; background: var(--dark2); }
+.screen-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.screen-row-3 .screen-slot { height: 420px; }
+.screen-row-2 .screen-slot { height: 480px; }
+
 #gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 400px 400px; gap: 2px; }
 .gallery-slot { background: var(--dark2); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
 .gallery-slot.tall { grid-row: span 2; }
@@ -173,6 +181,11 @@ img { display: block; max-width: 100%; }
   #gallery { grid-template-columns: 1fr; grid-template-rows: auto; }
   .gallery-slot { height: 260px; }
   .gallery-slot.tall { grid-row: auto; }
+
+  /* Screen rows */
+  .screen-row-3 { grid-template-columns: 1fr; }
+  .screen-row-2 { grid-template-columns: 1fr; }
+  .screen-row-3 .screen-slot, .screen-row-2 .screen-slot { height: 240px; }
 
   /* Outcome */
   #outcome { padding: 60px 20px; }
@@ -434,6 +447,19 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
+<!-- ═══ ACTIVITY SCREENS ══════════════════════════════════════ -->
+<div class="screen-row screen-row-3">
+  <div class="screen-slot reveal">
+    <img src="./assets/helios/activity-1.png" alt="HELIOS Activity Summary">
+  </div>
+  <div class="screen-slot reveal reveal-d1">
+    <img src="./assets/helios/activity-2.png" alt="HELIOS Score Breakdown">
+  </div>
+  <div class="screen-slot reveal reveal-d2">
+    <img src="./assets/helios/activity-3.png" alt="HELIOS Share Cards">
+  </div>
+</div>
+
 <!-- ═══ 9. VIDEO REVIEW ══════════════════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
@@ -446,6 +472,16 @@ img { display: block; max-width: 100%; }
     <p class="cs-body">We reorganized the Videos section around two questions: where are you, and what are you filtering. Tabs for navigation, one thumb-zone entry for filters, active filters visible as chips. The structure makes the library scannable at any size.</p>
   </div>
 </section>
+
+<!-- ═══ VIDEO REVIEW SCREENS ══════════════════════════════════ -->
+<div class="screen-row screen-row-2">
+  <div class="screen-slot reveal">
+    <img src="./assets/helios/videoreview-1.png" alt="HELIOS Video Player">
+  </div>
+  <div class="screen-slot reveal reveal-d1">
+    <img src="./assets/helios/videoreview-2.png" alt="HELIOS Playlist View">
+  </div>
+</div>
 
 <!-- ═══ 10. DELIVERABLES ═══════════════════════════════════════ -->
 <section class="cs-section">
