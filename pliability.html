@@ -383,77 +383,97 @@ img { display: block; max-width: 100%; }
   flex-shrink: 0;
 }
 
-/* ─── GALLERY ──────────────────────────────────────────────── */
-#gallery {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  grid-template-rows: 400px 400px;
-  gap: 2px;
-}
-.gallery-slot {
-  background: var(--dark2);
-  overflow: hidden;
-  position: relative;
-  display: flex; align-items: center; justify-content: center;
-}
-.gallery-slot.span-col { grid-column: span 1; }
-.gallery-slot.tall { grid-row: span 2; }
-.gallery-slot-a { background: linear-gradient(135deg, #041414 0%, #0a3030 100%); }
-.gallery-slot-b { background: linear-gradient(135deg, #030f0f 0%, #072828 100%); }
-.gallery-slot-c { background: linear-gradient(135deg, #041010 0%, #083030 100%); }
-
-/* ─── OUTCOME ──────────────────────────────────────────────── */
-#outcome {
-  padding: 120px 80px;
+/* ─── FEATURE SECTIONS ─────────────────────────────────────── */
+.feature-section {
+  display: flex;
+  align-items: flex-start;
+  padding: 70px;
+  gap: 60px;
   border-bottom: 1px solid var(--border-d);
-  background: var(--dark2);
 }
-.outcome-label {
+.feature-section.alt { background: #0a0a0a; }
+.feature-col-left {
+  flex: 0 0 58%;
+  display: flex;
+  flex-direction: column;
+  gap: 80px;
+}
+.feature-top { display: flex; flex-direction: column; gap: 32px; }
+.feature-header { display: flex; flex-direction: column; gap: 17px; }
+.feature-label {
   font-size: 9px; font-weight: 600;
   letter-spacing: .18em; text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 32px;
 }
-.outcome-statement {
+.feature-title {
   font-family: var(--ff-display);
-  font-size: clamp(32px, 4.5vw, 64px);
-  font-weight: 700;
-  letter-spacing: -.05em;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 600;
+  letter-spacing: -.04em;
   line-height: 1.05;
   color: #fff;
-  max-width: 900px;
-  margin-bottom: 48px;
 }
-.outcome-statement em {
-  color: var(--accent);
-  font-style: normal;
+.feature-body {
+  font-size: 17px; font-weight: 300;
+  line-height: 1.8;
+  color: rgba(255,255,255,.6);
 }
-.outcome-metrics {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2px;
-  margin-top: 64px;
-  border: 1px solid var(--border-d);
+.feature-metrics {
+  display: flex;
+  gap: 40px;
 }
-.metric-box {
-  padding: 36px 32px;
-  border-right: 1px solid var(--border-d);
+.feature-metric {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--border-d);
+  padding-top: 16px;
 }
-.metric-box:last-child { border-right: none; }
-.metric-num {
+.feature-metric-val {
   font-family: var(--ff-display);
-  font-size: clamp(40px, 5vw, 64px);
+  font-size: clamp(36px, 4vw, 56px);
   font-weight: 700;
-  letter-spacing: -.05em;
+  letter-spacing: -.04em;
   color: var(--accent);
   line-height: 1;
-  margin-bottom: 8px;
 }
-.metric-desc {
+.feature-metric-lbl {
   font-size: 13px; font-weight: 400;
-  color: rgba(255,255,255,1);
-  letter-spacing: .01em;
+  color: rgba(255,255,255,.5);
   line-height: 1.4;
+}
+.feature-col-right {
+  flex: 1;
+  aspect-ratio: 549 / 479;
+  background: var(--dark2);
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden;
+}
+.feature-img-label {
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.2);
+}
+
+/* ─── GALLERY ROW ───────────────────────────────────────────── */
+.gallery-row {
+  display: flex;
+  gap: 40px;
+  padding: 0 70px;
+  background: #0a0a0a;
+  border-bottom: 1px solid var(--border-d);
+}
+.gallery-row-slot {
+  flex: 1;
+  aspect-ratio: 1 / 1;
+  background: #0e0e0e;
+  border-radius: 4px;
+  display: flex; align-items: center; justify-content: center;
+}
+.gallery-row-slot-label {
+  font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.2);
 }
 
 /* ─── NEXT PROJECT ─────────────────────────────────────────── */
@@ -553,19 +573,16 @@ img { display: block; max-width: 100%; }
   .image-pair { grid-template-columns: 1fr; }
   .image-pair .img-slot { height: 260px; }
 
-  /* Case study sections */
-  .cs-section { padding: 60px 20px; grid-template-columns: 1fr; gap: 32px; }
+  /* Feature sections */
+  .feature-section { flex-direction: column; padding: 48px 20px; gap: 40px; }
+  .feature-col-left { flex: none; width: 100%; gap: 48px; }
+  .feature-col-right { width: 100%; aspect-ratio: 4/3; }
+  .feature-metrics { gap: 24px; flex-wrap: wrap; }
+  .feature-metric { flex: 1 1 calc(33% - 16px); min-width: 100px; }
 
-  /* Gallery */
-  #gallery { grid-template-columns: 1fr; grid-template-rows: auto; }
-  .gallery-slot { height: 260px; }
-  .gallery-slot.tall { grid-row: auto; }
-
-  /* Outcome */
-  #outcome { padding: 60px 20px; }
-  .outcome-metrics { grid-template-columns: 1fr; border: none; }
-  .metric-box { border-right: none; border-bottom: 1px solid var(--border-d); padding: 28px 0; }
-  .metric-box:last-child { border-bottom: none; }
+  /* Gallery row */
+  .gallery-row { flex-direction: column; padding: 0 20px; gap: 16px; }
+  .gallery-row-slot { aspect-ratio: 4/3; }
 
   /* Next project */
   #next-project { padding: 60px 20px; }
@@ -779,119 +796,108 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- ═══ 5. IMAGE PAIR ════════════════════════════════════════ -->
-<div class="image-pair">
-  <div class="img-slot img-slot-gradient-a reveal">
-    <div class="img-slot-inner">
-      <span class="img-label">Mobility Journey</span>
-      <span class="img-dim">1440 × 960 px · 3:2</span>
+<!-- ═══ 5. FEATURE 01: MOBILITY JOURNEY ══════════════════════ -->
+<section class="feature-section reveal">
+  <div class="feature-col-left">
+    <div class="feature-top">
+      <div class="feature-header">
+        <p class="feature-label">Feature 01</p>
+        <h3 class="feature-title">Mobility Journey</h3>
+      </div>
+      <p class="feature-body">A strategic initiative to improve how users discover and engage with product features. The focus was on reducing friction in the trial-to-paid journey by refining onboarding, communicating value earlier, and adding personalized touchpoints to drive early engagement.</p>
+    </div>
+    <div class="feature-metrics">
+      <div class="feature-metric">
+        <span class="feature-metric-val">+12%</span>
+        <span class="feature-metric-lbl">Trial-to-paid conversions<br>45.8% → 51.3%</span>
+      </div>
+      <div class="feature-metric">
+        <span class="feature-metric-val">+18%</span>
+        <span class="feature-metric-lbl">Day 1 retention<br>49% → 58%</span>
+      </div>
+      <div class="feature-metric">
+        <span class="feature-metric-val">-44%</span>
+        <span class="feature-metric-lbl">Trial cancellations<br>3.15% → 1.8%</span>
+      </div>
     </div>
   </div>
-  <div class="img-slot img-slot-gradient-b reveal reveal-d1">
-    <div class="img-slot-inner">
-      <span class="img-label">For You</span>
-      <span class="img-dim">1440 × 960 px · 3:2</span>
+  <div class="feature-col-right">
+    <span class="feature-img-label">Mobility Journey</span>
+  </div>
+</section>
+
+<!-- ═══ 6. FEATURE 02: FOR YOU ════════════════════════════════ -->
+<section class="feature-section alt reveal">
+  <div class="feature-col-left">
+    <div class="feature-top">
+      <div class="feature-header">
+        <p class="feature-label">Feature 02</p>
+        <h3 class="feature-title">For You</h3>
+      </div>
+      <p class="feature-body">Personalized session recommendations designed to drive profile completion, enrich user data, and deliver hyper-relevant content. Streamlined onboarding and contextual nudges enabled the product to leverage deeper insights to personalize workouts dynamically.</p>
     </div>
+    <div class="feature-metrics">
+      <div class="feature-metric">
+        <span class="feature-metric-val">+17%</span>
+        <span class="feature-metric-lbl">Video engagement<br>14.3% → 16.7%</span>
+      </div>
+      <div class="feature-metric">
+        <span class="feature-metric-val">+15%</span>
+        <span class="feature-metric-lbl">Path opens<br>8.14% → 9.36%</span>
+      </div>
+      <div class="feature-metric">
+        <span class="feature-metric-val">+4%</span>
+        <span class="feature-metric-lbl">Trial-to-paid conversions<br>38.1% → 39.6%</span>
+      </div>
+    </div>
+  </div>
+  <div class="feature-col-right">
+    <span class="feature-img-label">For You</span>
+  </div>
+</section>
+
+<!-- ═══ 7. FEATURE 03: POST-ROUTINE ══════════════════════════ -->
+<section class="feature-section reveal">
+  <div class="feature-col-left">
+    <div class="feature-top">
+      <div class="feature-header">
+        <p class="feature-label">Feature 03</p>
+        <h3 class="feature-title">Post-Routine</h3>
+      </div>
+      <p class="feature-body">A feature that lets users celebrate their fitness achievements by sharing workout results, performances, and motivational quotes on social media, turning routine completion into a moment of pride and community engagement.</p>
+    </div>
+    <div class="feature-metrics">
+      <div class="feature-metric">
+        <span class="feature-metric-val">74.3%</span>
+        <span class="feature-metric-lbl">Users shared performance metrics</span>
+      </div>
+      <div class="feature-metric">
+        <span class="feature-metric-val">45.5%</span>
+        <span class="feature-metric-lbl">Shares to Instagram</span>
+      </div>
+      <div class="feature-metric">
+        <span class="feature-metric-val">84.6%</span>
+        <span class="feature-metric-lbl">Positive feedback rating</span>
+      </div>
+    </div>
+  </div>
+  <div class="feature-col-right">
+    <span class="feature-img-label">Post-Routine</span>
+  </div>
+</section>
+
+<!-- ═══ 8. GALLERY ROW ═══════════════════════════════════════ -->
+<div class="gallery-row reveal">
+  <div class="gallery-row-slot">
+    <span class="gallery-row-slot-label">Mobility Journey</span>
+  </div>
+  <div class="gallery-row-slot">
+    <span class="gallery-row-slot-label">For You</span>
+  </div>
+  <div class="gallery-row-slot">
+    <span class="gallery-row-slot-label">Post-Routine</span>
   </div>
 </div>
-
-<!-- ═══ 6. FEATURE 01: MOBILITY JOURNEY ══════════════════════ -->
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Feature 01</p>
-    <h3 class="cs-heading">Mobility Journey</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">A strategic initiative designed to improve how users discover and engage with product features. The focus was on reducing friction in the trial-to-paid journey by refining onboarding and communicating value earlier, with personalized touchpoints to drive early engagement.</p>
-    <p class="cs-body">By translating business needs into actionable design solutions, the redesign boosted conversion rates, increased user retention, and reduced cancellations across both trials and subscriptions.</p>
-    <ul class="cs-list">
-      <li>+12% trial-to-paid conversions (45.8% → 51.3%)</li>
-      <li>Day 1 retention up 18% (49% → 58%)</li>
-      <li>Day 27 retention up 51% (21% → 31%)</li>
-      <li>Trial cancellations down 44% (3.15% → 1.8%)</li>
-      <li>Subscription cancellations down 25% (5.57% → 4.14%)</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ═══ 7. FEATURE 02: FOR YOU ════════════════════════════════ -->
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Feature 02</p>
-    <h3 class="cs-heading">For You</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">Personalized session recommendations designed to drive profile completion, enrich user data, and deliver hyper-relevant content. Streamlined onboarding and contextual nudges enabled the product to leverage deeper insights to personalize workouts dynamically.</p>
-    <p class="cs-body">By creating a more tailored fitness experience, the feature improved engagement across the board, with more users starting and finishing content.</p>
-    <ul class="cs-list">
-      <li>+17% video engagement (14.3% → 16.7%)</li>
-      <li>+15% path opens (8.14% → 9.36%)</li>
-      <li>+4% trial-to-paid conversions (38.1% → 39.6%)</li>
-      <li>+3% content start rate (70.8% → 72.9%)</li>
-      <li>+2% workout completion rate (54.3% → 55.3%)</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ═══ 8. FEATURE 03: POST-ROUTINE ══════════════════════════ -->
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Feature 03</p>
-    <h3 class="cs-heading">Post-Routine</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">A feature that lets users celebrate their fitness achievements by sharing workout results, performances, and motivational quotes on social media, turning routine completion into a moment of pride and community engagement.</p>
-    <p class="cs-body">The data revealed strong user adoption and satisfaction, with the majority of users sharing their progress and providing highly positive feedback.</p>
-    <ul class="cs-list">
-      <li>74.3% of users shared their performance metrics</li>
-      <li>45.5% of shares went to Instagram</li>
-      <li>84.6% positive feedback rating</li>
-      <li>29% of users provided routine feedback</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ═══ 9. GALLERY ═══════════════════════════════════════════ -->
-<div id="gallery">
-  <div class="gallery-slot tall gallery-slot-a reveal">
-    <div class="img-slot-inner">
-      <span class="img-label">Mobility Journey</span>
-      <span class="img-dim">1920 × 1600 px · 6:5</span>
-    </div>
-  </div>
-  <div class="gallery-slot gallery-slot-b reveal reveal-d1">
-    <div class="img-slot-inner">
-      <span class="img-label">For You</span>
-      <span class="img-dim">960 × 800 px · 6:5</span>
-    </div>
-  </div>
-  <div class="gallery-slot gallery-slot-c reveal reveal-d2">
-    <div class="img-slot-inner">
-      <span class="img-label">Post-Routine</span>
-      <span class="img-dim">960 × 800 px · 6:5</span>
-    </div>
-  </div>
-</div>
-
-<!-- ═══ 10. OUTCOME ══════════════════════════════════════════ -->
-<section id="outcome">
-  <p class="outcome-label reveal">Outcome</p>
-  <h3 class="outcome-statement reveal reveal-d1">Three focused features drove measurable growth across <em>conversion, retention,</em> and user satisfaction.</h3>
-  <div class="outcome-metrics reveal reveal-d2">
-    <div class="metric-box">
-      <div class="metric-num">+12%</div>
-      <div class="metric-desc">Trial-to-paid conversions<br>45.8% → 51.3%</div>
-    </div>
-    <div class="metric-box">
-      <div class="metric-num">+51%</div>
-      <div class="metric-desc">Day 27 retention<br>21% → 31%</div>
-    </div>
-    <div class="metric-box">
-      <div class="metric-num">84.6%</div>
-      <div class="metric-desc">Positive feedback<br>Post-Routine</div>
-    </div>
-  </div>
-</section>
 
 <!-- ═══ 11. NEXT PROJECT ══════════════════════════════════════ -->
 <section id="next-project">
