@@ -112,9 +112,9 @@ img { display: block; max-width: 100%; }
 .screen-slot { overflow: hidden; background: var(--dark2); }
 .screen-slot img { width: 100%; height: auto; display: block; }
 
-#gallery { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 400px 400px; gap: 2px; }
-.gallery-slot { background: var(--dark2); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; }
-.gallery-slot.tall { grid-row: span 2; }
+#gallery { display: grid; grid-template-columns: 1fr; gap: 2px; }
+.gallery-slot { background: var(--dark2); overflow: hidden; position: relative; display: flex; align-items: center; justify-content: center; height: 400px; }
+.gallery-slot.tall { height: 400px; }
 .gallery-slot-a { background: linear-gradient(135deg, #080a04 0%, #161e06 100%); }
 .gallery-slot-b { background: linear-gradient(135deg, #060804 0%, #101406 100%); }
 .gallery-slot-c { background: linear-gradient(135deg, #080a04 0%, #141806 100%); }
@@ -173,9 +173,8 @@ img { display: block; max-width: 100%; }
   .cs-section { padding: 60px 20px; grid-template-columns: 1fr; gap: 32px; }
 
   /* Gallery */
-  #gallery { grid-template-columns: 1fr; grid-template-rows: auto; }
-  .gallery-slot { height: 260px; }
-  .gallery-slot.tall { grid-row: auto; }
+  #gallery { padding: 0 20px 16px; }
+  .gallery-slot, .gallery-slot.tall { height: 260px; }
 
   /* Outcome */
   #outcome { padding: 60px 20px; }
@@ -504,18 +503,6 @@ img { display: block; max-width: 100%; }
     <div class="img-slot-inner">
       <span class="img-label">Drill Library</span>
       <span class="img-dim">1920 × 1600 px · 6:5</span>
-    </div>
-  </div>
-  <div class="gallery-slot gallery-slot-b reveal reveal-d1">
-    <div class="img-slot-inner">
-      <span class="img-label">Goal Setting</span>
-      <span class="img-dim">960 × 800 px · 6:5</span>
-    </div>
-  </div>
-  <div class="gallery-slot gallery-slot-c reveal reveal-d2">
-    <div class="img-slot-inner">
-      <span class="img-label">Weekly Plan</span>
-      <span class="img-dim">960 × 800 px · 6:5</span>
     </div>
   </div>
 </div>
