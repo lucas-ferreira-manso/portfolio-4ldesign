@@ -619,6 +619,10 @@ img { display: block; max-width: 100%; }
 .nav-hamburger.open span:nth-child(2) { transform: translateY(-6px) rotate(-45deg); }
 
 @media (max-width: 768px) {
+  /* Disable custom cursor on touch devices */
+  body { cursor: auto !important; }
+  #cursor, #cursor-ring, #cursor-label { display: none !important; }
+
   .nav-hamburger {
     display: flex !important;
     flex-direction: column !important;
