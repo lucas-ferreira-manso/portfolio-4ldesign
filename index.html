@@ -1064,28 +1064,6 @@ footer {
   .testi-quote { font-size: 17px; }
 }
 
-  .container { padding: 0 16px; }
-  .nav-links { gap: 16px; }
-  #hero { padding: 90px 16px 48px; }
-  .hero-label { font-size: 9px; }
-  .hero-left h1 { font-size: clamp(44px, 14vw, 72px); }
-  .hero-right { height: 240px; }
-  #work, #services, #about, #testimonials, #contact { padding: 72px 0; }
-  .work-title, .services-title, .about-h2, .contact-headline { font-size: clamp(36px, 12vw, 60px); }
-  .project-rows { grid-template-columns: 1fr; }
-  .project-card:nth-child(1),
-  .project-card:nth-child(2),
-  .project-card:nth-child(3),
-  .project-card:nth-child(4),
-  .project-card:nth-child(5),
-  .project-card:nth-child(6),
-  .project-card:nth-child(7) { grid-column: span 1; min-height: 200px; }
-  .services-item { padding: 28px 0; }
-  .about-photo { height: 240px; }
-  .testi-row { padding: 32px 0; }
-  .testi-quote { font-size: 17px; }
-}
-
 /* ─── HAMBURGER MENU ─────────────────────────────────────── */
 .nav-hamburger {
   display: none;
@@ -1116,6 +1094,8 @@ footer {
 @media (max-width: 768px) {
   .nav-hamburger {
     display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
     position: fixed;
     top: 16px;
     right: 16px;
@@ -1127,7 +1107,7 @@ footer {
     appearance: none !important;
     border: none !important;
     box-shadow: none !important;
-    flex-direction: column !important;
+    touch-action: manipulation;
   }
   #nav.menu-open { background: #080808 !important; border-bottom: 1px solid rgba(255,255,255,.08); }
   .btn-nav { display: none !important; }

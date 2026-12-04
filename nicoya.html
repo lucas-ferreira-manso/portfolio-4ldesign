@@ -235,6 +235,8 @@ img { display: block; max-width: 100%; }
 @media (max-width: 768px) {
   .nav-hamburger {
     display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
     position: fixed;
     top: 16px;
     right: 16px;
@@ -246,7 +248,7 @@ img { display: block; max-width: 100%; }
     appearance: none !important;
     border: none !important;
     box-shadow: none !important;
-    flex-direction: column !important;
+    touch-action: manipulation;
   }
   #nav.menu-open { background: #080808 !important; border-bottom: 1px solid rgba(255,255,255,.08); }
   .btn-nav { display: none !important; }
