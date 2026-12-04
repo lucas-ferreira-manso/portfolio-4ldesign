@@ -590,8 +590,10 @@ img { display: block; max-width: 100%; }
   gap: 10px;
   background: none;
   border: none;
+  outline: none;
   -webkit-appearance: none;
   appearance: none;
+  -webkit-tap-highlight-color: transparent;
   cursor: pointer;
   padding: 8px;
   z-index: 102;
@@ -608,7 +610,14 @@ img { display: block; max-width: 100%; }
 .nav-hamburger.open span:nth-child(2) { transform: translateY(-6px) rotate(-45deg); }
 
 @media (max-width: 900px) {
-  .nav-hamburger { display: flex; }
+  .nav-hamburger {
+    display: flex;
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 99999;
+    padding: 12px;
+  }
   #nav.menu-open { background: #080808 !important; border-bottom: 1px solid rgba(255,255,255,.08); }
   .btn-nav { display: none !important; }
   .nav-cta { display: none !important; }
