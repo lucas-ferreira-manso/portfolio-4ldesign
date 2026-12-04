@@ -234,12 +234,19 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 900px) {
   .nav-hamburger {
-    display: flex;
+    display: flex !important;
     position: fixed;
     top: 16px;
     right: 16px;
     z-index: 99999;
     padding: 12px;
+    background: transparent !important;
+    background-color: transparent !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    border: none !important;
+    box-shadow: none !important;
+    flex-direction: column !important;
   }
   #nav.menu-open { background: #080808 !important; border-bottom: 1px solid rgba(255,255,255,.08); }
   .btn-nav { display: none !important; }
