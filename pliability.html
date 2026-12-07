@@ -455,6 +455,13 @@ img { display: block; max-width: 100%; }
 .feature-col-right img, .gallery-row-slot img {
   width: 100%; height: 100%; object-fit: cover; display: block;
 }
+.feature-col-right.gif-slot {
+  aspect-ratio: 1320 / 2868;
+  align-self: flex-start;
+}
+.feature-col-right.gif-slot img {
+  object-fit: contain;
+}
 .feature-img-label {
   font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
   color: rgba(255,255,255,.2);
@@ -879,7 +886,7 @@ img { display: block; max-width: 100%; }
       </div>
     </div>
   </div>
-  <div class="feature-col-right">
+  <div class="feature-col-right gif-slot">
     <img src="./assets/pliability/feature-3.gif" alt="Post-Routine">
   </div>
 </section>
