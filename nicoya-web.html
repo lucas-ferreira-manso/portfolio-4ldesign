@@ -74,13 +74,8 @@ img { display: block; max-width: 100%; }
 .ph-meta-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .ph-meta-val { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.75); line-height: 1.4; }
 
-#case-cover { width: 100%; height: 65vh; min-height: 440px; background: linear-gradient(135deg, #080810 0%, #0f1428 35%, #131830 65%, #080c18 100%); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.cover-placeholder { display: flex; flex-direction: column; align-items: center; gap: 16px; opacity: .25; }
-.cover-placeholder-label { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.6); }
-.cover-bg-shape { position: absolute; border-radius: 50%; filter: blur(80px); }
-.cover-bg-shape.s1 { width: 700px; height: 700px; top: -200px; right: 100px; background: rgba(13,207,190,.04); }
-.cover-bg-shape.s2 { width: 400px; height: 400px; bottom: -100px; left: 60px; background: rgba(80,100,220,.04); }
-.cover-bg-shape.s3 { width: 250px; height: 250px; top: 30%; left: 35%; background: rgba(13,207,190,.03); }
+#case-cover { width: 100%; overflow: hidden; }
+#case-cover img { width: 100%; height: auto; display: block; }
 
 #overview { padding: 120px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; border-bottom: 1px solid var(--border-d); }
 .overview-section-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
@@ -89,13 +84,8 @@ img { display: block; max-width: 100%; }
 .overview-body { font-size: 17px; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,.6); }
 .overview-body + .overview-body { margin-top: 20px; }
 
-.image-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-.image-pair .img-slot { height: 480px; background: var(--dark2); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-.img-slot-gradient-a { background: linear-gradient(160deg, #080810 0%, #0f1830 50%, #0a1020 100%); }
-.img-slot-gradient-b { background: linear-gradient(200deg, #080c10 0%, #101828 50%, #080810 100%); }
-.img-slot-inner { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
-.img-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.28); }
-.img-dim { font-size: 11px; font-weight: 500; color: rgba(255,255,255,.14); letter-spacing: .06em; }
+.image-single { width: 100%; overflow: hidden; }
+.image-single img { width: 100%; height: auto; display: block; }
 
 .cs-section { padding: 100px 80px; border-bottom: 1px solid var(--border-d); display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; }
 .cs-section-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
@@ -163,9 +153,8 @@ img { display: block; max-width: 100%; }
   #overview { padding: 60px 20px; grid-template-columns: 1fr; gap: 40px; }
   .overview-right { padding-top: 0; }
 
-  /* Image pair */
-  .image-pair { grid-template-columns: 1fr; }
-  .image-pair .img-slot { height: 260px; }
+  /* Image single */
+  .image-single img { width: 100%; }
 
   /* Case study sections */
   .cs-section { padding: 60px 20px; grid-template-columns: 1fr; gap: 32px; }
@@ -201,7 +190,6 @@ img { display: block; max-width: 100%; }
   #outcome { padding: 48px 16px; }
   #next-project { padding: 48px 16px; }
   #footer { padding: 32px 16px; }
-  .image-pair .img-slot { height: 200px; }
   .gallery-slot { height: 200px; }
 }
 
@@ -369,14 +357,7 @@ img { display: block; max-width: 100%; }
 
 <!-- ═══ 3. COVER ═══════════════════════════════════════════════ -->
 <div id="case-cover">
-  <div class="cover-bg-shape s1"></div>
-  <div class="cover-bg-shape s2"></div>
-  <div class="cover-bg-shape s3"></div>
-  <div class="cover-placeholder">
-    <svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="8" y="8" width="24" height="24" rx="6" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/><path d="M14 20h12M20 14v12" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round"/></svg>
-    <span class="cover-placeholder-label">Project Cover Image</span>
-    <span style="font-size:11px;color:rgba(255,255,255,.18);letter-spacing:.06em;margin-top:4px;">2880 × 1872 px · 21:9</span>
-  </div>
+  <img src="./assets/nicoya-web/cover.png" alt="Nicoya Web App">
 </div>
 
 <!-- ═══ 4. OVERVIEW ════════════════════════════════════════════ -->
@@ -391,20 +372,9 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- ═══ 5. IMAGE PAIR ══════════════════════════════════════════ -->
-<div class="image-pair">
-  <div class="img-slot img-slot-gradient-a reveal">
-    <div class="img-slot-inner">
-      <span class="img-label">Provider Dashboard: Overview</span>
-      <span class="img-dim">1440 × 960 px · 3:2</span>
-    </div>
-  </div>
-  <div class="img-slot img-slot-gradient-b reveal reveal-d1">
-    <div class="img-slot-inner">
-      <span class="img-label">Liquid DS: Component Storybook</span>
-      <span class="img-dim">1440 × 960 px · 3:2</span>
-    </div>
-  </div>
+<!-- ═══ 5. IMAGE SINGLE ═════════════════════════════════════════ -->
+<div class="image-single reveal">
+  <img src="./assets/nicoya-web/img-1300x480.png" alt="Nicoya Provider Dashboard">
 </div>
 
 <!-- ═══ 6. MULTI-BRAND ════════════════════════════════════════ -->
@@ -453,23 +423,14 @@ img { display: block; max-width: 100%; }
 
 <!-- ═══ 9. GALLERY ═════════════════════════════════════════════ -->
 <div id="gallery">
-  <div class="gallery-slot tall gallery-slot-a reveal">
-    <div class="img-slot-inner">
-      <span class="img-label">Report Studio</span>
-      <span class="img-dim">1920 × 1600 px · 6:5</span>
-    </div>
+  <div class="gallery-slot tall reveal">
+    <img src="./assets/nicoya-web/img-1920x1600.png" alt="Report Studio" style="width:100%;height:100%;object-fit:cover;display:block;">
   </div>
-  <div class="gallery-slot gallery-slot-b reveal reveal-d1">
-    <div class="img-slot-inner">
-      <span class="img-label">Patient: Lab Markers</span>
-      <span class="img-dim">960 × 800 px · 6:5</span>
-    </div>
+  <div class="gallery-slot reveal reveal-d1">
+    <img src="./assets/nicoya-web/img-960x800.png" alt="Patient Lab Markers" style="width:100%;height:100%;object-fit:cover;display:block;">
   </div>
-  <div class="gallery-slot gallery-slot-c reveal reveal-d2">
-    <div class="img-slot-inner">
-      <span class="img-label">Multi-Brand · Nicoya / Arii / HeadsUp</span>
-      <span class="img-dim">960 × 800 px · 6:5</span>
-    </div>
+  <div class="gallery-slot reveal reveal-d2">
+    <img src="./assets/nicoya-web/img-960x800.png" alt="Multi-Brand" style="width:100%;height:100%;object-fit:cover;display:block;">
   </div>
 </div>
 
