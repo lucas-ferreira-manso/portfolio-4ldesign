@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Omni — Case Study · 4LDESIGN</title>
+<title>Omni: Case Study · 4LDESIGN</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&display=swap" rel="stylesheet">
@@ -74,8 +74,8 @@ img { display: block; max-width: 100%; }
 .ph-meta-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .ph-meta-val { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.75); line-height: 1.4; }
 
-#case-cover { width: 100%; overflow: hidden; }
-#case-cover img { width: 100%; height: auto; display: block; }
+#case-cover { width: 100%; height: 65vh; min-height: 440px; position: relative; overflow: hidden; }
+#case-cover img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
 
 #overview { padding: 120px 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; border-bottom: 1px solid var(--border-d); }
 .overview-section-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 24px; }
@@ -181,6 +181,7 @@ img { display: block; max-width: 100%; }
 @media (max-width: 768px) {
   body { cursor: auto !important; }
   #cursor, #cursor-ring { display: none !important; }
+  #case-cover { height: 75vh; min-height: 480px; }
   .nav-hamburger {
     display: flex !important;
     flex-direction: column !important;
@@ -280,7 +281,7 @@ img { display: block; max-width: 100%; }
     <span class="ph-date">2025</span>
   </div>
   <p class="ph-description reveal reveal-d1">
-    Product design of Omni — Airia's AI assistant that researches, presents, and automates. Built for the knowledge worker who needs more than a chat window.
+    Product design of Omni, Airia's AI assistant that researches, presents, and automates. Built for the knowledge worker who needs more than a chat window.
   </p>
   <div class="ph-meta-row reveal reveal-d2">
     <div class="ph-meta-item">
@@ -314,8 +315,8 @@ img { display: block; max-width: 100%; }
     <h3 class="overview-statement">An AI that doesn't just answer. It researches, presents, and runs.</h3>
   </div>
   <div class="overview-right reveal reveal-d2">
-    <p class="overview-body">Omni is Airia's AI assistant for knowledge workers who need more than quick answers. It conducts deep research across multiple sources, turns conversations into presentation-ready slides, and automates recurring tasks — so work keeps moving without constant intervention.</p>
-    <p class="overview-body">The design challenge was making three powerful capabilities feel like one coherent tool. Not a feature list — a collaborator you can trust. That meant building clear feedback loops, surfacing process (not just results), and keeping the user in control at every step.</p>
+    <p class="overview-body">Omni is Airia's AI assistant for knowledge workers who need more than quick answers. It conducts deep research across multiple sources, turns conversations into presentation-ready slides, and automates recurring tasks, so work keeps moving without constant intervention.</p>
+    <p class="overview-body">The design challenge was making three powerful capabilities feel like one coherent tool. Not a feature list, but a collaborator you can trust. That meant building clear feedback loops, surfacing process (not just results), and keeping the user in control at every step.</p>
   </div>
 </section>
 
@@ -329,7 +330,7 @@ img { display: block; max-width: 100%; }
     <div class="feature-video">
       <video src="./assets/omni/deep-research.mp4" autoplay muted loop playsinline></video>
     </div>
-    <p class="cs-body">Most AI tools stop at the surface. Omni goes further — exploring multiple sources, analyzing information, identifying key insights, and delivering comprehensive, structured findings. The design shows the research process, not just the result, so users can follow the reasoning and trust what they're reading.</p>
+    <p class="cs-body">Most AI tools stop at the surface. Omni goes further: exploring multiple sources, analyzing information, identifying key insights, and delivering comprehensive, structured findings. The design shows the research process, not just the result, so users can follow the reasoning and trust what they're reading.</p>
   </div>
 </section>
 
@@ -343,7 +344,7 @@ img { display: block; max-width: 100%; }
     <div class="feature-video">
       <video src="./assets/omni/presentations.mp4" autoplay muted loop playsinline></video>
     </div>
-    <p class="cs-body">Turn ideas, research, and conversations into polished presentations. Omni organizes information, builds slide structures, and creates presentation-ready content — without the user ever switching tools. The design focuses on iteration: the AI proposes, the user refines, and the result is always editable.</p>
+    <p class="cs-body">Turn ideas, research, and conversations into polished presentations. Omni organizes information, builds slide structures, and creates presentation-ready content, all without the user ever switching tools. The design focuses on iteration: the AI proposes, the user refines, and the result is always editable.</p>
   </div>
 </section>
 
@@ -357,7 +358,7 @@ img { display: block; max-width: 100%; }
     <div class="feature-video">
       <video src="./assets/omni/scheduled-task.mp4" autoplay muted loop playsinline></video>
     </div>
-    <p class="cs-body">Schedule tasks and automate recurring activities. Set up Omni to execute tasks at specific times or intervals — staying on top of things without manually triggering them. The design makes automation feel approachable: visible, editable, and always in your control.</p>
+    <p class="cs-body">Schedule tasks and automate recurring activities. Set up Omni to execute tasks at specific times or intervals, staying on top of things without manually triggering them. The design makes automation feel approachable: visible, editable, and always in your control.</p>
   </div>
 </section>
 
