@@ -44,18 +44,7 @@ img { display: block; max-width: 100%; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 .reveal-d1 { transition-delay: .1s; }
 .reveal-d2 { transition-delay: .2s; }
-
-#case-entry { height: 100vh; min-height: 600px; background: var(--dark); position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-.entry-cross { position: absolute; font-size: 13px; font-weight: 300; color: rgba(255,255,255,.25); line-height: 1; pointer-events: none; user-select: none; }
-.entry-cross.tl { top: 80px; left: 80px; }
-.entry-cross.tr { top: 80px; right: 80px; }
-.entry-cross.bl { bottom: 80px; left: 80px; }
-.entry-cross.br { bottom: 80px; right: 80px; }
-.entry-label { font-size: 10px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); text-align: center; margin-bottom: 20px; }
-.entry-name { font-family: var(--ff-display); font-size: clamp(72px, 11vw, 160px); font-weight: 700; letter-spacing: -.06em; line-height: .9; color: #fff; text-align: center; }
-.entry-scroll { position: absolute; bottom: 48px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 10px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.35); }
-.entry-scroll-line { width: 1px; height: 40px; background: rgba(255,255,255,.2); animation: scrollPulse 2s ease-in-out infinite; }
-@keyframes scrollPulse { 0%,100% { opacity:.3; transform:scaleY(1); } 50% { opacity:1; transform:scaleY(.6); } }
+ 50% { opacity:1; transform:scaleY(.6); } }
 
 #project-header { background: var(--dark); padding: 80px 80px 0; border-top: 1px solid var(--border-d); }
 .ph-back { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 60px; transition: color .2s; cursor: none; }
@@ -152,9 +141,6 @@ img { display: block; max-width: 100%; }
   .btn-nav { display: none; }
 
   /* Entry hero */
-  .entry-name { font-size: clamp(48px, 14vw, 80px); }
-  .entry-cross { display: none; }
-  .entry-scroll { bottom: 32px; }
 
   /* Project header */
   #project-header { padding: 80px 20px 0; }
@@ -324,21 +310,6 @@ img { display: block; max-width: 100%; }
   </button>
 </nav>
 
-<!-- ═══ 1. ENTRY ══════════════════════════════════════════════ -->
-<section id="case-entry">
-  <span class="entry-cross tl">+</span>
-  <span class="entry-cross tr">+</span>
-  <span class="entry-cross bl">+</span>
-  <span class="entry-cross br">+</span>
-  <div style="text-align:center;">
-    <p class="entry-label">Case Study</p>
-    <h1 class="entry-name">HELIOS</h1>
-  </div>
-  <div class="entry-scroll">
-    <div class="entry-scroll-line"></div>
-    <span>Scroll</span>
-  </div>
-</section>
 
 <!-- ═══ 2. PROJECT HEADER ══════════════════════════════════════ -->
 <section id="project-header">
@@ -553,13 +524,7 @@ const nav = document.getElementById('nav');
 window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); }, { passive: true });
 const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } }); }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
 document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
-document.querySelector('.entry-name').style.cssText = 'opacity:0;transform:translateY(30px);transition:opacity .9s .2s cubic-bezier(0.16,1,0.3,1),transform .9s .2s cubic-bezier(0.16,1,0.3,1)';
-document.querySelector('.entry-label').style.cssText = 'opacity:0;transform:translateY(16px);transition:opacity .6s .05s cubic-bezier(0.16,1,0.3,1),transform .6s .05s cubic-bezier(0.16,1,0.3,1)';
 requestAnimationFrame(() => requestAnimationFrame(() => {
-  document.querySelector('.entry-name').style.opacity = '1';
-  document.querySelector('.entry-name').style.transform = 'translateY(0)';
-  document.querySelector('.entry-label').style.opacity = '1';
-  document.querySelector('.entry-label').style.transform = 'translateY(0)';
 }));
 </script>
 
