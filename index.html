@@ -430,13 +430,14 @@ section { position: relative; }
   gap: 16px;
 }
 /* row 1: featured 4/6 + accent 2/6 */
-.project-card:nth-child(1) { grid-column: span 4; }
-.project-card:nth-child(2) { grid-column: span 2; }
-/* row 2: half + half */
-.project-card:nth-child(3) { grid-column: span 3; }
+/* row 1: omni full width */
+.project-card:nth-child(1) { grid-column: span 6; }
+/* row 2: featured 4 + 2 */
+.project-card:nth-child(2) { grid-column: span 4; }
+.project-card:nth-child(3) { grid-column: span 2; }
+/* row 3: half + half */
 .project-card:nth-child(4) { grid-column: span 3; }
-/* row 3: omni full width */
-.project-card:nth-child(5) { grid-column: span 6; }
+.project-card:nth-child(5) { grid-column: span 3; }
 
 .project-rows:hover .project-card:not(:hover) { opacity: .3; }
 
@@ -1241,14 +1242,40 @@ footer {
 
     <div class="project-rows">
 
-      <!-- 01 Nicoya Mobile — featured 4/6 -->
-      <a class="project-card reveal reveal-delay-1" href="nicoya.html">
+      <!-- 01 Omni — featured 6/6 -->
+      <a class="project-card reveal reveal-delay-1" href="omni.html">
+        <div class="card-thumb">
+          <img src="assets/omni/hero.png" alt="Omni">
+        </div>
+        <div class="card-info">
+          <div class="card-top">
+            <span class="card-index">01</span>
+            <span class="card-arrow">↗</span>
+          </div>
+          <div class="card-bottom">
+            <div class="card-name">Omni</div>
+            <div class="card-reveal">
+              <div class="project-tags">
+                <span class="tag">AI</span>
+                <span class="tag">Product Design</span>
+              </div>
+              <div class="card-metric-inline">
+                <span class="metric-value">3</span>
+                <span class="metric-label">AI features</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <!-- 02 Nicoya Mobile — 4/6 -->
+      <a class="project-card reveal reveal-delay-2" href="nicoya.html">
         <div class="card-thumb">
           <img src="assets/nicoya/hero.png" alt="Nicoya Mobile">
         </div>
         <div class="card-info">
           <div class="card-top">
-            <span class="card-index">01</span>
+            <span class="card-index">02</span>
             <span class="card-arrow">↗</span>
           </div>
           <div class="card-bottom">
@@ -1268,14 +1295,14 @@ footer {
         </div>
       </a>
 
-      <!-- 02 Nicoya Web — 2/6 -->
-      <a class="project-card reveal reveal-delay-2" href="nicoya-web.html">
+      <!-- 03 Nicoya Web — 2/6 -->
+      <a class="project-card reveal reveal-delay-3" href="nicoya-web.html">
         <div class="card-thumb">
           <img src="assets/nicoya-web/hero.png" alt="Nicoya Web">
         </div>
         <div class="card-info">
           <div class="card-top">
-            <span class="card-index">02</span>
+            <span class="card-index">03</span>
             <span class="card-arrow">↗</span>
           </div>
           <div class="card-bottom">
@@ -1294,14 +1321,14 @@ footer {
         </div>
       </a>
 
-      <!-- 03 HELIOS — 3/6 -->
-      <a class="project-card reveal reveal-delay-3" href="helios.html">
+      <!-- 04 HELIOS — 3/6 -->
+      <a class="project-card reveal reveal-delay-4" href="helios.html">
         <div class="card-thumb">
           <img src="assets/helios/hero.png?v=2" alt="HELIOS Hockey">
         </div>
         <div class="card-info">
           <div class="card-top">
-            <span class="card-index">03</span>
+            <span class="card-index">04</span>
             <span class="card-arrow">↗</span>
           </div>
           <div class="card-bottom">
@@ -1320,14 +1347,14 @@ footer {
         </div>
       </a>
 
-      <!-- 04 Pliability — 3/6 -->
-      <a class="project-card reveal reveal-delay-4" href="pliability.html">
+      <!-- 05 Pliability — 3/6 -->
+      <a class="project-card reveal reveal-delay-5" href="pliability.html">
         <div class="card-thumb">
           <img src="assets/pliability/hero.png?v=2" alt="Pliability">
         </div>
         <div class="card-info">
           <div class="card-top">
-            <span class="card-index">04</span>
+            <span class="card-index">05</span>
             <span class="card-arrow">↗</span>
           </div>
           <div class="card-bottom">
@@ -1340,32 +1367,6 @@ footer {
               <div class="card-metric-inline">
                 <span class="metric-value">30%+</span>
                 <span class="metric-label">completion</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </a>
-
-      <!-- 05 Omni — 2/6 -->
-      <a class="project-card reveal reveal-delay-5" href="omni.html">
-        <div class="card-thumb">
-          <img src="assets/omni/hero.png" alt="Omni">
-        </div>
-        <div class="card-info">
-          <div class="card-top">
-            <span class="card-index">05</span>
-            <span class="card-arrow">↗</span>
-          </div>
-          <div class="card-bottom">
-            <div class="card-name">Omni</div>
-            <div class="card-reveal">
-              <div class="project-tags">
-                <span class="tag">AI</span>
-                <span class="tag">Product Design</span>
-              </div>
-              <div class="card-metric-inline">
-                <span class="metric-value">3</span>
-                <span class="metric-label">AI features</span>
               </div>
             </div>
           </div>
