@@ -46,12 +46,12 @@ img { display: block; max-width: 100%; }
 .reveal-d2 { transition-delay: .2s; }
  50% { opacity:1; transform:scaleY(.6); } }
 
-#project-header { background: var(--dark); padding: 60px 80px 80px; border-top: 1px solid var(--border-d); min-height: 100vh; display: flex; flex-direction: column; box-sizing: border-box; }
+#project-header { background: var(--dark); padding: 120px 80px 80px; border-top: 1px solid var(--border-d); min-height: 100vh; display: flex; flex-direction: column; box-sizing: border-box; }
 .ph-back { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 60px; transition: color .2s; cursor: none; }
 .ph-back:hover { color: rgba(255,255,255,.8); }
 .ph-back svg { transition: transform .2s; }
 .ph-back:hover svg { transform: translateX(-3px); }
-.ph-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border-d); margin-bottom: 32px; margin-top: auto; }
+.ph-title-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border-d); margin-bottom: 32px; margin-top: 180px; }
 .ph-name { font-family: var(--ff-display); font-size: clamp(56px, 8vw, 120px); font-weight: 700; letter-spacing: -.06em; line-height: .9; color: #fff; }
 .ph-date { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.4); white-space: nowrap; padding-bottom: 8px; }
 .ph-description { font-size: 18px; font-weight: 300; line-height: 1.65; color: rgba(255,255,255,.65); max-width: 680px; margin-bottom: 48px; }
@@ -143,7 +143,7 @@ img { display: block; max-width: 100%; }
   /* Entry hero */
 
   /* Project header */
-  #project-header { padding: 48px 20px 60px; min-height: 100svh; }
+  #project-header { padding: 80px 48px 60px; min-height: 100svh; }
   .ph-title-row { flex-direction: column; align-items: flex-start; gap: 8px; }
   .ph-description { font-size: 15px; }
   .ph-meta-row { grid-template-columns: 1fr 1fr; }
@@ -185,7 +185,7 @@ img { display: block; max-width: 100%; }
 
 @media (max-width: 480px) {
   #nav { padding: 0 16px; }
-  #project-header { padding: 40px 16px 48px; min-height: 100svh; }
+  #project-header { padding: 60px 24px 48px; min-height: 100svh; }
   .ph-meta-row { grid-template-columns: 1fr; }
   .ph-meta-item { border-right: none !important; }
   .ph-meta-item:nth-child(3) { border-right: none !important; }
