@@ -267,8 +267,9 @@ section { position: relative; }
   height: 100%;
   pointer-events: none;
   z-index: 0;
-  filter: blur(90px) saturate(1.2);
   opacity: .7;
+  will-change: transform;
+  transform: translateZ(0);
 }
 #hero-smoke {
   position: absolute;
@@ -277,7 +278,8 @@ section { position: relative; }
   height: 100%;
   pointer-events: none;
   z-index: 1;
-  filter: blur(22px);
+  will-change: transform;
+  transform: translateZ(0);
 }
 
 /* Animated grain overlay */
@@ -1819,6 +1821,7 @@ document.querySelectorAll('.project-row').forEach((row, i) => {
 
     const W = canvas.width, H = canvas.height;
     ctx.clearRect(0, 0, W, H);
+    ctx.filter = 'blur(70px) saturate(1.2)';
 
     orbs.forEach((o, i) => {
       const idleX = W * (0.5 + Math.sin(t * o.ax + o.px) * o.idle * 1.4);
@@ -1839,6 +1842,7 @@ document.querySelectorAll('.project-row').forEach((row, i) => {
     });
 
     ctx.globalCompositeOperation = 'source-over';
+    ctx.filter = 'none';
     requestAnimationFrame(draw);
   }
   draw();
@@ -1940,10 +1944,12 @@ document.querySelectorAll('.project-row').forEach((row, i) => {
       grad.addColorStop(0,   `rgba(13,207,190,${alpha.toFixed(4)})`);
       grad.addColorStop(0.5, `rgba(13,207,190,${(alpha * 0.35).toFixed(4)})`);
       grad.addColorStop(1,   `rgba(13,207,190,0)`);
+      ctx.filter = 'blur(18px)';
       ctx.fillStyle = grad;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
       ctx.fill();
+      ctx.filter = 'none';
     }
 
     requestAnimationFrame(draw);
