@@ -473,6 +473,13 @@ section { position: relative; }
 .project-card:hover .card-thumb img,
 .project-card:hover .card-thumb-placeholder { transform: scale(1.06); }
 
+.project-card:hover .card-info {
+  background: linear-gradient(to top,
+    rgba(0,0,0,.95) 0%,
+    rgba(0,0,0,.55) 45%,
+    rgba(0,0,0,.15) 100%);
+}
+
 /* overlay info — always on top */
 .card-info {
   position: absolute;
@@ -482,9 +489,10 @@ section { position: relative; }
   justify-content: space-between;
   padding: 20px 24px 24px;
   background: linear-gradient(to top,
-    rgba(0,0,0,.95) 0%,
-    rgba(0,0,0,.55) 45%,
-    rgba(0,0,0,.15) 100%);
+    rgba(0,0,0,.82) 0%,
+    rgba(0,0,0,.12) 45%,
+    rgba(0,0,0,0) 100%);
+  transition: background .35s ease;
 }
 .card-top {
   display: flex;
