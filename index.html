@@ -642,14 +642,15 @@ section { position: relative; }
   display: grid;
   grid-template-columns: 400px 1fr;
   gap: 100px;
-  align-items: start;
+  align-items: stretch;
 }
 /* Photo card */
 .about-photo {
   width: 400px;
-  height: 400px;
+  height: 100%;
+  min-height: 500px;
   background: var(--dark2);
-  border-radius: 16px;
+  border-radius: 0;
   position: relative;
   overflow: hidden;
   flex-shrink: 0;
