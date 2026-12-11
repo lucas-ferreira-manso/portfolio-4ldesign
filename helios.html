@@ -94,6 +94,12 @@ img { display: block; max-width: 100%; }
 .cs-list li { display: flex; align-items: center; gap: 16px; font-size: 15px; font-weight: 400; color: rgba(255,255,255,.65); padding: 14px 0; border-bottom: 1px solid var(--border-d); }
 .cs-list li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 
+.cs-deliverables { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border-d); border-bottom: 1px solid var(--border-d); }
+.cs-deliv-item { padding: 36px 80px; border-right: 1px solid var(--border-d); }
+.cs-deliv-item:nth-child(3n) { border-right: none; }
+.cs-deliv-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.cs-deliv-val { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.75); line-height: 1.5; }
+
 .screen-row { display: grid; gap: 2px; }
 .screen-row-3 { grid-template-columns: repeat(3, 1fr); }
 .screen-row-2 { grid-template-columns: repeat(2, 1fr); }
@@ -180,6 +186,10 @@ img { display: block; max-width: 100%; }
 
   /* Screen rows */
   .screen-row-3, .screen-row-2 { grid-template-columns: 1fr; gap: 16px; padding: 0 20px 16px; }
+  .cs-deliverables { grid-template-columns: 1fr 1fr; }
+  .cs-deliv-item { padding: 24px 20px; border-right: 1px solid var(--border-d); }
+  .cs-deliv-item:nth-child(3n) { border-right: 1px solid var(--border-d); }
+  .cs-deliv-item:nth-child(even) { border-right: none; }
 }
 
 @media (max-width: 480px) {
@@ -442,17 +452,40 @@ img { display: block; max-width: 100%; }
   </div>
   <div class="cs-right reveal reveal-d2">
     <p class="cs-body">I documented and stress tested every artifact with engineering before handoff. The result: the team went from 2 week design cycles to shipping new features in 4 days.</p>
-    <ul class="cs-list">
-      <li>UX Research & Churn Analysis</li>
-      <li>Onboarding Redesign (7 day activation flow)</li>
-      <li>Session Player: Full Rebuild</li>
-      <li>Progress & Performance Tracking</li>
-      <li>Design System: 180+ Components</li>
-      <li>Coach Dashboard (Web)</li>
-      <li>Figma to Code Handoff Documentation</li>
-    </ul>
   </div>
 </section>
+
+<!-- ═══ 10b. DELIVERABLES GRID ════════════════════════════════ -->
+<div class="cs-deliverables">
+  <div class="cs-deliv-item reveal">
+    <p class="cs-deliv-label">Research</p>
+    <p class="cs-deliv-val">UX Research & Churn Analysis</p>
+  </div>
+  <div class="cs-deliv-item reveal reveal-d1">
+    <p class="cs-deliv-label">Onboarding</p>
+    <p class="cs-deliv-val">7 day activation flow redesign</p>
+  </div>
+  <div class="cs-deliv-item reveal reveal-d2">
+    <p class="cs-deliv-label">Session Player</p>
+    <p class="cs-deliv-val">Full rebuild</p>
+  </div>
+  <div class="cs-deliv-item reveal">
+    <p class="cs-deliv-label">Performance</p>
+    <p class="cs-deliv-val">Progress & performance tracking</p>
+  </div>
+  <div class="cs-deliv-item reveal reveal-d1">
+    <p class="cs-deliv-label">Design System</p>
+    <p class="cs-deliv-val">180+ components</p>
+  </div>
+  <div class="cs-deliv-item reveal reveal-d2">
+    <p class="cs-deliv-label">Coach Dashboard</p>
+    <p class="cs-deliv-val">Web application</p>
+  </div>
+  <div class="cs-deliv-item reveal">
+    <p class="cs-deliv-label">Documentation</p>
+    <p class="cs-deliv-val">Figma to Code handoff</p>
+  </div>
+</div>
 
 <!-- ═══ 9. GALLERY ═════════════════════════════════════════════ -->
 <div id="gallery">
