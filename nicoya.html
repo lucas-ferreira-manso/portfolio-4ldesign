@@ -89,6 +89,12 @@ img { display: block; max-width: 100%; }
 .cs-section { padding: 100px 80px; border-bottom: 1px solid var(--border-d); display: grid; grid-template-columns: 280px 1fr 1fr; gap: 80px; align-items: start; }
 .cs-img { aspect-ratio: 1 / 1; overflow: hidden; border-radius: 16px; background: #0d1e18; }
 .cs-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+
+.cs-deliverables { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border-d); border-bottom: 1px solid var(--border-d); }
+.cs-deliv-item { padding: 36px 80px; border-right: 1px solid var(--border-d); }
+.cs-deliv-item:nth-child(3n) { border-right: none; }
+.cs-deliv-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+.cs-deliv-val { font-size: 14px; font-weight: 400; color: rgba(255,255,255,.75); line-height: 1.5; }
 .cs-section-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
 .cs-heading { font-family: var(--ff-display); font-size: clamp(28px, 3vw, 42px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; color: #fff; }
 .cs-body { font-size: 17px; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,.6); }
@@ -162,6 +168,11 @@ img { display: block; max-width: 100%; }
   /* Case study sections */
   .cs-section { padding: 60px 20px; grid-template-columns: 1fr; gap: 32px; }
   .cs-img { aspect-ratio: 4 / 3; }
+  .cs-deliverables { grid-template-columns: 1fr 1fr; }
+  .cs-deliv-item { padding: 24px 20px; border-right: 1px solid var(--border-d); }
+  .cs-deliv-item:nth-child(2n) { border-right: none; }
+  .cs-deliv-item:nth-child(3n) { border-right: 1px solid var(--border-d); }
+  .cs-deliv-item:nth-child(even) { border-right: none; }
 
   /* Screen rows */
   .screen-row-3, .screen-row-2 { grid-template-columns: 1fr; gap: 16px; padding: 0 20px 16px; }
@@ -401,19 +412,39 @@ img { display: block; max-width: 100%; }
     <p class="cs-body">Every Today widget was redesigned to show meaning alongside data. Not just "Glucose: 112 mg/dL" but "High · Reference 65–99 · ↑8 since January." The trend, the reference range, and the direction of change, in one glance. For a patient managing a chronic condition, that difference is the whole product.</p>
     <p class="cs-body">All of this runs on the Liquid Design System, built entirely by me, from Figma to Xcode. I designed the components in Figma, implemented the 57 component SwiftUI library with Claude as a coding partner, and shipped native flows running on device via TestFlight. The token pipeline goes DTCG → Style Dictionary → Swift, with 32 automated CI checks that catch drift before it reaches production.</p>
     <p class="cs-body">No handoff. No "I'll pass to engineering." Every screen the patient sees in the app was designed by the same person who wrote the SwiftUI code rendering it. That compression, designer and engineer as one, is what made four months enough.</p>
-    <ul class="cs-list">
-      <li>Today Screen: fully personalized widget layout</li>
-      <li>My Care Hub: care plan, labs, assessments, notes unified</li>
-      <li>Onboarding: 8 step setup flow feeding Today personalization</li>
-      <li>Exam & Reports: lab results with historical charts and reference bands</li>
-      <li>Assessments: clinical questionnaires (PHQ 9 and others) in app</li>
-      <li>Liquid DS: 57 SwiftUI components, multibrand token pipeline</li>
-    </ul>
   </div>
   <div class="cs-img reveal reveal-d3">
     <img src="./assets/nicoya/section-widgets.png" alt="Nicoya Widgets and Lab Results">
   </div>
 </section>
+
+<!-- ═══ 8c. DELIVERABLES GRID ═════════════════════════════════ -->
+<div class="cs-deliverables">
+  <div class="cs-deliv-item reveal">
+    <p class="cs-deliv-label">Today Screen</p>
+    <p class="cs-deliv-val">Fully personalized widget layout</p>
+  </div>
+  <div class="cs-deliv-item reveal reveal-d1">
+    <p class="cs-deliv-label">My Care Hub</p>
+    <p class="cs-deliv-val">Care plan, labs, assessments, notes unified</p>
+  </div>
+  <div class="cs-deliv-item reveal reveal-d2">
+    <p class="cs-deliv-label">Onboarding</p>
+    <p class="cs-deliv-val">8 step setup flow feeding Today personalization</p>
+  </div>
+  <div class="cs-deliv-item reveal">
+    <p class="cs-deliv-label">Exam &amp; Reports</p>
+    <p class="cs-deliv-val">Lab results with historical charts and reference bands</p>
+  </div>
+  <div class="cs-deliv-item reveal reveal-d1">
+    <p class="cs-deliv-label">Assessments</p>
+    <p class="cs-deliv-val">Clinical questionnaires (PHQ 9 and others) in app</p>
+  </div>
+  <div class="cs-deliv-item reveal reveal-d2">
+    <p class="cs-deliv-label">Liquid DS</p>
+    <p class="cs-deliv-val">57 SwiftUI components, multibrand token pipeline</p>
+  </div>
+</div>
 
 <!-- ═══ 9. OUTCOME ════════════════════════════════════════════ -->
 <section id="outcome">
