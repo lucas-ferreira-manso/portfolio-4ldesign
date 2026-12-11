@@ -86,7 +86,9 @@ img { display: block; max-width: 100%; }
 .img-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.28); }
 .img-dim { font-size: 11px; font-weight: 500; color: rgba(255,255,255,.14); letter-spacing: .06em; }
 
-.cs-section { padding: 100px 80px; border-bottom: 1px solid var(--border-d); display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; }
+.cs-section { padding: 100px 80px; border-bottom: 1px solid var(--border-d); display: grid; grid-template-columns: 280px 1fr 1fr; gap: 80px; align-items: center; }
+.cs-img { aspect-ratio: 1 / 1; overflow: hidden; border-radius: 16px; background: #0d1e18; }
+.cs-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .cs-section-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
 .cs-heading { font-family: var(--ff-display); font-size: clamp(28px, 3vw, 42px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; color: #fff; }
 .cs-body { font-size: 17px; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,.6); }
@@ -102,9 +104,6 @@ img { display: block; max-width: 100%; }
 .gallery-slot-a { background: linear-gradient(135deg, #060e0c 0%, #0d2018 100%); }
 .gallery-slot-b { background: linear-gradient(135deg, #060c0a 0%, #0a1a12 100%); }
 .gallery-slot-c { background: linear-gradient(135deg, #060e0c 0%, #081610 100%); }
-
-.cs-section-img { width: 100%; border-bottom: 1px solid var(--border-d); overflow: hidden; background: #060e0c; }
-.cs-section-img img { width: 100%; height: auto; display: block; }
 
 #outcome { padding: 120px 80px; border-bottom: 1px solid var(--border-d); background: var(--dark2); }
 .outcome-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 32px; }
@@ -162,6 +161,7 @@ img { display: block; max-width: 100%; }
 
   /* Case study sections */
   .cs-section { padding: 60px 20px; grid-template-columns: 1fr; gap: 32px; }
+  .cs-img { aspect-ratio: 4 / 3; }
 
   /* Screen rows */
   .screen-row-3, .screen-row-2 { grid-template-columns: 1fr; gap: 16px; padding: 0 20px 16px; }
@@ -371,12 +371,10 @@ img { display: block; max-width: 100%; }
     <p class="cs-body">The original onboarding was sequential gates: legal, permissions, done. It had no connection to what the app would look like on the other side. I redesigned it as a setup flow: each step collects the preference data that determines which widgets appear on Today, what goals are prefilled, and what data sources are connected from day one.</p>
     <p class="cs-body">I replaced clinical imagery with nature photography: warmth before data. Notification permission is requested in context, at the moment it's relevant, not at cold start. By the time the patient sees Today, it already reflects them.</p>
   </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya/section-onboarding.png" alt="Nicoya Onboarding Flow">
+  </div>
 </section>
-
-<!-- ═══ 6b. ONBOARDING IMAGE ═══════════════════════════════════ -->
-<div class="cs-section-img reveal">
-  <img src="./assets/nicoya/section-onboarding.png" alt="Nicoya Onboarding Flow">
-</div>
 
 <!-- ═══ 7. MY CARE ═════════════════════════════════════════════ -->
 <section class="cs-section">
@@ -388,12 +386,10 @@ img { display: block; max-width: 100%; }
     <p class="cs-body">My Care was the biggest structural decision in the redesign. Before: a list of care tasks assigned by the provider. After: a hub where the patient sees everything that matters: their care plan, lab results, assessments, notes, organized around what the provider understands they need to focus on right now.</p>
     <p class="cs-body">The key shift is provider intent surfaced to the patient. Instead of "here are your tasks," My Care answers "here is what your team is tracking for you, and here is why." Lab results appear in context. Assessments are framed by the clinical question they answer. The patient feels accompanied, not administered.</p>
   </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya/section-mycare.webp" alt="Nicoya My Care Hub">
+  </div>
 </section>
-
-<!-- ═══ 7b. MY CARE IMAGE ══════════════════════════════════════ -->
-<div class="cs-section-img reveal">
-  <img src="./assets/nicoya/section-mycare.webp" alt="Nicoya My Care Hub">
-</div>
 
 <!-- ═══ 8. WIDGETS & SYSTEM ════════════════════════════════════ -->
 <section class="cs-section">
@@ -414,12 +410,10 @@ img { display: block; max-width: 100%; }
       <li>Liquid DS: 57 SwiftUI components, multibrand token pipeline</li>
     </ul>
   </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya/section-widgets.png" alt="Nicoya Widgets and Lab Results">
+  </div>
 </section>
-
-<!-- ═══ 8b. WIDGETS IMAGE ══════════════════════════════════════ -->
-<div class="cs-section-img reveal">
-  <img src="./assets/nicoya/section-widgets.png" alt="Nicoya Widgets and Lab Results">
-</div>
 
 <!-- ═══ 9. OUTCOME ════════════════════════════════════════════ -->
 <section id="outcome">
