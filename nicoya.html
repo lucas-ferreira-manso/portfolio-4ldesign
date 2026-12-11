@@ -103,6 +103,9 @@ img { display: block; max-width: 100%; }
 .gallery-slot-b { background: linear-gradient(135deg, #060c0a 0%, #0a1a12 100%); }
 .gallery-slot-c { background: linear-gradient(135deg, #060e0c 0%, #081610 100%); }
 
+.cs-section-img { width: 100%; border-bottom: 1px solid var(--border-d); overflow: hidden; background: #060e0c; }
+.cs-section-img img { width: 100%; height: auto; display: block; }
+
 #outcome { padding: 120px 80px; border-bottom: 1px solid var(--border-d); background: var(--dark2); }
 .outcome-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 32px; }
 .outcome-statement { font-family: var(--ff-display); font-size: clamp(32px, 4.5vw, 64px); font-weight: 700; letter-spacing: -.05em; line-height: 1.05; color: #fff; max-width: 900px; margin-bottom: 48px; }
@@ -380,6 +383,11 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
+<!-- ═══ 6b. ONBOARDING IMAGE ═══════════════════════════════════ -->
+<div class="cs-section-img reveal">
+  <img src="./assets/nicoya/section-onboarding.png" alt="Nicoya Onboarding Flow">
+</div>
+
 <!-- ═══ 7. MY CARE ═════════════════════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
@@ -391,6 +399,11 @@ img { display: block; max-width: 100%; }
     <p class="cs-body">The key shift is provider intent surfaced to the patient. Instead of "here are your tasks," My Care answers "here is what your team is tracking for you, and here is why." Lab results appear in context. Assessments are framed by the clinical question they answer. The patient feels accompanied, not administered.</p>
   </div>
 </section>
+
+<!-- ═══ 7b. MY CARE IMAGE ══════════════════════════════════════ -->
+<div class="cs-section-img reveal">
+  <img src="./assets/nicoya/section-mycare.webp" alt="Nicoya My Care Hub">
+</div>
 
 <!-- ═══ 8. WIDGETS & SYSTEM ════════════════════════════════════ -->
 <section class="cs-section">
@@ -413,20 +426,12 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- ═══ 9. GALLERY ═════════════════════════════════════════════ -->
-<div id="gallery">
-  <div class="gallery-slot tall gallery-slot-a reveal">
-    <img src="./assets/nicoya/gallery-tall.png" alt="My Care: Patient Hub">
-  </div>
-  <div class="gallery-slot gallery-slot-b reveal reveal-d1">
-    <img src="./assets/nicoya/gallery-tr.png" alt="Exam Report: Lab Results">
-  </div>
-  <div class="gallery-slot gallery-slot-c reveal reveal-d2">
-    <img src="./assets/nicoya/gallery-br.png" alt="Questionnaire Flow">
-  </div>
+<!-- ═══ 8b. WIDGETS IMAGE ══════════════════════════════════════ -->
+<div class="cs-section-img reveal">
+  <img src="./assets/nicoya/section-widgets.png" alt="Nicoya Widgets and Lab Results">
 </div>
 
-<!-- ═══ 10. OUTCOME ════════════════════════════════════════════ -->
+<!-- ═══ 9. OUTCOME ════════════════════════════════════════════ -->
 <section id="outcome">
   <p class="outcome-label reveal">Impact</p>
   <h3 class="outcome-statement reveal reveal-d1">A redesign that became <em>the product direction</em>, designed in Figma, built in SwiftUI, running natively on device. By one person.</h3>
