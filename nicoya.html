@@ -86,7 +86,8 @@ img { display: block; max-width: 100%; }
 .img-label { font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.28); }
 .img-dim { font-size: 11px; font-weight: 500; color: rgba(255,255,255,.14); letter-spacing: .06em; }
 
-.cs-section { padding: 100px 80px; border-bottom: 1px solid var(--border-d); display: grid; grid-template-columns: 280px 1fr 1fr; gap: 80px; align-items: start; }
+.cs-section { padding: 100px 80px; border-bottom: 1px solid var(--border-d); display: grid; grid-template-columns: 240px 1fr 1.4fr; gap: 60px; align-items: start; }
+.cs-section .cs-body { font-size: 15px; line-height: 1.75; }
 .cs-img { aspect-ratio: 1 / 1; overflow: hidden; border-radius: 16px; background: #0d1e18; }
 .cs-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
@@ -409,9 +410,8 @@ img { display: block; max-width: 100%; }
     <h3 class="cs-heading">Numbers without context are noise. I built the context in.</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">Every Today widget was redesigned to show meaning alongside data. Not just "Glucose: 112 mg/dL" but "High · Reference 65–99 · ↑8 since January." The trend, the reference range, and the direction of change, in one glance. For a patient managing a chronic condition, that difference is the whole product.</p>
-    <p class="cs-body">All of this runs on the Liquid Design System, built entirely by me, from Figma to Xcode. I designed the components in Figma, implemented the 57 component SwiftUI library with Claude as a coding partner, and shipped native flows running on device via TestFlight. The token pipeline goes DTCG → Style Dictionary → Swift, with 32 automated CI checks that catch drift before it reaches production.</p>
-    <p class="cs-body">No handoff. No "I'll pass to engineering." Every screen the patient sees in the app was designed by the same person who wrote the SwiftUI code rendering it. That compression, designer and engineer as one, is what made four months enough.</p>
+    <p class="cs-body">Every Today widget was redesigned to show meaning alongside data. Not just "Glucose: 112 mg/dL" but "High · Reference 65–99 · ↑8 since January." The trend, the reference range, and the direction of change, in one glance.</p>
+    <p class="cs-body">All of this runs on the Liquid Design System, built entirely by me from Figma to Xcode. No handoff. Every screen the patient sees was designed by the same person who wrote the SwiftUI code rendering it.</p>
   </div>
   <div class="cs-img reveal reveal-d3">
     <img src="./assets/nicoya/section-widgets.png" alt="Nicoya Widgets and Lab Results">
