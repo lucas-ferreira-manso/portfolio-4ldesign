@@ -74,7 +74,10 @@ img { display: block; max-width: 100%; }
 .image-single { width: 100%; overflow: hidden; }
 .image-single img { width: 100%; height: auto; display: block; }
 
-.cs-section { padding: 100px 80px; border-bottom: 1px solid var(--border-d); display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; }
+.case-wrap { max-width: 1440px; margin: 0 auto; width: 100%; }
+.cs-section { padding: 100px 80px; border-bottom: 1px solid var(--border-d); display: grid; grid-template-columns: 280px 1fr 1.3fr; gap: 60px; align-items: start; }
+.cs-img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 16px; background: #0d1e18; align-self: start; width: 100%; }
+.cs-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .cs-section-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 16px; }
 .cs-heading { font-family: var(--ff-display); font-size: clamp(28px, 3vw, 42px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; color: #fff; }
 .cs-body { font-size: 17px; font-weight: 300; line-height: 1.8; color: rgba(255,255,255,.6); }
@@ -142,6 +145,7 @@ img { display: block; max-width: 100%; }
 
   /* Case study sections */
   .cs-section { padding: 60px 20px; grid-template-columns: 1fr; gap: 32px; }
+  .cs-img { aspect-ratio: 4 / 3; }
 
   /* Gallery */
   #gallery { grid-template-columns: 1fr; grid-template-rows: auto; }
@@ -329,6 +333,9 @@ img { display: block; max-width: 100%; }
   <img src="./assets/nicoya-web/cover.png" alt="Nicoya Web App">
 </div>
 
+<!-- ═══ CASE WRAP ═══════════════════════════════════════════════ -->
+<div class="case-wrap">
+
 <!-- ═══ 4. OVERVIEW ════════════════════════════════════════════ -->
 <section id="overview">
   <div class="overview-left reveal">
@@ -341,11 +348,6 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- ═══ 5. IMAGE SINGLE ═════════════════════════════════════════ -->
-<div class="image-single reveal">
-  <img src="./assets/nicoya-web/img-1300x480.png" alt="Nicoya Provider Dashboard">
-</div>
-
 <!-- ═══ 6. MULTI-BRAND ════════════════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
@@ -355,6 +357,9 @@ img { display: block; max-width: 100%; }
   <div class="cs-right reveal reveal-d2">
     <p class="cs-body">The design system had to serve Nicoya, Arii and HeadsUp, each with its own color identity, each in light and dark themes. The architecture is a cascade: design tokens → layout → components → pages → responsive. Each layer builds on the previous one and can't break it.</p>
     <p class="cs-body">The hardest part was CSS specificity. The brand selector and the theme selector had to be declared in a precise order: <code style="font-family:monospace;font-size:14px;color:var(--accent);">[data-brand][data-theme]</code>. Getting it wrong means the brand's light values silently erase the base dark theme. That's the kind of subtle failure that only surfaces two weeks later, in a demo, in front of a client. The token pipeline and CI check stop it at the PR.</p>
+  </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya-web/img-1920x1600.png" alt="Multi Brand Design System">
   </div>
 </section>
 
@@ -367,14 +372,9 @@ img { display: block; max-width: 100%; }
   <div class="cs-right reveal reveal-d2">
     <p class="cs-body">The console covers every workflow a provider needs: patient overview, lab markers, care programs (the practitioner's view and the patient's view of the same program), Chat, Report Studio and Report Builder, Notification Center, Billing, Branding configurator, Practice Integrations, ADHD Review, Cohort management, and more.</p>
     <p class="cs-body">Every screen was designed in Figma and built in production ready HTML and CSS: 49 components, ~23k lines of CSS, ~15k of JavaScript. The same design decisions that show up in the Figma frame show up in the browser with no translation layer in between.</p>
-    <ul class="cs-list">
-      <li>Patient Overview · Charts · Lab Markers · Programs</li>
-      <li>Chat · Report Studio · Report Builder · Report Agent</li>
-      <li>Notification Center · Settings · Billing</li>
-      <li>Branding configurator · Practice Integrations</li>
-      <li>ADHD Review · Cohort · Custom Views · Nutrition</li>
-      <li>Onboarding flow · Provider and patient perspectives</li>
-    </ul>
+  </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya-web/img-960x800.png" alt="30 Provider Console Screens">
   </div>
 </section>
 
@@ -388,20 +388,10 @@ img { display: block; max-width: 100%; }
     <p class="cs-body">Every design system document becomes outdated. The fix isn't discipline; it's a gate. I built a 12k line storybook of every component in the system, and a sync script (<code style="font-family:monospace;font-size:14px;color:var(--accent);">sync-doc-components.py</code>) that checks it on every PR. If a component and its documentation diverge, the build fails. The storybook is always current, not aspirationally.</p>
     <p class="cs-body">The Figma to CSS token pipeline works the same way: a plugin exports the design variables, a build script resolves them, and a CI check fails the PR when the CSS has moved away from what Figma says. The source of truth is Figma. The pipeline enforces it. The documentation proves it.</p>
   </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya-web/img-960x800-b.png" alt="Living Documentation Storybook">
+  </div>
 </section>
-
-<!-- ═══ 9. GALLERY ═════════════════════════════════════════════ -->
-<div id="gallery">
-  <div class="gallery-slot tall reveal">
-    <img src="./assets/nicoya-web/img-1920x1600.png" alt="Report Studio" style="width:100%;height:100%;object-fit:cover;display:block;">
-  </div>
-  <div class="gallery-slot reveal reveal-d1">
-    <img src="./assets/nicoya-web/img-960x800.png" alt="Patient Lab Markers" style="width:100%;height:100%;object-fit:cover;display:block;">
-  </div>
-  <div class="gallery-slot reveal reveal-d2">
-    <img src="./assets/nicoya-web/img-960x800-b.png" alt="Report Studio" style="width:100%;height:100%;object-fit:cover;display:block;">
-  </div>
-</div>
 
 <!-- ═══ 10. OUTCOME ════════════════════════════════════════════ -->
 <section id="outcome">
@@ -433,6 +423,8 @@ img { display: block; max-width: 100%; }
     </span>
   </a>
 </section>
+
+</div><!-- /case-wrap -->
 
 <!-- ═══ 12. FOOTER ═════════════════════════════════════════════ -->
 <footer id="footer">
