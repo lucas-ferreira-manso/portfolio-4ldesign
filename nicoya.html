@@ -306,6 +306,67 @@ img { display: block; max-width: 100%; }
   .persona-strip { grid-template-columns: 1fr; gap: 12px; padding: 32px 20px; }
   .persona-cta { flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px 20px; }
 }
+/* ─── CASE BLOCKS (Plan, Decisions, Impact, Learnings) ────── */
+.blk { padding: 100px 80px; border-bottom: 1px solid var(--border-d); }
+.blk.alt { background: #0a0a0a; }
+.blk-head { display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; margin-bottom: 56px; }
+.blk-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 14px; }
+.blk-title { font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; color: #fff; max-width: 18em; }
+.glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.glance .feature-metric-lbl { font-size: 14px; }
+.ctx-grid { display: grid; grid-template-columns: 280px 1fr; gap: 80px; }
+.ctx-list { list-style: none; margin-top: 28px; display: grid; gap: 0; }
+.ctx-list li { display: grid; grid-template-columns: 56px 1fr; padding: 18px 0; border-top: 1px solid var(--border-d); font-size: 17px; font-weight: 300; line-height: 1.5; color: rgba(255,255,255,.8); }
+.ctx-list li:last-child { border-bottom: 1px solid var(--border-d); }
+.ctx-list span { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); padding-top: 4px; }
+.plan-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.plan-step { border-top: 1px solid var(--border-d); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.plan-step-num { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); }
+.plan-step-title { font-family: var(--ff-display); font-size: 28px; font-weight: 600; letter-spacing: -.03em; color: #fff; line-height: 1.1; }
+.plan-step-sub { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.5); line-height: 1.5; }
+.plan-method { margin-top: 40px; padding: 20px 24px; border: 1px solid var(--border-d); border-radius: 4px; font-size: 15px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.7); }
+.plan-method strong { color: #fff; font-weight: 500; }
+.decision-list { display: grid; gap: 0; }
+.decision-row { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 16px 0; border-top: 1px solid var(--border-d); }
+.decision-row:last-child { border-bottom: 1px solid var(--border-d); }
+.decision-key { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 6px; }
+.decision-val { font-size: 16px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.75); }
+.decision-val strong { color: #fff; font-weight: 500; }
+.feature-section .feature-col-left { gap: 40px; }
+.impact-group { margin-top: 0; }
+.impact-group + .impact-group { margin-top: 40px; }
+.impact-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--border-d); }
+.impact-group-name { font-family: var(--ff-display); font-size: 22px; font-weight: 600; letter-spacing: -.03em; color: #fff; }
+.impact-group-src { font-size: 12px; font-weight: 400; color: rgba(255,255,255,.5); text-align: right; }
+.impact-group-src b { color: var(--accent); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 9px; margin-right: 8px; }
+.impact-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06); font-size: 15px; font-weight: 300; color: rgba(255,255,255,.7); align-items: baseline; }
+.impact-row.impact-cols { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.35); border-top: none; padding-top: 0; }
+.impact-row .impact-delta { color: var(--accent); font-weight: 600; }
+.learnings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.learning { border-top: 1px solid var(--border-d); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.learning-title { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.learning-text { font-size: 17px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.8); }
+@media (max-width: 900px) {
+  .blk { padding: 56px 20px; }
+  .blk-head, .ctx-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; }
+  .blk-label { padding-top: 0; }
+  .glance, .plan-steps, .learnings { grid-template-columns: 1fr; gap: 28px; }
+  .decision-row { grid-template-columns: 1fr; gap: 4px; }
+  .impact-group-head { flex-direction: column; gap: 6px; }
+  .impact-group-src { text-align: left; }
+  .impact-row { grid-template-columns: 1fr 1fr 1fr; font-size: 14px; }
+  .impact-row > :first-child { grid-column: 1 / -1; color: #fff; }
+  .impact-row.impact-cols > :first-child { display: none; }
+}
+@media (max-width: 560px) {
+  .ph-meta-item, .ph-meta-item:not(:first-child) { padding-left: 0 !important; }
+}
+
+.cs-right .decision-list { margin-top: 0; }
+.cs-section.no-img { grid-template-columns: 280px 1fr; }
+.plan-steps.five { grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.impact-row.three { grid-template-columns: 2fr 1fr 2fr; }
+@media (max-width: 900px) { .plan-steps.five { grid-template-columns: 1fr; } .cs-section.no-img { grid-template-columns: 1fr; } .impact-row.three { grid-template-columns: 1fr 2fr; } .impact-row.three > :first-child { grid-column: 1 / -1; } }
 </style>
 </head>
 <body>
@@ -349,24 +410,24 @@ img { display: block; max-width: 100%; }
     <span class="ph-date">2026</span>
   </div>
   <p class="ph-description reveal reveal-d1">
-    Redesign of a health platform connecting wearables, labs and medical records into one patient experience. I designed every screen in Figma, built the SwiftUI component library that powers them, and shipped native flows running on device via TestFlight, closing the full loop from design decision to native app.
+    A redesign of Nicoya, Arii Wellness's patient app, connecting wearables, labs and medical records into one experience. I was the principal designer, working with iOS and Android developers and a PM, and I built the SwiftUI library that became the product's library.
   </p>
   <div class="ph-meta-row reveal reveal-d2">
     <div class="ph-meta-item">
-      <div class="ph-meta-label">Client</div>
-      <div class="ph-meta-val">Arii Wellness</div>
+      <div class="ph-meta-label">Role</div>
+      <div class="ph-meta-val">Principal Product Designer</div>
     </div>
     <div class="ph-meta-item">
-      <div class="ph-meta-label">Industry</div>
-      <div class="ph-meta-val">Health · Digital Wellness</div>
-    </div>
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">My Contributions</div>
-      <div class="ph-meta-val">Design · SwiftUI Engineering · Design System Architecture</div>
+      <div class="ph-meta-label">Team</div>
+      <div class="ph-meta-val">An iOS developer, an Android developer and a PM</div>
     </div>
     <div class="ph-meta-item">
       <div class="ph-meta-label">Timeline</div>
-      <div class="ph-meta-val">4 Months</div>
+      <div class="ph-meta-val">4 months</div>
+    </div>
+    <div class="ph-meta-item">
+      <div class="ph-meta-label">Platform</div>
+      <div class="ph-meta-val">iOS and Android</div>
     </div>
   </div>
 </section>
@@ -382,114 +443,265 @@ img { display: block; max-width: 100%; }
 <!-- ═══ PERSONA STRIP ═════════════════════════════════════════ -->
 <div class="persona-strip reveal" data-for="studio" hidden>
   <div class="persona-strip-label">Business result</div>
-  <p class="persona-strip-text">A redesign that became the product direction, running natively on device, with 57 SwiftUI components built by one person.</p>
+  <p class="persona-strip-text">A redesign and a SwiftUI library that became the source of truth for the product, running natively on device.</p>
 </div>
 <div class="persona-strip reveal" data-for="hire" hidden>
   <div class="persona-strip-label">Role and collaboration</div>
-  <p class="persona-strip-text">Principal Product Designer. A SwiftUI design system, motion and Xcode handoff, taking one person from Figma to TestFlight.</p>
+  <p class="persona-strip-text">Principal Product Designer. Designed the patient app with an iOS developer, an Android developer and a PM, and built the SwiftUI library that became the product's library.</p>
 </div>
 
 <!-- ═══ 4. OVERVIEW ════════════════════════════════════════════ -->
-<section id="overview">
-  <div class="overview-left reveal">
-    <p class="overview-section-label">Overview</p>
-    <h3 class="overview-statement">I redesigned the architecture. The data was already there. The experience wasn't.</h3>
+<!-- ═══ IMPACT AT A GLANCE ═══════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Impact at a glance</p>
+    <h3 class="blk-title">A patient app, and a library that became the product's.</h3>
   </div>
-  <div class="overview-right reveal reveal-d2">
-    <p class="overview-body">Nicoya is Arii Wellness's patient facing health platform. When I joined, the product had the right data (wearables, CGMs, lab results from Quest Diagnostics, care team notes) but the wrong architecture. Data was siloed. The Today Screen showed generic widgets. My Care was a list of tasks. Onboarding was a gate.</p>
-    <p class="overview-body">The redesign had a clear north star: transform Nicoya into an app where patients genuinely understand their health, and where every screen reflects what their provider actually wants them to focus on. I did the product design and built the design system that made it real.</p>
-  </div>
-</section>
-
-<!-- ═══ 6. ONBOARDING ══════════════════════════════════════════ -->
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">01. Onboarding</p>
-    <h3 class="cs-heading">Every question builds the screen the patient will live in.</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">The original onboarding was sequential gates: legal, permissions, done. It had no connection to what the app would look like on the other side. I redesigned it as a setup flow: each step collects the preference data that determines which widgets appear on Today, what goals are prefilled, and what data sources are connected from day one.</p>
-    <p class="cs-body">I replaced clinical imagery with nature photography: warmth before data. Notification permission is requested in context, at the moment it's relevant, not at cold start. By the time the patient sees Today, it already reflects them.</p>
-  </div>
-  <div class="cs-img reveal reveal-d3">
-    <img src="./assets/nicoya/section-onboarding.png" alt="Nicoya Onboarding Flow">
-  </div>
-</section>
-
-<!-- ═══ 7. MY CARE ═════════════════════════════════════════════ -->
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">02. My Care</p>
-    <h3 class="cs-heading">From task list to the center of the patient's health world.</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">My Care was the biggest structural decision in the redesign. Before: a list of care tasks assigned by the provider. After: a hub where the patient sees everything that matters: their care plan, lab results, assessments, notes, organized around what the provider understands they need to focus on right now.</p>
-    <p class="cs-body">The key shift is provider intent surfaced to the patient. Instead of "here are your tasks," My Care answers "here is what your team is tracking for you, and here is why." Lab results appear in context. Assessments are framed by the clinical question they answer. The patient feels accompanied, not administered.</p>
-  </div>
-  <div class="cs-img reveal reveal-d3">
-    <img src="./assets/nicoya/section-mycare.webp" alt="Nicoya My Care Hub">
-  </div>
-</section>
-
-<!-- ═══ 8. WIDGETS & SYSTEM ════════════════════════════════════ -->
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">03. Widgets & System</p>
-    <h3 class="cs-heading">Numbers without context are noise. I built the context in.</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">Every Today widget was redesigned to show meaning alongside data. Not just "Glucose: 112 mg/dL" but "High · Reference 65–99 · ↑8 since January." The trend, the reference range, and the direction of change, in one glance.</p>
-    <p class="cs-body">All of this runs on the Liquid Design System, built entirely by me from Figma to Xcode. No handoff. Every screen the patient sees was designed by the same person who wrote the SwiftUI code rendering it.</p>
-  </div>
-  <div class="cs-img reveal reveal-d3">
-    <img src="./assets/nicoya/section-widgets.png" alt="Nicoya Widgets and Lab Results">
-  </div>
-</section>
-
-<!-- ═══ 8c. DELIVERABLES GRID ═════════════════════════════════ -->
-<div class="cs-deliverables">
-  <div class="cs-deliv-item reveal">
-    <p class="cs-deliv-label">Today Screen</p>
-    <p class="cs-deliv-val">Fully personalized widget layout</p>
-  </div>
-  <div class="cs-deliv-item reveal reveal-d1">
-    <p class="cs-deliv-label">My Care Hub</p>
-    <p class="cs-deliv-val">Care plan, labs, assessments, notes unified</p>
-  </div>
-  <div class="cs-deliv-item reveal reveal-d2">
-    <p class="cs-deliv-label">Onboarding</p>
-    <p class="cs-deliv-val">8 step setup flow feeding Today personalization</p>
-  </div>
-  <div class="cs-deliv-item reveal">
-    <p class="cs-deliv-label">Exam &amp; Reports</p>
-    <p class="cs-deliv-val">Lab results with historical charts and reference bands</p>
-  </div>
-  <div class="cs-deliv-item reveal reveal-d1">
-    <p class="cs-deliv-label">Assessments</p>
-    <p class="cs-deliv-val">Clinical questionnaires (PHQ 9 and others) in app</p>
-  </div>
-  <div class="cs-deliv-item reveal reveal-d2">
-    <p class="cs-deliv-label">Liquid DS</p>
-    <p class="cs-deliv-val">57 SwiftUI components, multibrand token pipeline</p>
-  </div>
-</div>
-
-<!-- ═══ 9. OUTCOME ════════════════════════════════════════════ -->
-<section id="outcome">
-  <p class="outcome-label reveal">Impact</p>
-  <h3 class="outcome-statement reveal reveal-d1">A redesign that became <em>the product direction</em>, designed in Figma, built in SwiftUI, running natively on device. By one person.</h3>
-  <div class="outcome-metrics reveal reveal-d2">
-    <div class="metric-box">
-      <div class="metric-num">57</div>
-      <div class="metric-desc">SwiftUI components, Figma<br>to native in one pipeline</div>
+  <div class="glance">
+    <div class="feature-metric">
+      <span class="feature-metric-val">57</span>
+      <span class="feature-metric-lbl">SwiftUI components<br>Now the product's library</span>
     </div>
-    <div class="metric-box">
-      <div class="metric-num">TestFlight</div>
-      <div class="metric-desc">Native flows running on<br>device, not a prototype</div>
+    <div class="feature-metric">
+      <span class="feature-metric-val">8</span>
+      <span class="feature-metric-lbl">Step onboarding<br>Feeding Today personalization</span>
     </div>
-    <div class="metric-box">
-      <div class="metric-num">1</div>
-      <div class="metric-desc">Person closing the loop:<br>design, code, CI, ship</div>
+    <div class="feature-metric">
+      <span class="feature-metric-val">Native</span>
+      <span class="feature-metric-lbl">Flows running on device via TestFlight<br>Not a prototype</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTEXT ══════════════════════════════════════════════ -->
+<section class="blk alt reveal">
+  <div class="ctx-grid">
+    <p class="blk-label">Context</p>
+    <div>
+      <h3 class="blk-title">The right data, the wrong architecture.</h3>
+      <p class="overview-body" style="margin-top:28px;">Nicoya is Arii Wellness's patient facing health platform. It had the right data (wearables, CGMs, lab results from Quest Diagnostics, care team notes), but data was siloed. I was the principal designer, working with an iOS developer, an Android developer and a PM, with research done with patients. Three things needed to change:</p>
+      <ul class="ctx-list">
+        <li><span>01</span>Onboarding was a gate, with no connection to what the app became</li>
+        <li><span>02</span>My Care was a list of tasks</li>
+        <li><span>03</span>Today showed generic widgets, with numbers and no context</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLAN ═════════════════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Plan</p>
+    <h3 class="blk-title">From patient research to a native library.</h3>
+  </div>
+  <div class="plan-steps five">
+    <div class="plan-step">
+      <span class="plan-step-num">01</span>
+      <span class="plan-step-title">Research</span>
+      <span class="plan-step-sub">Research done with patients.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">02</span>
+      <span class="plan-step-title">Benchmark</span>
+      <span class="plan-step-sub">Pliability and HELIOS, for onboarding and data visualization.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">03</span>
+      <span class="plan-step-title">Redesign</span>
+      <span class="plan-step-sub">Onboarding, Today, My Care, Exam and Reports, Assessments.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">04</span>
+      <span class="plan-step-title">SwiftUI library</span>
+      <span class="plan-step-sub">57 components and a multibrand token pipeline.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">05</span>
+      <span class="plan-step-title">Handoff</span>
+      <span class="plan-step-sub">Motion and Xcode handoff to the iOS and Android developers.</span>
+    </div>
+  </div>
+  <p class="plan-method"><strong>North star:</strong> an app where patients genuinely understand their health, and where every screen reflects what their provider wants them to focus on.</p>
+</section>
+
+<!-- ═══ KEY DECISIONS ════════════════════════════════════════ -->
+<section class="blk alt reveal" style="padding-bottom:0;border-bottom:none;">
+  <div class="blk-head" style="margin-bottom:0;">
+    <p class="blk-label">Key decisions</p>
+    <h3 class="blk-title">Four for the patient, one for the team.</h3>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">Decision 01</p>
+    <h3 class="cs-heading">Onboarding</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Turn onboarding into a setup flow.</strong> Each step collects the preferences that decide which widgets appear on Today, which goals are prefilled and which data sources are connected from day one. Nature photography instead of clinical imagery, and notification permission asked in context.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">Research done with patients.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">An 8 step setup that feeds Today personalization.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya/section-onboarding.png" alt="Nicoya onboarding flow">
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">Decision 02</p>
+    <h3 class="cs-heading">My Care</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Make My Care the center of the patient's health world.</strong> From a list of tasks to a hub with the care plan, lab results, assessments and notes, organized around what the provider needs the patient to focus on.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">Research done with patients.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">Provider intent is surfaced to the patient: here is what your team is tracking, and why.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya/section-mycare.webp" alt="Nicoya My Care hub">
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">Decision 03</p>
+    <h3 class="cs-heading">Widgets with context</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Show meaning next to every number.</strong> Not just glucose at 112 mg/dL, but high, reference 65 to 99, up 8 since January.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">Research done with patients.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">The trend, the reference range and the direction of change, in one glance.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya/section-widgets.png" alt="Nicoya widgets and lab results">
+  </div>
+</section>
+
+<section class="cs-section no-img">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">Decision 04</p>
+    <h3 class="cs-heading">Scope</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Improve some flows and remove features I judged low value for the end user.</strong></p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Trade off</span>
+        <p class="decision-val">I did not have the chance to interview patients or run research to validate those removals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section no-img">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">Decision 05</p>
+    <h3 class="cs-heading">SwiftUI library</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Build the Liquid Design System in SwiftUI.</strong> 57 components and a multibrand token pipeline, componentized from the start.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">Componentized code makes every change easier and speeds up UI delivery to the developers.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">The design and the library became the source of truth, and the library became the product's library.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ IMPACT ═══════════════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Impact</p>
+    <h3 class="blk-title">What changed for the team, and what shipped.</h3>
+  </div>
+
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">Product and team</span>
+      <span class="impact-group-src"><b>Qualitative</b></span>
+    </div>
+    <div class="impact-row three impact-cols"><span>Area</span><span>Outcome</span><span>Context</span></div>
+    <div class="impact-row three"><span>Source of truth</span><span class="impact-delta">Adopted</span><span>The design and the UI library</span></div>
+    <div class="impact-row three"><span>Changes</span><span class="impact-delta">Easier</span><span>Everything is componentized in SwiftUI</span></div>
+    <div class="impact-row three"><span>Handoff</span><span class="impact-delta">Faster</span><span>UI delivered to the developers more effectively and with more agility</span></div>
+  </div>
+
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">Delivery</span>
+      <span class="impact-group-src"><b>Delivery</b></span>
+    </div>
+    <div class="impact-row three impact-cols"><span>Area</span><span>Result</span><span>Context</span></div>
+    <div class="impact-row three"><span>Components</span><span class="impact-delta">57</span><span>SwiftUI, with a multibrand token pipeline</span></div>
+    <div class="impact-row three"><span>Onboarding</span><span class="impact-delta">8 steps</span><span>A setup flow that feeds Today personalization</span></div>
+    <div class="impact-row three"><span>Screens</span><span class="impact-delta">5 areas</span><span>Today, My Care, Exam and Reports, Assessments, Onboarding</span></div>
+    <div class="impact-row three"><span>Native flows</span><span class="impact-delta">On device</span><span>Running via TestFlight</span></div>
+  </div>
+</section>
+
+<!-- ═══ LEARNINGS ════════════════════════════════════════════ -->
+<section class="blk alt reveal">
+  <div class="blk-head">
+    <p class="blk-label">Learnings</p>
+    <h3 class="blk-title">A new technology that sped up handoff.</h3>
+  </div>
+  <div class="learnings">
+    <div class="learning">
+      <span class="learning-title">What worked</span>
+      <p class="learning-text">The UI library. It became the product's library.</p>
+    </div>
+    <div class="learning">
+      <span class="learning-title">What I learned</span>
+      <p class="learning-text">A new technology, SwiftUI, let me speed up UI delivery to the developers and made the handoff more effective and agile.</p>
+    </div>
+    <div class="learning">
+      <span class="learning-title">What I would change</span>
+      <p class="learning-text">I would validate the removed features with patient interviews or research. I did not have the opportunity.</p>
     </div>
   </div>
 </section>

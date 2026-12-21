@@ -221,6 +221,63 @@ img { display: block; max-width: 100%; }
   .persona-strip { grid-template-columns: 1fr; gap: 12px; padding: 32px 20px; }
   .persona-cta { flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px 20px; }
 }
+/* ─── CASE BLOCKS (Plan, Decisions, Impact, Learnings) ────── */
+.blk { padding: 100px 80px; border-bottom: 1px solid var(--border-d); }
+.blk.alt { background: #0a0a0a; }
+.blk-head { display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; margin-bottom: 56px; }
+.blk-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 14px; }
+.blk-title { font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; color: #fff; max-width: 18em; }
+.glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.glance .feature-metric-lbl { font-size: 14px; }
+.ctx-grid { display: grid; grid-template-columns: 280px 1fr; gap: 80px; }
+.ctx-list { list-style: none; margin-top: 28px; display: grid; gap: 0; }
+.ctx-list li { display: grid; grid-template-columns: 56px 1fr; padding: 18px 0; border-top: 1px solid var(--border-d); font-size: 17px; font-weight: 300; line-height: 1.5; color: rgba(255,255,255,.8); }
+.ctx-list li:last-child { border-bottom: 1px solid var(--border-d); }
+.ctx-list span { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); padding-top: 4px; }
+.plan-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.plan-step { border-top: 1px solid var(--border-d); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.plan-step-num { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); }
+.plan-step-title { font-family: var(--ff-display); font-size: 28px; font-weight: 600; letter-spacing: -.03em; color: #fff; line-height: 1.1; }
+.plan-step-sub { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.5); line-height: 1.5; }
+.plan-method { margin-top: 40px; padding: 20px 24px; border: 1px solid var(--border-d); border-radius: 4px; font-size: 15px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.7); }
+.plan-method strong { color: #fff; font-weight: 500; }
+.decision-list { display: grid; gap: 0; }
+.decision-row { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 16px 0; border-top: 1px solid var(--border-d); }
+.decision-row:last-child { border-bottom: 1px solid var(--border-d); }
+.decision-key { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 6px; }
+.decision-val { font-size: 16px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.75); }
+.decision-val strong { color: #fff; font-weight: 500; }
+.feature-section .feature-col-left { gap: 40px; }
+.impact-group { margin-top: 0; }
+.impact-group + .impact-group { margin-top: 40px; }
+.impact-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--border-d); }
+.impact-group-name { font-family: var(--ff-display); font-size: 22px; font-weight: 600; letter-spacing: -.03em; color: #fff; }
+.impact-group-src { font-size: 12px; font-weight: 400; color: rgba(255,255,255,.5); text-align: right; }
+.impact-group-src b { color: var(--accent); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 9px; margin-right: 8px; }
+.impact-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06); font-size: 15px; font-weight: 300; color: rgba(255,255,255,.7); align-items: baseline; }
+.impact-row.impact-cols { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.35); border-top: none; padding-top: 0; }
+.impact-row .impact-delta { color: var(--accent); font-weight: 600; }
+.learnings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.learning { border-top: 1px solid var(--border-d); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.learning-title { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.learning-text { font-size: 17px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.8); }
+@media (max-width: 900px) {
+  .blk { padding: 56px 20px; }
+  .blk-head, .ctx-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; }
+  .blk-label { padding-top: 0; }
+  .glance, .plan-steps, .learnings { grid-template-columns: 1fr; gap: 28px; }
+  .decision-row { grid-template-columns: 1fr; gap: 4px; }
+  .impact-group-head { flex-direction: column; gap: 6px; }
+  .impact-group-src { text-align: left; }
+  .impact-row { grid-template-columns: 1fr 1fr 1fr; font-size: 14px; }
+  .impact-row > :first-child { grid-column: 1 / -1; color: #fff; }
+  .impact-row.impact-cols > :first-child { display: none; }
+}
+@media (max-width: 560px) {
+  .ph-meta-item, .ph-meta-item:not(:first-child) { padding-left: 0 !important; }
+}
+
+.cs-right .decision-list { margin-top: 0; }
 </style>
 </head>
 <body>
@@ -264,24 +321,24 @@ img { display: block; max-width: 100%; }
     <span class="ph-date">2025</span>
   </div>
   <p class="ph-description reveal reveal-d1">
-    I led end to end product design for Omni, Airia's AI assistant for knowledge workers. My challenge: unify three powerful capabilities into a single, trustworthy tool without overwhelming the user.
+    I owned the design of three capabilities of Omni, Airia's AI assistant for knowledge workers, and unified them into a single, trustworthy tool without overwhelming the user.
   </p>
   <div class="ph-meta-row reveal reveal-d2">
     <div class="ph-meta-item">
-      <div class="ph-meta-label">Client</div>
-      <div class="ph-meta-val">Airia</div>
+      <div class="ph-meta-label">Role</div>
+      <div class="ph-meta-val">Principal Product Designer (AI)</div>
     </div>
     <div class="ph-meta-item">
-      <div class="ph-meta-label">Industry</div>
-      <div class="ph-meta-val">AI · Productivity</div>
+      <div class="ph-meta-label">Team</div>
+      <div class="ph-meta-val">2 other designers and 1 PM. Owner of three features</div>
     </div>
     <div class="ph-meta-item">
-      <div class="ph-meta-label">My Contributions</div>
-      <div class="ph-meta-val">End to End UX & UI · Interaction Design · Design System</div>
+      <div class="ph-meta-label">Timeline</div>
+      <div class="ph-meta-val">13 months at Airia</div>
     </div>
     <div class="ph-meta-item">
       <div class="ph-meta-label">Platform</div>
-      <div class="ph-meta-val">Web App</div>
+      <div class="ph-meta-val">Web and iOS</div>
     </div>
   </div>
 </section>
@@ -297,30 +354,89 @@ img { display: block; max-width: 100%; }
 <!-- ═══ PERSONA STRIP ═════════════════════════════════════════ -->
 <div class="persona-strip reveal" data-for="studio" hidden>
   <div class="persona-strip-label">Business result</div>
-  <p class="persona-strip-text">Shipped to production. Three interaction models, one coherent experience, and a design system built from the ground up.</p>
+  <p class="persona-strip-text">Shipped to production. Three interaction models, one coherent experience, and a simplified design system.</p>
 </div>
 <div class="persona-strip reveal" data-for="hire" hidden>
   <div class="persona-strip-label">Role and collaboration</div>
-  <p class="persona-strip-text">Principal Product Designer (AI) at Airia. End to end UX and UI, interaction design and design system architecture, with engineering handoff.</p>
+  <p class="persona-strip-text">Principal Product Designer (AI) at Airia. Owner of Deep Research, Presentations and Scheduled Tasks, working with two designers and a PM, with engineering handoff.</p>
 </div>
 
-<!-- ═══ 4. OVERVIEW ════════════════════════════════════════════ -->
-<section id="overview">
-  <div class="overview-left reveal">
-    <p class="overview-section-label">Overview</p>
-    <h3 class="overview-statement">Three capabilities. My job was to make them feel like one.</h3>
+<!-- ═══ IMPACT AT A GLANCE ═══════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Impact at a glance</p>
+    <h3 class="blk-title">Shipped, and designed to be trusted.</h3>
   </div>
-  <div class="overview-right reveal reveal-d2">
-    <p class="overview-body">Omni had three distinct modes: deep research, presentation generation, and task automation. Each was powerful on its own, but arriving as separate features would fracture the experience. I designed the interaction model, information architecture, and visual language from scratch to unify them.</p>
-    <p class="overview-body">The hardest part wasn't any single feature. It was building feedback loops that keep users in control when the AI is doing the heavy lifting: surfacing process, not just results, and making it easy to course correct at any step.</p>
+  <div class="glance">
+    <div class="feature-metric">
+      <span class="feature-metric-val">3</span>
+      <span class="feature-metric-lbl">Capabilities in one coherent experience<br>Deep Research, Presentations, Scheduled Tasks</span>
+    </div>
+    <div class="feature-metric">
+      <span class="feature-metric-val">Live</span>
+      <span class="feature-metric-lbl">Shipped to production</span>
+    </div>
+    <div class="feature-metric">
+      <span class="feature-metric-val">iOS</span>
+      <span class="feature-metric-lbl">App built in a first phase, beyond the web product</span>
+    </div>
   </div>
 </section>
 
-<!-- ═══ 5. DEEP RESEARCH ════════════════════════════════════════ -->
+<!-- ═══ CONTEXT ══════════════════════════════════════════════ -->
+<section class="blk alt reveal">
+  <div class="ctx-grid">
+    <p class="blk-label">Context</p>
+    <div>
+      <h3 class="blk-title">Three powerful capabilities, one trustworthy tool.</h3>
+      <p class="overview-body" style="margin-top:28px;">Omni had three distinct modes. Each was powerful alone, but arriving as separate features would fracture the experience. I worked with two other designers and a PM, and owned these three, each with its own design problem:</p>
+      <ul class="ctx-list">
+        <li><span>01</span>Deep Research: a multistep process the user could lose track of</li>
+        <li><span>02</span>Presentations: AI generated content the user might not feel they own</li>
+        <li><span>03</span>Scheduled Tasks: automation the user has to be able to trust</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLAN ═════════════════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Plan</p>
+    <h3 class="blk-title">Research first, then one model for three capabilities.</h3>
+  </div>
+  <div class="plan-steps">
+    <div class="plan-step">
+      <span class="plan-step-num">01</span>
+      <span class="plan-step-title">Research</span>
+      <span class="plan-step-sub">Market research and a study of other AI assistants, alongside internal discussions.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">02</span>
+      <span class="plan-step-title">Interaction model</span>
+      <span class="plan-step-sub">Information architecture and visual language that unify the three capabilities.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">03</span>
+      <span class="plan-step-title">Design system</span>
+      <span class="plan-step-sub">Updated and simplified the existing system, and improved the UI.</span>
+    </div>
+  </div>
+  <p class="plan-method"><strong>The hardest part:</strong> building feedback loops that keep users in control when the AI does the heavy lifting. Surface the process, not just the result, and make it easy to course correct at any step.</p>
+</section>
+
+<!-- ═══ KEY DECISIONS ════════════════════════════════════════ -->
+<section class="blk alt reveal" style="padding-bottom:0;border-bottom:none;">
+  <div class="blk-head" style="margin-bottom:0;">
+    <p class="blk-label">Key decisions</p>
+    <h3 class="blk-title">Four decisions that kept the user in control.</h3>
+  </div>
+</section>
+
 <section class="cs-section">
   <div class="cs-left reveal">
-    <p class="cs-section-label">01. Deep Research</p>
-    <h3 class="cs-heading">Making the AI's reasoning visible.</h3>
+    <p class="cs-section-label">Decision 01</p>
+    <h3 class="cs-heading">Deep Research</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
     <div class="feature-video">
@@ -328,15 +444,27 @@ img { display: block; max-width: 100%; }
         <source src="./assets/omni/deep-research.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="cs-body">The core design challenge: how do you show a complex, multistep research process without losing the user along the way? I decided to surface the process itself: sources being explored, reasoning being built, rather than delivering only a final answer. The UI needed to make the AI feel transparent, not like a black box. That became the guiding principle for the entire research flow.</p>
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Surface the process, not just the answer.</strong> Sources being explored and reasoning being built, so the AI is transparent and not a black box.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">A complex, multistep process loses the user unless they can follow it. Informed by market research and a study of other AIs.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">The thinking process was one of the chat interactions that worked better than expected.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ═══ 6. PRESENTATIONS ════════════════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
-    <p class="cs-section-label">02. Presentations</p>
-    <h3 class="cs-heading">AI proposes. User owns the result.</h3>
+    <p class="cs-section-label">Decision 02</p>
+    <h3 class="cs-heading">Presentations</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
     <div class="feature-video">
@@ -344,15 +472,27 @@ img { display: block; max-width: 100%; }
         <source src="./assets/omni/presentations.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="cs-body">The brief was deceptively simple: turn conversations into slides. The real design problem was ownership: users needed to feel in control of AI generated content, not dependent on it. I built a propose and refine model where the AI suggests structure and content, but every output is immediately editable and transparent. The user stays the author.</p>
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>AI proposes, the user owns the result.</strong> A propose and refine model where every output is immediately editable and transparent.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">Users needed to feel in control of AI generated content, not dependent on it.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">Slide creation and editing worked better than expected.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ═══ 7. SCHEDULED TASKS ══════════════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
-    <p class="cs-section-label">03. Scheduled Tasks</p>
-    <h3 class="cs-heading">Automation you can actually trust.</h3>
+    <p class="cs-section-label">Decision 03</p>
+    <h3 class="cs-heading">Scheduled Tasks</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
     <div class="feature-video">
@@ -360,14 +500,92 @@ img { display: block; max-width: 100%; }
         <source src="./assets/omni/scheduled-task.mp4" type="video/mp4">
       </video>
     </div>
-    <p class="cs-body">Automation surfaces a classic design tension: power versus legibility. I made the call to prioritize transparency: every scheduled task shows its trigger, its action, and its last run. Users can see exactly what Omni is doing on their behalf and change it at any point. The goal wasn't just to make automation possible, but to make it feel safe to trust.</p>
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Prioritize transparency over power.</strong> Every scheduled task shows its trigger, its action and its last run, and can be changed at any point.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Trade off</span>
+        <p class="decision-val">Power versus legibility. I chose legibility, so automation feels safe to trust.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">Scheduled tasks worked better than expected.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ═══ 8. OUTCOME ═════════════════════════════════════════════ -->
-<section id="outcome">
-  <p class="outcome-label reveal">In Summary</p>
-  <h3 class="outcome-statement reveal reveal-d1">Shipped to production. Three interaction models, one coherent experience, <em>and a design system built from the ground up</em>.</h3>
+<section class="cs-section">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">Decision 04</p>
+    <h3 class="cs-heading">Design System</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Update and simplify the existing system.</strong> Airia already had a very large design system, but it was hard to use. We simplified it and improved the UI.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">A simpler system and an improved UI across the product.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ IMPACT ═══════════════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Impact</p>
+    <h3 class="blk-title">What shipped, and what worked.</h3>
+  </div>
+
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">Delivery</span>
+      <span class="impact-group-src"><b>Delivery</b></span>
+    </div>
+    <div class="impact-row three impact-cols"><span>Area</span><span>Result</span><span>Context</span></div>
+    <div class="impact-row three"><span>Product</span><span class="impact-delta">In production</span><span>Three interaction models in one coherent experience</span></div>
+    <div class="impact-row three"><span>Design system</span><span class="impact-delta">Simplified</span><span>An existing system updated, with an improved UI</span></div>
+    <div class="impact-row three"><span>Mobile</span><span class="impact-delta">iOS app</span><span>Built in a first phase, beyond the web product</span></div>
+  </div>
+
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">Interaction</span>
+      <span class="impact-group-src"><b>Qualitative</b></span>
+    </div>
+    <div class="impact-row three impact-cols"><span>Area</span><span>Outcome</span><span>Context</span></div>
+    <div class="impact-row three"><span>Thinking process</span><span class="impact-delta">Above expectation</span><span>Among the chat interactions that surprised most</span></div>
+    <div class="impact-row three"><span>Scheduled tasks</span><span class="impact-delta">Above expectation</span><span>Automation users can see and edit</span></div>
+    <div class="impact-row three"><span>Slides</span><span class="impact-delta">Above expectation</span><span>Creation and editing of presentations</span></div>
+  </div>
+</section>
+
+<!-- ═══ LEARNINGS ════════════════════════════════════════════ -->
+<section class="blk alt reveal">
+  <div class="blk-head">
+    <p class="blk-label">Learnings</p>
+    <h3 class="blk-title">What worked, what I would change, what comes next.</h3>
+  </div>
+  <div class="learnings">
+    <div class="learning">
+      <span class="learning-title">What worked</span>
+      <p class="learning-text">The chat interactions surprised me most: the thinking process, scheduled tasks, and the creation and editing of slides.</p>
+    </div>
+    <div class="learning">
+      <span class="learning-title">What I would change</span>
+      <p class="learning-text">I would be more selective. Some features were debated mostly by comparison with Claude and Perplexity, and I would look for something original instead of building what others already have.</p>
+    </div>
+    <div class="learning">
+      <span class="learning-title">What comes next</span>
+      <p class="learning-text">An Android app, and finishing the macOS app I was already completing.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ═══ PERSONA CTA ═══════════════════════════════════════════ -->

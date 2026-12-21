@@ -277,6 +277,67 @@ img { display: block; max-width: 100%; }
   .persona-strip { grid-template-columns: 1fr; gap: 12px; padding: 32px 20px; }
   .persona-cta { flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px 20px; }
 }
+/* ─── CASE BLOCKS (Plan, Decisions, Impact, Learnings) ────── */
+.blk { padding: 100px 80px; border-bottom: 1px solid var(--border-d); }
+.blk.alt { background: #0a0a0a; }
+.blk-head { display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; margin-bottom: 56px; }
+.blk-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 14px; }
+.blk-title { font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; color: #fff; max-width: 18em; }
+.glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.glance .feature-metric-lbl { font-size: 14px; }
+.ctx-grid { display: grid; grid-template-columns: 280px 1fr; gap: 80px; }
+.ctx-list { list-style: none; margin-top: 28px; display: grid; gap: 0; }
+.ctx-list li { display: grid; grid-template-columns: 56px 1fr; padding: 18px 0; border-top: 1px solid var(--border-d); font-size: 17px; font-weight: 300; line-height: 1.5; color: rgba(255,255,255,.8); }
+.ctx-list li:last-child { border-bottom: 1px solid var(--border-d); }
+.ctx-list span { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); padding-top: 4px; }
+.plan-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.plan-step { border-top: 1px solid var(--border-d); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.plan-step-num { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); }
+.plan-step-title { font-family: var(--ff-display); font-size: 28px; font-weight: 600; letter-spacing: -.03em; color: #fff; line-height: 1.1; }
+.plan-step-sub { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.5); line-height: 1.5; }
+.plan-method { margin-top: 40px; padding: 20px 24px; border: 1px solid var(--border-d); border-radius: 4px; font-size: 15px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.7); }
+.plan-method strong { color: #fff; font-weight: 500; }
+.decision-list { display: grid; gap: 0; }
+.decision-row { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 16px 0; border-top: 1px solid var(--border-d); }
+.decision-row:last-child { border-bottom: 1px solid var(--border-d); }
+.decision-key { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 6px; }
+.decision-val { font-size: 16px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.75); }
+.decision-val strong { color: #fff; font-weight: 500; }
+.feature-section .feature-col-left { gap: 40px; }
+.impact-group { margin-top: 0; }
+.impact-group + .impact-group { margin-top: 40px; }
+.impact-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--border-d); }
+.impact-group-name { font-family: var(--ff-display); font-size: 22px; font-weight: 600; letter-spacing: -.03em; color: #fff; }
+.impact-group-src { font-size: 12px; font-weight: 400; color: rgba(255,255,255,.5); text-align: right; }
+.impact-group-src b { color: var(--accent); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 9px; margin-right: 8px; }
+.impact-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06); font-size: 15px; font-weight: 300; color: rgba(255,255,255,.7); align-items: baseline; }
+.impact-row.impact-cols { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.35); border-top: none; padding-top: 0; }
+.impact-row .impact-delta { color: var(--accent); font-weight: 600; }
+.learnings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.learning { border-top: 1px solid var(--border-d); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.learning-title { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.learning-text { font-size: 17px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.8); }
+@media (max-width: 900px) {
+  .blk { padding: 56px 20px; }
+  .blk-head, .ctx-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; }
+  .blk-label { padding-top: 0; }
+  .glance, .plan-steps, .learnings { grid-template-columns: 1fr; gap: 28px; }
+  .decision-row { grid-template-columns: 1fr; gap: 4px; }
+  .impact-group-head { flex-direction: column; gap: 6px; }
+  .impact-group-src { text-align: left; }
+  .impact-row { grid-template-columns: 1fr 1fr 1fr; font-size: 14px; }
+  .impact-row > :first-child { grid-column: 1 / -1; color: #fff; }
+  .impact-row.impact-cols > :first-child { display: none; }
+}
+@media (max-width: 560px) {
+  .ph-meta-item, .ph-meta-item:not(:first-child) { padding-left: 0 !important; }
+}
+
+.cs-right .decision-list { margin-top: 0; }
+.cs-section.no-img { grid-template-columns: 280px 1fr; }
+.plan-steps.five { grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.learnings.two { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .plan-steps.five { grid-template-columns: 1fr; } .cs-section.no-img { grid-template-columns: 1fr; } .learnings.two { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -320,24 +381,24 @@ img { display: block; max-width: 100%; }
     <span class="ph-date">2026</span>
   </div>
   <p class="ph-description reveal reveal-d1">
-    Design and build of the Nicoya provider console: 30 navigable screens, a multi brand design system, and a living storybook kept in sync with the code by CI. Plain HTML, CSS and JavaScript. No framework. No bundler. What runs in the browser is what I shipped.
+    A redesign of the Nicoya provider console, paired with another product designer, with me as principal designer for the design system. Easier navigation, clearer patient information, and a multi brand system coded in plain HTML, CSS and JavaScript.
   </p>
   <div class="ph-meta-row reveal reveal-d2">
     <div class="ph-meta-item">
-      <div class="ph-meta-label">Client</div>
-      <div class="ph-meta-val">Arii Wellness</div>
+      <div class="ph-meta-label">Role</div>
+      <div class="ph-meta-val">Principal Product Designer</div>
     </div>
     <div class="ph-meta-item">
-      <div class="ph-meta-label">Industry</div>
-      <div class="ph-meta-val">Health · Provider Tools</div>
-    </div>
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">My Contributions</div>
-      <div class="ph-meta-val">Design · Frontend Engineering · Design System Architecture</div>
+      <div class="ph-meta-label">Team</div>
+      <div class="ph-meta-val">A paired product designer and a PM. Principal designer for the design system</div>
     </div>
     <div class="ph-meta-item">
       <div class="ph-meta-label">Timeline</div>
-      <div class="ph-meta-val">4 Months</div>
+      <div class="ph-meta-val">4 months</div>
+    </div>
+    <div class="ph-meta-item">
+      <div class="ph-meta-label">Platform</div>
+      <div class="ph-meta-val">Web</div>
     </div>
   </div>
 </section>
@@ -357,82 +418,262 @@ img { display: block; max-width: 100%; }
 </div>
 <div class="persona-strip reveal" data-for="hire" hidden>
   <div class="persona-strip-label">Role and collaboration</div>
-  <p class="persona-strip-text">Principal Product Designer. Design, frontend engineering and design system architecture, with 95 pull requests merged and peer reviewed.</p>
+  <p class="persona-strip-text">Principal Product Designer. Redesign paired with another product designer, principal designer for the design system, with 95 pull requests merged and peer reviewed.</p>
 </div>
 
 <!-- ═══ 4. OVERVIEW ════════════════════════════════════════════ -->
-<section id="overview">
-  <div class="overview-left reveal">
-    <p class="overview-section-label">Overview</p>
-    <h3 class="overview-statement">I built a system to serve three brands from one codebase. No framework. No dependencies.</h3>
+<!-- ═══ IMPACT AT A GLANCE ═══════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Impact at a glance</p>
+    <h3 class="blk-title">A redesigned console, delivered as a coded system.</h3>
   </div>
-  <div class="overview-right reveal reveal-d2">
-    <p class="overview-body">The Nicoya provider console is where clinicians manage their patients: reviewing lab results, tracking care programs, communicating through the platform, generating reports. It needed to work across three white label brands (Nicoya, Arii, HeadsUp), each with its own visual identity, in one codebase.</p>
-    <p class="overview-body">I designed the full product in Figma and built it in plain HTML, CSS and JavaScript, with no framework, no bundler, no npm install. The constraint was deliberate: the PM opens the prototype in two clicks. What's on disk runs. And a Figma to CSS token pipeline with CI checks ensures the code never drifts from the design.</p>
-  </div>
-</section>
-
-<!-- ═══ 6. MULTI-BRAND ════════════════════════════════════════ -->
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">01. Multi Brand System</p>
-    <h3 class="cs-heading">Three brands. One cascade. Zero overrides.</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">The design system had to serve Nicoya, Arii and HeadsUp, each with its own color identity, each in light and dark themes. The architecture is a cascade: design tokens → layout → components → pages → responsive. Each layer builds on the previous one and can't break it.</p>
-    <p class="cs-body">The hardest part was CSS specificity. The brand selector and the theme selector had to be declared in a precise order: <code style="font-family:monospace;font-size:14px;color:var(--accent);">[data-brand][data-theme]</code>. Getting it wrong means the brand's light values silently erase the base dark theme. That's the kind of subtle failure that only surfaces two weeks later, in a demo, in front of a client. The token pipeline and CI check stop it at the PR.</p>
-  </div>
-  <div class="cs-img reveal reveal-d3">
-    <img src="./assets/nicoya-web/img-1920x1600.png" alt="Multi Brand Design System">
-  </div>
-</section>
-
-<!-- ═══ 7. 30 SCREENS ══════════════════════════════════════════ -->
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">02. 30 Screens</p>
-    <h3 class="cs-heading">The full surface of a clinical practice, designed and built.</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">The console covers every workflow a provider needs: patient overview, lab markers, care programs (the practitioner's view and the patient's view of the same program), Chat, Report Studio and Report Builder, Notification Center, Billing, Branding configurator, Practice Integrations, ADHD Review, Cohort management, and more.</p>
-    <p class="cs-body">Every screen was designed in Figma and built in production ready HTML and CSS: 49 components, ~23k lines of CSS, ~15k of JavaScript. The same design decisions that show up in the Figma frame show up in the browser with no translation layer in between.</p>
-  </div>
-  <div class="cs-img reveal reveal-d3">
-    <img src="./assets/nicoya-web/img-960x800.png" alt="30 Provider Console Screens">
-  </div>
-</section>
-
-<!-- ═══ 8. LIVING DOCUMENTATION ═══════════════════════════════ -->
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">03. Living Documentation</p>
-    <h3 class="cs-heading">A storybook that CI won't let fall behind the code.</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">Every design system document becomes outdated. The fix isn't discipline; it's a gate. I built a 12k line storybook of every component in the system, and a sync script (<code style="font-family:monospace;font-size:14px;color:var(--accent);">sync-doc-components.py</code>) that checks it on every PR. If a component and its documentation diverge, the build fails. The storybook is always current, not aspirationally.</p>
-    <p class="cs-body">The Figma to CSS token pipeline works the same way: a plugin exports the design variables, a build script resolves them, and a CI check fails the PR when the CSS has moved away from what Figma says. The source of truth is Figma. The pipeline enforces it. The documentation proves it.</p>
-  </div>
-  <div class="cs-img reveal reveal-d3">
-    <img src="./assets/nicoya-web/img-960x800-b.png" alt="Living Documentation Storybook">
-  </div>
-</section>
-
-<!-- ═══ 10. OUTCOME ════════════════════════════════════════════ -->
-<section id="outcome">
-  <p class="outcome-label reveal">Impact</p>
-  <h3 class="outcome-statement reveal reveal-d1">30 screens. 49 components. <em>Three brands from one codebase</em>, with a CI check that stops the design and the code from ever telling different stories.</h3>
-  <div class="outcome-metrics reveal reveal-d2">
-    <div class="metric-box">
-      <div class="metric-num">30</div>
-      <div class="metric-desc">Provider console screens,<br>no framework or bundler</div>
+  <div class="glance">
+    <div class="feature-metric">
+      <span class="feature-metric-val">30</span>
+      <span class="feature-metric-lbl">Provider console screens<br>Redesigned in pair with another designer</span>
     </div>
-    <div class="metric-box">
-      <div class="metric-num">3</div>
-      <div class="metric-desc">White label brands,<br>one design system</div>
+    <div class="feature-metric">
+      <span class="feature-metric-val">3</span>
+      <span class="feature-metric-lbl">White label brands<br>One design system, one codebase</span>
     </div>
-    <div class="metric-box">
-      <div class="metric-num">95</div>
-      <div class="metric-desc">Pull requests merged<br>and peer reviewed</div>
+    <div class="feature-metric">
+      <span class="feature-metric-val">49</span>
+      <span class="feature-metric-lbl">Components<br>Documented and checked by CI</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTEXT ══════════════════════════════════════════════ -->
+<section class="blk alt reveal">
+  <div class="ctx-grid">
+    <p class="blk-label">Context</p>
+    <div>
+      <h3 class="blk-title">A provider console that needed a redesign.</h3>
+      <p class="overview-body" style="margin-top:28px;">The Nicoya provider console is where clinicians manage their patients: lab results, care programs, chat and reports. It already existed. I redesigned it in pair with another product designer and a PM, interviewing providers and using a benchmark the PM brought. It had to serve three white label brands, in light and dark themes, from one codebase. The redesign focused on three things:</p>
+      <ul class="ctx-list">
+        <li><span>01</span>Easier navigation across the console</li>
+        <li><span>02</span>A better flow for monitoring patients</li>
+        <li><span>03</span>Clearer permission and setup flows for administrators</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLAN ═════════════════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Plan</p>
+    <h3 class="blk-title">From provider interviews to a coded system.</h3>
+  </div>
+  <div class="plan-steps five">
+    <div class="plan-step">
+      <span class="plan-step-num">01</span>
+      <span class="plan-step-title">Research</span>
+      <span class="plan-step-sub">Interviews with providers and a benchmark.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">02</span>
+      <span class="plan-step-title">Redesign</span>
+      <span class="plan-step-sub">New features and improvements to existing flows, in pair with another designer.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">03</span>
+      <span class="plan-step-title">Design system</span>
+      <span class="plan-step-sub">Tokens, brands, themes and 49 components.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">04</span>
+      <span class="plan-step-title">Code</span>
+      <span class="plan-step-sub">Plain HTML, CSS and JavaScript, so new tests ship faster.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">05</span>
+      <span class="plan-step-title">Guardrails</span>
+      <span class="plan-step-sub">A Figma to CSS token pipeline and CI checks.</span>
+    </div>
+  </div>
+  <p class="plan-method"><strong>My screens:</strong> Patient Overview, Care Programs, All Settings, Notification Center, Main Chat and Charts.</p>
+</section>
+
+<!-- ═══ KEY DECISIONS ════════════════════════════════════════ -->
+<section class="blk alt reveal" style="padding-bottom:0;border-bottom:none;">
+  <div class="blk-head" style="margin-bottom:0;">
+    <p class="blk-label">Key decisions</p>
+    <h3 class="blk-title">Three for the provider, two for the system.</h3>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">Decision 01</p>
+    <h3 class="cs-heading">Navigation</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Make the console easier to navigate.</strong></p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">Provider interviews and a benchmark brought by the PM.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">Providers complete tasks faster.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya-web/img-960x800.png" alt="Provider console screens">
+  </div>
+</section>
+
+<section class="cs-section no-img">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">Decision 02</p>
+    <h3 class="cs-heading">Patient monitoring</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Improve the flow providers use to monitor patients.</strong> Patient Overview, Care Programs, Charts, Main Chat and Notification Center, with a clearer and more visual way to check patient information.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">Interviews with providers.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">A clearer and more visual way to consult patient information.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section no-img">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">Decision 03</p>
+    <h3 class="cs-heading">Administration</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Rework the permission and setup flows for administrators.</strong> Designed in All Settings.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">A large improvement to the permission and setup flows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">Decision 04</p>
+    <h3 class="cs-heading">Multi brand system</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>One cascade, three brands.</strong> Design tokens, layout, components, pages and responsive, each layer building on the previous one. Nicoya, Arii and HeadsUp, each in light and dark.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">Three white label brands had to run from one codebase.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Trade off</span>
+        <p class="decision-val">CSS specificity. The brand and theme selectors must be declared in a precise order, and a token pipeline with CI checks stops mistakes at the pull request.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">Three brands from one codebase.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya-web/img-1920x1600.png" alt="Multi brand design system">
+  </div>
+</section>
+
+<section class="cs-section">
+  <div class="cs-left reveal">
+    <p class="cs-section-label">Decision 05</p>
+    <h3 class="cs-heading">Living documentation</h3>
+  </div>
+  <div class="cs-right reveal reveal-d2">
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Make documentation a gate, not a habit.</strong> A 12k line storybook of every component, and a sync script that checks it on every pull request.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">Design system documents go stale. The fix is a gate, not discipline.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">The build fails when a component and its documentation diverge, so the storybook stays current.</p>
+      </div>
+    </div>
+  </div>
+  <div class="cs-img reveal reveal-d3">
+    <img src="./assets/nicoya-web/img-960x800-b.png" alt="Living documentation storybook">
+  </div>
+</section>
+
+<!-- ═══ IMPACT ═══════════════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Impact</p>
+    <h3 class="blk-title">What changed for providers, and what shipped.</h3>
+  </div>
+
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">Experience</span>
+      <span class="impact-group-src"><b>Qualitative</b></span>
+    </div>
+    <div class="impact-row three impact-cols"><span>Area</span><span>Outcome</span><span>Context</span></div>
+    <div class="impact-row three"><span>Task speed</span><span class="impact-delta">Faster</span><span>Improved speed to complete tasks</span></div>
+    <div class="impact-row three"><span>Interface</span><span class="impact-delta">More modern</span><span>Received with very positive feedback from stakeholders</span></div>
+    <div class="impact-row three"><span>Patient information</span><span class="impact-delta">Clearer</span><span>A more visual way to consult patient data</span></div>
+    <div class="impact-row three"><span>Administration</span><span class="impact-delta">Improved</span><span>Permission and setup flows</span></div>
+  </div>
+
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">Delivery</span>
+      <span class="impact-group-src"><b>Delivery</b></span>
+    </div>
+    <div class="impact-row three impact-cols"><span>Area</span><span>Result</span><span>Context</span></div>
+    <div class="impact-row three"><span>Screens</span><span class="impact-delta">30</span><span>Provider console, redesigned in pair</span></div>
+    <div class="impact-row three"><span>Components</span><span class="impact-delta">49</span><span>About 23k lines of CSS and 15k of JavaScript</span></div>
+    <div class="impact-row three"><span>Brands</span><span class="impact-delta">3</span><span>White label, from one codebase</span></div>
+    <div class="impact-row three"><span>Pull requests</span><span class="impact-delta">95</span><span>Merged and peer reviewed</span></div>
+  </div>
+</section>
+
+<!-- ═══ LEARNINGS ════════════════════════════════════════════ -->
+<section class="blk alt reveal">
+  <div class="blk-head">
+    <p class="blk-label">Learnings</p>
+    <h3 class="blk-title">Where I doubted myself, and what happened.</h3>
+  </div>
+  <div class="learnings two">
+    <div class="learning">
+      <span class="learning-title">What worked</span>
+      <p class="learning-text">The UX was strong, and the interface was accepted and received with very positive feedback.</p>
+    </div>
+    <div class="learning">
+      <span class="learning-title">What I learned</span>
+      <p class="learning-text">I was not confident in the UI. I found it too heavy and was not happy with that part of the delivery. The PM's benchmarks and the stakeholders' expectations pointed that way, I was reluctant, and it was received very well.</p>
     </div>
   </div>
 </section>

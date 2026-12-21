@@ -667,6 +667,62 @@ img { display: block; max-width: 100%; }
   .persona-strip { grid-template-columns: 1fr; gap: 12px; padding: 32px 20px; }
   .persona-cta { flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px 20px; }
 }
+
+/* ─── CASE BLOCKS (Plan, Decisions, Impact, Learnings) ────── */
+.blk { padding: 100px 80px; border-bottom: 1px solid var(--border-d); }
+.blk.alt { background: #0a0a0a; }
+.blk-head { display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; margin-bottom: 56px; }
+.blk-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 14px; }
+.blk-title { font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; color: #fff; max-width: 18em; }
+.glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.glance .feature-metric-lbl { font-size: 14px; }
+.ctx-grid { display: grid; grid-template-columns: 280px 1fr; gap: 80px; }
+.ctx-list { list-style: none; margin-top: 28px; display: grid; gap: 0; }
+.ctx-list li { display: grid; grid-template-columns: 56px 1fr; padding: 18px 0; border-top: 1px solid var(--border-d); font-size: 17px; font-weight: 300; line-height: 1.5; color: rgba(255,255,255,.8); }
+.ctx-list li:last-child { border-bottom: 1px solid var(--border-d); }
+.ctx-list span { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); padding-top: 4px; }
+.plan-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.plan-step { border-top: 1px solid var(--border-d); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.plan-step-num { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); }
+.plan-step-title { font-family: var(--ff-display); font-size: 28px; font-weight: 600; letter-spacing: -.03em; color: #fff; line-height: 1.1; }
+.plan-step-sub { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.5); line-height: 1.5; }
+.plan-method { margin-top: 40px; padding: 20px 24px; border: 1px solid var(--border-d); border-radius: 4px; font-size: 15px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.7); }
+.plan-method strong { color: #fff; font-weight: 500; }
+.decision-list { display: grid; gap: 0; }
+.decision-row { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 16px 0; border-top: 1px solid var(--border-d); }
+.decision-row:last-child { border-bottom: 1px solid var(--border-d); }
+.decision-key { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 6px; }
+.decision-val { font-size: 16px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.75); }
+.decision-val strong { color: #fff; font-weight: 500; }
+.feature-section .feature-col-left { gap: 40px; }
+.impact-group { margin-top: 0; }
+.impact-group + .impact-group { margin-top: 40px; }
+.impact-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--border-d); }
+.impact-group-name { font-family: var(--ff-display); font-size: 22px; font-weight: 600; letter-spacing: -.03em; color: #fff; }
+.impact-group-src { font-size: 12px; font-weight: 400; color: rgba(255,255,255,.5); text-align: right; }
+.impact-group-src b { color: var(--accent); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 9px; margin-right: 8px; }
+.impact-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06); font-size: 15px; font-weight: 300; color: rgba(255,255,255,.7); align-items: baseline; }
+.impact-row.impact-cols { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.35); border-top: none; padding-top: 0; }
+.impact-row .impact-delta { color: var(--accent); font-weight: 600; }
+.learnings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.learning { border-top: 1px solid var(--border-d); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.learning-title { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.learning-text { font-size: 17px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.8); }
+@media (max-width: 900px) {
+  .blk { padding: 56px 20px; }
+  .blk-head, .ctx-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; }
+  .blk-label { padding-top: 0; }
+  .glance, .plan-steps, .learnings { grid-template-columns: 1fr; gap: 28px; }
+  .decision-row { grid-template-columns: 1fr; gap: 4px; }
+  .impact-group-head { flex-direction: column; gap: 6px; }
+  .impact-group-src { text-align: left; }
+  .impact-row { grid-template-columns: 1fr 1fr 1fr; font-size: 14px; }
+  .impact-row > :first-child { grid-column: 1 / -1; color: #fff; }
+  .impact-row.impact-cols > :first-child { display: none; }
+}
+@media (max-width: 560px) {
+  .ph-meta-item, .ph-meta-item:not(:first-child) { padding-left: 0 !important; }
+}
 </style>
 </head>
 <body>
@@ -714,24 +770,24 @@ img { display: block; max-width: 100%; }
     <span class="ph-date">2024</span>
   </div>
   <p class="ph-description reveal reveal-d1">
-    As Senior Product Designer at Pliability, I designed three features that targeted the biggest drop off points in the user journey. Each shipped with A/B tests. Each moved the number it was built to move.
+    As the only designer on the team, I designed three features that targeted the biggest drop off points in the trial to paid journey.
   </p>
   <div class="ph-meta-row reveal reveal-d2">
     <div class="ph-meta-item">
-      <div class="ph-meta-label">My Contributions</div>
-      <div class="ph-meta-val">Feature Design · UX Research · A/B Testing Strategy</div>
-    </div>
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">Deliverables</div>
-      <div class="ph-meta-val">Benchmark, UX/UI Designs, Handoff</div>
+      <div class="ph-meta-label">Role</div>
+      <div class="ph-meta-val">Senior Product Designer</div>
     </div>
     <div class="ph-meta-item">
       <div class="ph-meta-label">Team</div>
-      <div class="ph-meta-val">PM, iOS/Android Devs, QAs</div>
+      <div class="ph-meta-val">PM, iOS and Android developers, QA</div>
     </div>
     <div class="ph-meta-item">
-      <div class="ph-meta-label">Year</div>
-      <div class="ph-meta-val">2024</div>
+      <div class="ph-meta-label">Timeline</div>
+      <div class="ph-meta-val">5 months</div>
+    </div>
+    <div class="ph-meta-item">
+      <div class="ph-meta-label">Platform</div>
+      <div class="ph-meta-val">iOS and Android</div>
     </div>
   </div>
 </section>
@@ -747,124 +803,234 @@ img { display: block; max-width: 100%; }
 <!-- ═══ PERSONA STRIP ═════════════════════════════════════════ -->
 <div class="persona-strip reveal" data-for="studio" hidden>
   <div class="persona-strip-label">Business result</div>
-  <p class="persona-strip-text">A 30%+ completion rate.</p>
+  <p class="persona-strip-text">Trial to paid up 12% and Day 1 retention up 18% in A/B tests, with 74.3% of users sharing their results.</p>
 </div>
 <div class="persona-strip reveal" data-for="hire" hidden>
   <div class="persona-strip-label">Role and collaboration</div>
-  <p class="persona-strip-text">Feature design, UX research and A/B testing strategy, working alongside a PM, iOS and Android developers and QA.</p>
+  <p class="persona-strip-text">Sole designer on the team. Feature design, UX research and A/B testing strategy, with the PM, iOS and Android developers and QA.</p>
 </div>
 
-<!-- ═══ 4. OVERVIEW ══════════════════════════════════════════ -->
-<section id="overview">
-  <div class="overview-left reveal">
-    <p class="overview-section-label">Overview</p>
-    <h3 class="overview-statement">Three features, one mission: keep athletes moving and coming back.</h3>
+<!-- ═══ IMPACT AT A GLANCE ═══════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Impact at a glance</p>
+    <h3 class="blk-title">Three features, three drop off points.</h3>
   </div>
-  <div class="overview-right reveal reveal-d2">
-    <p class="overview-body">I joined Pliability as Senior Product Designer with a clear mandate: reduce drop off in the trial to paid journey and build features that keep athletes coming back. The product had the content; it needed the experience to match.</p>
-    <p class="overview-body">I designed three features (Mobility Journey, For You, and Post Routine) each targeting a specific point where users were leaving. Each went through structured A/B testing. Each shipped with results that validated the design decisions behind them.</p>
+  <div class="glance">
+    <div class="feature-metric">
+      <span class="feature-metric-val">+12%</span>
+      <span class="feature-metric-lbl">Trial to paid conversions<br>45.8% → 51.3%, Mobility Journey</span>
+    </div>
+    <div class="feature-metric">
+      <span class="feature-metric-val">+18%</span>
+      <span class="feature-metric-lbl">Day 1 retention<br>49% → 58%, Mobility Journey</span>
+    </div>
+    <div class="feature-metric">
+      <span class="feature-metric-val">74.3%</span>
+      <span class="feature-metric-lbl">Users shared performance metrics<br>Post Routine</span>
+    </div>
   </div>
 </section>
 
-<!-- ═══ 5. FEATURE 01: MOBILITY JOURNEY ══════════════════════ -->
-<section class="feature-section reveal">
-  <div class="feature-col-left">
-    <div class="feature-top">
-      <div class="feature-header">
-        <p class="feature-label">Feature 01</p>
-        <h3 class="feature-title">Mobility Journey</h3>
-      </div>
-      <p class="feature-body">The drop off happened before users understood what they were paying for. I redesigned onboarding to communicate value earlier and added personalized touchpoints to build momentum in the first 7 days. The design decision: show users a path, not just a library. Give them a reason to come back tomorrow.</p>
+<!-- ═══ CONTEXT ══════════════════════════════════════════════ -->
+<section class="blk alt reveal">
+  <div class="ctx-grid">
+    <p class="blk-label">Context</p>
+    <div>
+      <h3 class="blk-title">Reduce drop off in the trial to paid journey.</h3>
+      <p class="overview-body" style="margin-top:28px;">I was the only designer on the team, deciding with the PM and handing off to iOS and Android. The mandate was to reduce drop off in the trial to paid journey and give athletes reasons to come back. They were leaving at three points:</p>
+      <ul class="ctx-list">
+        <li><span>01</span>Before they understood what they were paying for</li>
+        <li><span>02</span>When the content did not feel like theirs</li>
+        <li><span>03</span>After a session, with no reason to return or share</li>
+      </ul>
     </div>
-    <div class="feature-metrics">
-      <div class="feature-metric">
-        <span class="feature-metric-val">+12%</span>
-        <span class="feature-metric-lbl">Trial to paid conversions<br>45.8% → 51.3%</span>
-      </div>
-      <div class="feature-metric">
-        <span class="feature-metric-val">+18%</span>
-        <span class="feature-metric-lbl">Day 1 retention<br>49% → 58%</span>
-      </div>
-      <div class="feature-metric">
-        <span class="feature-metric-val">44%</span>
-        <span class="feature-metric-lbl">Fewer trial cancellations<br>3.15% → 1.8%</span>
-      </div>
-    </div>
-  </div>
-  <div class="feature-col-right">
-    <img src="./assets/pliability/feature-1.png" alt="Mobility Journey">
   </div>
 </section>
 
-<!-- ═══ 6. FEATURE 02: FOR YOU ════════════════════════════════ -->
+<!-- ═══ PLAN ═════════════════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Plan</p>
+    <h3 class="blk-title">Five months, three features, shipped in sequence.</h3>
+  </div>
+  <div class="plan-steps">
+    <div class="plan-step">
+      <span class="plan-step-num">01</span>
+      <span class="plan-step-title">Onboarding</span>
+      <span class="plan-step-sub">Mobility Journey. Targets the drop off before value is understood.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">02</span>
+      <span class="plan-step-title">For You</span>
+      <span class="plan-step-sub">Personalized content. Targets content that did not feel relevant.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">03</span>
+      <span class="plan-step-title">Post Routine</span>
+      <span class="plan-step-sub">Sharing flow. Targets the end of a session.</span>
+    </div>
+  </div>
+  <p class="plan-method"><strong>Same loop for each feature:</strong> benchmark, design, an A/B test with the variant defined together with the PM (about 20 days), then handoff to iOS and Android.</p>
+</section>
+
+<!-- ═══ KEY DECISIONS ════════════════════════════════════════ -->
+<section class="blk alt reveal" style="padding-bottom:0;border-bottom:none;">
+  <div class="blk-head" style="margin-bottom:0;">
+    <p class="blk-label">Key decisions</p>
+    <h3 class="blk-title">Three decisions, each tied to a drop off point.</h3>
+  </div>
+</section>
+
 <section class="feature-section alt reveal">
   <div class="feature-col-left">
-    <div class="feature-top">
-      <div class="feature-header">
-        <p class="feature-label">Feature 02</p>
-        <h3 class="feature-title">For You</h3>
-      </div>
-      <p class="feature-body">Users weren't engaging with content because the content wasn't theirs. I designed a recommendation surface that made profile completion feel worthwhile: each piece of data the user shared unlocked more relevant sessions. The more they told Pliability about themselves, the better it got for them.</p>
+    <div class="feature-header">
+      <p class="feature-label">Decision 01</p>
+      <h3 class="feature-title">Mobility Journey</h3>
     </div>
-    <div class="feature-metrics">
-      <div class="feature-metric">
-        <span class="feature-metric-val">+17%</span>
-        <span class="feature-metric-lbl">Video engagement<br>14.3% → 16.7%</span>
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Show users a path, not just a library.</strong> A redesigned onboarding with a checklist, personalized steps and a program with progress.</p>
       </div>
-      <div class="feature-metric">
-        <span class="feature-metric-val">+15%</span>
-        <span class="feature-metric-lbl">Path opens<br>8.14% → 9.36%</span>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">A benchmark of the onboarding flows of Opal, Drops, Open and Fabulous: preview of results, promoted plans, notification prompts with a clear value, and profile questions.</p>
       </div>
-      <div class="feature-metric">
-        <span class="feature-metric-val">+4%</span>
-        <span class="feature-metric-lbl">Trial to paid conversions<br>38.1% → 39.6%</span>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">+12% trial to paid, +18% Day 1 retention and 44% fewer trial cancellations.</p>
       </div>
     </div>
   </div>
   <div class="feature-col-right">
-    <img src="./assets/pliability/feature-2.png" alt="For You">
+    <img src="./assets/pliability/feature-1.png" alt="Mobility Journey onboarding checklist and program progress">
   </div>
 </section>
 
-<!-- ═══ 7. FEATURE 03: POST-ROUTINE ══════════════════════════ -->
-<section class="feature-section reveal">
+<section class="feature-section alt reveal">
   <div class="feature-col-left">
-    <div class="feature-top">
-      <div class="feature-header">
-        <p class="feature-label">Feature 03</p>
-        <h3 class="feature-title">Post Routine</h3>
-      </div>
-      <p class="feature-body">I designed a post routine sharing flow that turned session completion into a shareable moment. The insight: athletes don't just want to track their progress. They want to show it. I built three card styles with Pliability's visual identity, each optimized for different platforms and sharing moods. It became one of the most used features in the app.</p>
+    <div class="feature-header">
+      <p class="feature-label">Decision 02</p>
+      <h3 class="feature-title">For You</h3>
     </div>
-    <div class="feature-metrics">
-      <div class="feature-metric">
-        <span class="feature-metric-val">74.3%</span>
-        <span class="feature-metric-lbl">Users shared performance metrics</span>
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Personalize the content after the user fills in their profile.</strong> Each answer unlocks more relevant sessions.</p>
       </div>
-      <div class="feature-metric">
-        <span class="feature-metric-val">45.5%</span>
-        <span class="feature-metric-lbl">Shares to Instagram</span>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">The app had no logic to serve personalized content, so the profile needed almost every data point to feed the recommendations.</p>
       </div>
-      <div class="feature-metric">
-        <span class="feature-metric-val">84.6%</span>
-        <span class="feature-metric-lbl">Positive feedback rating</span>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">+17% video engagement, +15% path opens and +4% trial to paid.</p>
+      </div>
+    </div>
+  </div>
+  <div class="feature-col-right">
+    <img src="./assets/pliability/feature-2.png" alt="For You personalized content">
+  </div>
+</section>
+
+<section class="feature-section alt reveal">
+  <div class="feature-col-left">
+    <div class="feature-header">
+      <p class="feature-label">Decision 03</p>
+      <h3 class="feature-title">Post Routine</h3>
+    </div>
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Turn a finished session into a shareable moment.</strong> Three card styles (Activity, Quote and Routine) made for social media.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">Research and validation of products such as Strava, Whoop and Nike Run, where sharing progress is part of the habit.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">74.3% of users shared their metrics, 45.5% of shares went to Instagram, and 84.6% of feedback was positive.</p>
       </div>
     </div>
   </div>
   <div class="feature-col-right gif-slot" style="display:flex;align-items:center;justify-content:center;">
-    <img src="./assets/pliability/feature-3.gif" alt="Post Routine" style="border-radius:16px;max-height:90%;max-width:90%;width:auto;height:auto;display:block;object-fit:contain;">
+    <img src="./assets/pliability/feature-3.gif" alt="Post Routine sharing flow" style="border-radius:16px;max-height:90%;max-width:90%;width:auto;height:auto;display:block;object-fit:contain;">
   </div>
 </section>
 
-<!-- ═══ 8. GALLERY ROW ═══════════════════════════════════════ -->
 <div class="gallery-row reveal">
   <div class="gallery-row-slot">
-    <img src="./assets/pliability/feature-4.png" alt="Mobility Journey">
+    <img src="./assets/pliability/feature-4.png" alt="Post Routine share access and activity cards">
   </div>
   <div class="gallery-row-slot">
-    <img src="./assets/pliability/feature-5.png" alt="For You">
+    <img src="./assets/pliability/feature-5.png" alt="Post Routine card styles and backgrounds">
   </div>
 </div>
+
+<!-- ═══ IMPACT ═══════════════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Impact</p>
+    <h3 class="blk-title">Every number, with its baseline.</h3>
+  </div>
+
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">Mobility Journey</span>
+      <span class="impact-group-src"><b>Measured</b>A/B test, about 20 days</span>
+    </div>
+    <div class="impact-row impact-cols"><span>Metric</span><span>Before</span><span>After</span><span>Change</span></div>
+    <div class="impact-row"><span>Trial to paid conversions</span><span>45.8%</span><span>51.3%</span><span class="impact-delta">+12%</span></div>
+    <div class="impact-row"><span>Day 1 retention</span><span>49%</span><span>58%</span><span class="impact-delta">+18%</span></div>
+    <div class="impact-row"><span>Trial cancellations</span><span>3.15%</span><span>1.8%</span><span class="impact-delta">44% lower</span></div>
+  </div>
+
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">For You</span>
+      <span class="impact-group-src"><b>Measured</b>A/B test, about 20 days</span>
+    </div>
+    <div class="impact-row impact-cols"><span>Metric</span><span>Before</span><span>After</span><span>Change</span></div>
+    <div class="impact-row"><span>Video engagement</span><span>14.3%</span><span>16.7%</span><span class="impact-delta">+17%</span></div>
+    <div class="impact-row"><span>Path opens</span><span>8.14%</span><span>9.36%</span><span class="impact-delta">+15%</span></div>
+    <div class="impact-row"><span>Trial to paid conversions</span><span>38.1%</span><span>39.6%</span><span class="impact-delta">+4%</span></div>
+  </div>
+
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">Post Routine</span>
+      <span class="impact-group-src"><b>Measured</b>One month after launch</span>
+    </div>
+    <div class="impact-row impact-cols"><span>Metric</span><span>Before</span><span>After</span><span>Change</span></div>
+    <div class="impact-row"><span>Users who shared performance metrics</span><span>New feature</span><span>74.3%</span><span class="impact-delta">New</span></div>
+    <div class="impact-row"><span>Shares to Instagram</span><span>New feature</span><span>45.5%</span><span class="impact-delta">New</span></div>
+    <div class="impact-row"><span>Positive feedback rating</span><span>New feature</span><span>84.6%</span><span class="impact-delta">New</span></div>
+  </div>
+</section>
+
+<!-- ═══ LEARNINGS ════════════════════════════════════════════ -->
+<section class="blk alt reveal">
+  <div class="blk-head">
+    <p class="blk-label">Learnings</p>
+    <h3 class="blk-title">What worked, what I would change, what comes next.</h3>
+  </div>
+  <div class="learnings">
+    <div class="learning">
+      <span class="learning-title">What worked</span>
+      <p class="learning-text">Post Routine drew far more interaction than I expected, with 74.3% of users sharing their metrics.</p>
+    </div>
+    <div class="learning">
+      <span class="learning-title">What I would change</span>
+      <p class="learning-text">Today, with AI, I would create more design variants to run in the A/B tests.</p>
+    </div>
+    <div class="learning">
+      <span class="learning-title">What comes next</span>
+      <p class="learning-text">Look for improvements in other features, such as exercise playlists.</p>
+    </div>
+  </div>
+</section>
 
 <!-- ═══ PERSONA CTA ═══════════════════════════════════════════ -->
 <section class="persona-cta reveal" data-for="studio" hidden>

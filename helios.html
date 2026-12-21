@@ -303,6 +303,70 @@ img { display: block; max-width: 100%; }
   .persona-strip { grid-template-columns: 1fr; gap: 12px; padding: 32px 20px; }
   .persona-cta { flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px 20px; }
 }
+/* ─── CASE BLOCKS (Plan, Decisions, Impact, Learnings) ────── */
+.blk { padding: 100px 80px; border-bottom: 1px solid var(--border-d); }
+.blk.alt { background: #0a0a0a; }
+.blk-head { display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; margin-bottom: 56px; }
+.blk-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 14px; }
+.blk-title { font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; color: #fff; max-width: 18em; }
+.glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.glance .feature-metric-lbl { font-size: 14px; }
+.ctx-grid { display: grid; grid-template-columns: 280px 1fr; gap: 80px; }
+.ctx-list { list-style: none; margin-top: 28px; display: grid; gap: 0; }
+.ctx-list li { display: grid; grid-template-columns: 56px 1fr; padding: 18px 0; border-top: 1px solid var(--border-d); font-size: 17px; font-weight: 300; line-height: 1.5; color: rgba(255,255,255,.8); }
+.ctx-list li:last-child { border-bottom: 1px solid var(--border-d); }
+.ctx-list span { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); padding-top: 4px; }
+.plan-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.plan-step { border-top: 1px solid var(--border-d); padding-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.plan-step-num { font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--accent); }
+.plan-step-title { font-family: var(--ff-display); font-size: 28px; font-weight: 600; letter-spacing: -.03em; color: #fff; line-height: 1.1; }
+.plan-step-sub { font-size: 14px; font-weight: 300; color: rgba(255,255,255,.5); line-height: 1.5; }
+.plan-method { margin-top: 40px; padding: 20px 24px; border: 1px solid var(--border-d); border-radius: 4px; font-size: 15px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.7); }
+.plan-method strong { color: #fff; font-weight: 500; }
+.decision-list { display: grid; gap: 0; }
+.decision-row { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 16px 0; border-top: 1px solid var(--border-d); }
+.decision-row:last-child { border-bottom: 1px solid var(--border-d); }
+.decision-key { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 6px; }
+.decision-val { font-size: 16px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.75); }
+.decision-val strong { color: #fff; font-weight: 500; }
+.feature-section .feature-col-left { gap: 40px; }
+.impact-group { margin-top: 0; }
+.impact-group + .impact-group { margin-top: 40px; }
+.impact-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 14px 0; border-top: 1px solid var(--border-d); }
+.impact-group-name { font-family: var(--ff-display); font-size: 22px; font-weight: 600; letter-spacing: -.03em; color: #fff; }
+.impact-group-src { font-size: 12px; font-weight: 400; color: rgba(255,255,255,.5); text-align: right; }
+.impact-group-src b { color: var(--accent); font-weight: 600; letter-spacing: .1em; text-transform: uppercase; font-size: 9px; margin-right: 8px; }
+.impact-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06); font-size: 15px; font-weight: 300; color: rgba(255,255,255,.7); align-items: baseline; }
+.impact-row.impact-cols { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.35); border-top: none; padding-top: 0; }
+.impact-row .impact-delta { color: var(--accent); font-weight: 600; }
+.learnings { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.learning { border-top: 1px solid var(--border-d); padding-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.learning-title { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); }
+.learning-text { font-size: 17px; font-weight: 300; line-height: 1.6; color: rgba(255,255,255,.8); }
+@media (max-width: 900px) {
+  .blk { padding: 56px 20px; }
+  .blk-head, .ctx-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 32px; }
+  .blk-label { padding-top: 0; }
+  .glance, .plan-steps, .learnings { grid-template-columns: 1fr; gap: 28px; }
+  .decision-row { grid-template-columns: 1fr; gap: 4px; }
+  .impact-group-head { flex-direction: column; gap: 6px; }
+  .impact-group-src { text-align: left; }
+  .impact-row { grid-template-columns: 1fr 1fr 1fr; font-size: 14px; }
+  .impact-row > :first-child { grid-column: 1 / -1; color: #fff; }
+  .impact-row.impact-cols > :first-child { display: none; }
+}
+@media (max-width: 560px) {
+  .ph-meta-item, .ph-meta-item:not(:first-child) { padding-left: 0 !important; }
+}
+
+.plan-steps.five { grid-template-columns: repeat(5, 1fr); gap: 28px; }
+.impact-row.three { grid-template-columns: 2fr 1fr 2fr; }
+.cs-right .decision-list { margin-top: 0; }
+@media (max-width: 900px) {
+  .plan-steps.five { grid-template-columns: 1fr; gap: 28px; }
+  .impact-row.three { grid-template-columns: 1fr 2fr; }
+  .impact-row.three > :first-child { grid-column: 1 / -1; }
+}
 </style>
 </head>
 <body>
@@ -343,27 +407,27 @@ img { display: block; max-width: 100%; }
   </a>
   <div class="ph-title-row reveal">
     <h2 class="ph-name">HELIOS Hockey</h2>
-    <span class="ph-date">2025–2026</span>
+    <span class="ph-date">2025 to 2026</span>
   </div>
   <p class="ph-description reveal reveal-d1">
-    HELIOS had the science, but the product didn't reflect it. I redesigned the full app experience from onboarding to daily sessions, cutting a 68% drop off rate and building the design system the team uses to ship today.
+    HELIOS had the science, but the product did not reflect it. As the only designer, I redesigned the app from onboarding to daily sessions and built the design system the team uses to ship today.
   </p>
   <div class="ph-meta-row reveal reveal-d2">
     <div class="ph-meta-item">
-      <div class="ph-meta-label">Client</div>
-      <div class="ph-meta-val">HELIOS Hockey</div>
+      <div class="ph-meta-label">Role</div>
+      <div class="ph-meta-val">Principal Product Designer</div>
     </div>
     <div class="ph-meta-item">
-      <div class="ph-meta-label">Industry</div>
-      <div class="ph-meta-val">Sports · Performance Tech</div>
-    </div>
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">My Contributions</div>
-      <div class="ph-meta-val">UX Research · Product Design · Design System</div>
+      <div class="ph-meta-label">Team</div>
+      <div class="ph-meta-val">Sole designer, with the CEO, Head of Marketing and Head of Tech</div>
     </div>
     <div class="ph-meta-item">
       <div class="ph-meta-label">Timeline</div>
-      <div class="ph-meta-val">10 Weeks</div>
+      <div class="ph-meta-val">10 weeks</div>
+    </div>
+    <div class="ph-meta-item">
+      <div class="ph-meta-label">Platform</div>
+      <div class="ph-meta-val">iOS and Android</div>
     </div>
   </div>
 </section>
@@ -383,60 +447,159 @@ img { display: block; max-width: 100%; }
 </div>
 <div class="persona-strip reveal" data-for="hire" hidden>
   <div class="persona-strip-label">Role and collaboration</div>
-  <p class="persona-strip-text">Principal Product Designer. UX research, product design and a design system, delivered in 10 weeks with feature cycles 4x faster.</p>
+  <p class="persona-strip-text">Sole designer, working with the CEO, Head of Marketing and Head of Tech. UX research, product design and a design system in 10 weeks.</p>
 </div>
 
-<!-- ═══ 4. OVERVIEW ════════════════════════════════════════════ -->
-<section id="overview">
-  <div class="overview-left reveal">
-    <p class="overview-section-label">Overview</p>
-    <h3 class="overview-statement">Performance training shouldn't require a strength coach in your pocket, but it should feel like one.</h3>
+<!-- ═══ IMPACT AT A GLANCE ═══════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Impact at a glance</p>
+    <h3 class="blk-title">A product that finally matched its science.</h3>
   </div>
-  <div class="overview-right reveal reveal-d2">
-    <p class="overview-body">HELIOS had the science right. Their training methodology was built by former pro coaches and exercise physiologists, with the kind of expertise most athletes never get access to. But the product didn't reflect that quality.</p>
-    <p class="overview-body">My mandate was to close the gap: redesign the app to feel as premium and purposeful as the content inside it, reduce drop off in the first 30 days, and build a design system the team could scale on their own.</p>
+  <div class="glance">
+    <div class="feature-metric">
+      <span class="feature-metric-val">+40%</span>
+      <span class="feature-metric-lbl">Onboarding conversion rate</span>
+    </div>
+    <div class="feature-metric">
+      <span class="feature-metric-val">34%</span>
+      <span class="feature-metric-lbl">Lower 30 day churn rate<br>Starting from a 68% drop off</span>
+    </div>
+    <div class="feature-metric">
+      <span class="feature-metric-val">4×</span>
+      <span class="feature-metric-lbl">Faster feature shipping cycle<br>2 weeks to 4 days</span>
+    </div>
   </div>
 </section>
 
-<!-- ═══ 5. IMAGE PAIR ══════════════════════════════════════════ -->
+<!-- ═══ CONTEXT ══════════════════════════════════════════════ -->
+<section class="blk alt reveal">
+  <div class="ctx-grid">
+    <p class="blk-label">Context</p>
+    <div>
+      <h3 class="blk-title">68% of users dropped off in the first 30 days.</h3>
+      <p class="overview-body" style="margin-top:28px;">HELIOS had the science right, built by former pro coaches and exercise physiologists. The product did not reflect it. I was the only designer, working with the CEO, Head of Marketing and Head of Tech to close that gap, in three parts:</p>
+      <ul class="ctx-list">
+        <li><span>01</span>Users could not see why these drills, in this order, at this intensity</li>
+        <li><span>02</span>The session player felt like a prototype and the design system was inconsistent</li>
+        <li><span>03</span>Onboarding was a wall of text with no momentum</li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-<!-- ═══ 6. CHALLENGE ═══════════════════════════════════════════ -->
+<!-- ═══ PLAN ═════════════════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Plan</p>
+    <h3 class="blk-title">Ten weeks, with research first.</h3>
+  </div>
+  <div class="plan-steps five">
+    <div class="plan-step">
+      <span class="plan-step-num">01</span>
+      <span class="plan-step-title">Research</span>
+      <span class="plan-step-sub">3 weeks. Shadowing players, interviewing coaches and diary studies with current users.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">02</span>
+      <span class="plan-step-title">Activity and design system</span>
+      <span class="plan-step-sub">Built together.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">03</span>
+      <span class="plan-step-title">Session Player</span>
+      <span class="plan-step-sub">Full rebuild.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">04</span>
+      <span class="plan-step-title">Onboarding</span>
+      <span class="plan-step-sub">7 day activation flow.</span>
+    </div>
+    <div class="plan-step">
+      <span class="plan-step-num">05</span>
+      <span class="plan-step-title">Video Review</span>
+      <span class="plan-step-sub">Tags, playlists and a new Videos section.</span>
+    </div>
+  </div>
+  <p class="plan-method"><strong>What research showed:</strong> users did not need more content. They needed to feel the progression. Every artifact was documented and stress tested with engineering before handoff.</p>
+</section>
+
+<!-- ═══ KEY DECISIONS ════════════════════════════════════════ -->
+<section class="blk alt reveal" style="padding-bottom:0;border-bottom:none;">
+  <div class="blk-head" style="margin-bottom:0;">
+    <p class="blk-label">Key decisions</p>
+    <h3 class="blk-title">Five decisions that shaped the product.</h3>
+  </div>
+</section>
+
 <section class="cs-section">
   <div class="cs-left reveal">
-    <p class="cs-section-label">Challenge</p>
-    <h3 class="cs-heading">Great science buried under a poor experience.</h3>
+    <p class="cs-section-label">Decision 01</p>
+    <h3 class="cs-heading">Onboarding</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">HELIOS had a 68% drop off rate in the first 30 days. Users who made it past onboarding struggled to understand the training logic: why these drills, in this order, at this intensity. Without that context, the app felt generic. Users churned.</p>
-    <p class="cs-body">The design system was inconsistent across screens. The session player felt like a prototype. And onboarding, the most critical 5 minutes in a user's journey, was a wall of text with no momentum.</p>
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Build onboarding around a commitment curve.</strong> Small wins early, with difficulty escalating over 7 days.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">Learnings from Pliability and LERA, plus earlier research done for each product.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">+40% onboarding conversion rate.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ═══ 7. APPROACH ════════════════════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
-    <p class="cs-section-label">Approach</p>
-    <h3 class="cs-heading">Context before content.</h3>
+    <p class="cs-section-label">Decision 02</p>
+    <h3 class="cs-heading">Session Player</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">I spent the first three weeks in research mode: shadowing players during training, interviewing coaches, and running diary studies with current users. What I found: users didn't need more content. They needed to feel the progression.</p>
-    <p class="cs-body">I rebuilt onboarding around a commitment curve: small wins early, escalating difficulty over 7 days. I redesigned the session player to surface the why behind each drill. And I built a design system from scratch: 180+ components, four themes, full Figma to Code handoff documentation.</p>
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Surface the why behind each drill.</strong> A full rebuild of a player that felt like a prototype.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">A discovery run together with the PM, players and coaches.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">Measured with the full redesign: 34% lower 30 day churn.</p>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- ═══ 8. ACTIVITY ══════════════════════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
-    <p class="cs-section-label">Activity</p>
-    <h3 class="cs-heading">After the final whistle.</h3>
+    <p class="cs-section-label">Decision 03</p>
+    <h3 class="cs-heading">Activity</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">Most performance apps go quiet when a session ends. HELIOS Activity doesn't. Athletes get a full breakdown the moment they're done: a Skate Score, Hustle Score, and Load Score, each tied to specific movement patterns from that session. Progress is visible at a glance. No manual input, no interpretation required.</p>
-    <p class="cs-body">I added a sharing feature that became one of the most used parts of the product. Athletes don't just want to track their performance, they want to show it. I designed three card styles (Sportive, Highlight, Minimalist) letting users share on their own terms, with every card carrying the HELIOS mark.</p>
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Show a full breakdown the moment a session ends.</strong> A Skate Score, Hustle Score and Load Score, each tied to movement patterns, with no manual input. Three share card styles: Sportive, Highlight and Minimalist.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">A discovery run together with the PM, players and coaches.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">Sharing became one of the most used parts of the product.</p>
+      </div>
+    </div>
   </div>
 </section>
-
-<!-- ═══ ACTIVITY SCREENS ══════════════════════════════════════ -->
 <div class="screen-row screen-row-3">
   <div class="screen-slot reveal">
     <img src="./assets/helios/activity-1.png" alt="HELIOS Activity Summary">
@@ -448,21 +611,24 @@ img { display: block; max-width: 100%; }
     <img src="./assets/helios/activity-3.png" alt="HELIOS Share Cards">
   </div>
 </div>
-
-<!-- ═══ 9. VIDEO REVIEW ══════════════════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
-    <p class="cs-section-label">Video Review</p>
-    <h3 class="cs-heading">Watch, tag, share with the coach.</h3>
+    <p class="cs-section-label">Decision 04</p>
+    <h3 class="cs-heading">Video Review</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">Every session becomes reviewable footage. Players tag moments directly in the player: one tap opens a sheet with 18 tags and a comment field. A single marker holds the tag and the note together. No switching between modes, no extra steps.</p>
-    <p class="cs-body">Playlists let players build a curated set of clips and hand it to the coach with one link. The coach opens the same six clips, in the same order, and adds notes without touching the original. Review becomes a conversation, not a file attachment.</p>
-    <p class="cs-body">I reorganized the Videos section around two questions: where are you, and what are you filtering. Tabs for navigation, one thumb zone entry for filters, active filters visible as chips. That structure makes the library scannable at any size.</p>
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Tag a moment and note it in a single marker.</strong> One tap opens a sheet with 18 tags and a comment field. Players also build playlists of clips, and the Videos section is organized around where you are and what you are filtering.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">The video player drew a very large amount of access, opening new commercial opportunities for the company with TVs.</p>
+      </div>
+    </div>
   </div>
 </section>
-
-<!-- ═══ VIDEO REVIEW SCREENS ══════════════════════════════════ -->
 <div class="screen-row screen-row-2">
   <div class="screen-slot reveal">
     <img src="./assets/helios/videoreview-1.png" alt="HELIOS Video Player">
@@ -471,73 +637,89 @@ img { display: block; max-width: 100%; }
     <img src="./assets/helios/videoreview-2.png" alt="HELIOS Playlist View">
   </div>
 </div>
-
-<!-- ═══ 10. DELIVERABLES ═══════════════════════════════════════ -->
 <section class="cs-section">
   <div class="cs-left reveal">
-    <p class="cs-section-label">Deliverables</p>
-    <h3 class="cs-heading">Built to scale with the team.</h3>
+    <p class="cs-section-label">Decision 05</p>
+    <h3 class="cs-heading">Design System</h3>
   </div>
   <div class="cs-right reveal reveal-d2">
-    <p class="cs-body">I documented and stress tested every artifact with engineering before handoff. The result: the team went from 2 week design cycles to shipping new features in 4 days.</p>
+    <div class="decision-list">
+      <div class="decision-row">
+        <span class="decision-key">Decision</span>
+        <p class="decision-val"><strong>Build it from scratch.</strong> 180+ components, four themes and Figma to Code documentation, stress tested with engineering before handoff.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Why</span>
+        <p class="decision-val">The existing system was inconsistent across screens.</p>
+      </div>
+      <div class="decision-row">
+        <span class="decision-key">Result</span>
+        <p class="decision-val">The team went from 2 week design cycles to shipping new features in 4 days.</p>
+      </div>
+    </div>
   </div>
 </section>
-
-<!-- ═══ 10b. DELIVERABLES GRID ════════════════════════════════ -->
-<div class="cs-deliverables">
-  <div class="cs-deliv-item reveal">
-    <p class="cs-deliv-label">Research</p>
-    <p class="cs-deliv-val">UX Research & Churn Analysis</p>
-  </div>
-  <div class="cs-deliv-item reveal reveal-d1">
-    <p class="cs-deliv-label">Onboarding</p>
-    <p class="cs-deliv-val">7 day activation flow redesign</p>
-  </div>
-  <div class="cs-deliv-item reveal reveal-d2">
-    <p class="cs-deliv-label">Session Player</p>
-    <p class="cs-deliv-val">Full rebuild</p>
-  </div>
-  <div class="cs-deliv-item reveal">
-    <p class="cs-deliv-label">Performance</p>
-    <p class="cs-deliv-val">Progress & performance tracking</p>
-  </div>
-  <div class="cs-deliv-item reveal reveal-d1">
-    <p class="cs-deliv-label">Design System</p>
-    <p class="cs-deliv-val">180+ components</p>
-  </div>
-  <div class="cs-deliv-item reveal reveal-d2">
-    <p class="cs-deliv-label">Coach Dashboard</p>
-    <p class="cs-deliv-val">Web application</p>
-  </div>
-  <div class="cs-deliv-item reveal">
-    <p class="cs-deliv-label">Documentation</p>
-    <p class="cs-deliv-val">Figma to Code handoff</p>
-  </div>
-</div>
-
-<!-- ═══ 9. GALLERY ═════════════════════════════════════════════ -->
 <div id="gallery">
   <div class="gallery-slot tall gallery-slot-a reveal" style="height:auto;">
     <img src="./assets/helios/ds-thumb.png" alt="HELIOS Design System" style="width:100%;height:auto;display:block;">
   </div>
 </div>
+<!-- ═══ IMPACT ═══════════════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head">
+    <p class="blk-label">Impact</p>
+    <h3 class="blk-title">Product results, delivery speed and reach.</h3>
+  </div>
 
-<!-- ═══ 10. OUTCOME ════════════════════════════════════════════ -->
-<section id="outcome">
-  <p class="outcome-label reveal">Outcome</p>
-  <h3 class="outcome-statement reveal reveal-d1">Churn dropped by half in the first 30 days. Onboarding conversion hit <em>its highest point ever</em>, and the team shipped faster than they ever had before.</h3>
-  <div class="outcome-metrics reveal reveal-d2">
-    <div class="metric-box">
-      <div class="metric-num">+40%</div>
-      <div class="metric-desc">Onboarding<br>conversion rate</div>
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">Product</span>
+      <span class="impact-group-src"><b>Measured</b></span>
     </div>
-    <div class="metric-box">
-      <div class="metric-num">34%</div>
-      <div class="metric-desc">Lower 30 day<br>churn rate</div>
+    <div class="impact-row three impact-cols"><span>Metric</span><span>Result</span><span>Context</span></div>
+    <div class="impact-row three"><span>Onboarding conversion rate</span><span class="impact-delta">+40%</span><span>Onboarding rebuilt around a 7 day commitment curve</span></div>
+    <div class="impact-row three"><span>30 day churn rate</span><span class="impact-delta">34% lower</span><span>Starting point: 68% drop off in the first 30 days</span></div>
+  </div>
+
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">Delivery</span>
+      <span class="impact-group-src"><b>Delivery</b></span>
     </div>
-    <div class="metric-box">
-      <div class="metric-num">4×</div>
-      <div class="metric-desc">Faster feature<br>shipping cycle</div>
+    <div class="impact-row three impact-cols"><span>Metric</span><span>Result</span><span>Context</span></div>
+    <div class="impact-row three"><span>Feature shipping cycle</span><span class="impact-delta">4× faster</span><span>From 2 week design cycles to 4 days</span></div>
+    <div class="impact-row three"><span>Design system</span><span class="impact-delta">180+</span><span>Components, four themes, Figma to Code documentation</span></div>
+  </div>
+
+  <div class="impact-group">
+    <div class="impact-group-head">
+      <span class="impact-group-name">Reach</span>
+      <span class="impact-group-src"><b>Qualitative</b></span>
+    </div>
+    <div class="impact-row three impact-cols"><span>Area</span><span>Outcome</span><span>Context</span></div>
+    <div class="impact-row three"><span>Video player</span><span class="impact-delta">Heavy access</span><span>New commercial opportunities for the company with TVs</span></div>
+    <div class="impact-row three"><span>Sharing</span><span class="impact-delta">Top usage</span><span>One of the most used parts of the product</span></div>
+  </div>
+</section>
+
+<!-- ═══ LEARNINGS ════════════════════════════════════════════ -->
+<section class="blk alt reveal">
+  <div class="blk-head">
+    <p class="blk-label">Learnings</p>
+    <h3 class="blk-title">What worked, what I would change, what comes next.</h3>
+  </div>
+  <div class="learnings">
+    <div class="learning">
+      <span class="learning-title">What worked</span>
+      <p class="learning-text">The video player. It drew a very large amount of access and opened new commercial opportunities for the company with TVs.</p>
+    </div>
+    <div class="learning">
+      <span class="learning-title">What I would change</span>
+      <p class="learning-text">The process could have been faster if I had access to the code, to help engineering build the design system while they built the UI.</p>
+    </div>
+    <div class="learning">
+      <span class="learning-title">What comes next</span>
+      <p class="learning-text">In progress: Apple Watch, an AI Coach that analyzes videos and builds improvement plans, Refer a Friend (in review) and a full redesign of the Profile section.</p>
     </div>
   </div>
 </section>
