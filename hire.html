@@ -148,8 +148,6 @@ nav.scrolled {
   transition: color .2s;
 }
 .nav-links a:hover { color: var(--white); }
-.nav-links .nav-switch { color: rgba(255,255,255,.7); padding-left: 24px; border-left: 1px solid rgba(255,255,255,.3); }
-.nav-links .nav-switch:hover { color: var(--accent); }
 .nav-cta {
   opacity: 0;
   animation: fadeDown .6s .3s var(--ease-out-expo) forwards;
@@ -1159,8 +1157,7 @@ footer {
     transition: color .2s;
   }
   .nav-links a:hover { color: #fff; }
-  .nav-links .nav-switch { padding: 20px 24px; border-left: none; font-size: 18px; font-weight: 500; letter-spacing: 0; margin-top: 12px; }
-}
+  }
 
 
 /* ─── HIRE PAGE ─────────────────────────────────────────── */
@@ -1191,6 +1188,34 @@ footer {
 }
 @media (max-width: 480px) { .exp-meta { grid-template-columns: 1fr; } }
 @media (max-width: 600px) { .hero-databar > :nth-child(3), .hero-databar > :nth-child(4) { display: none; } }
+
+/* ─── PERSONA SWITCH PILL ─────────────────────────────────── */
+.nav-cta { display: flex; align-items: center; gap: 12px; }
+.switch-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px;
+  background: rgba(8,8,8,.88);
+  border: 1px solid rgba(13,207,190,.75);
+  border-radius: 100px;
+  color: #fff;
+  font-family: var(--ff-body);
+  font-size: 13px; font-weight: 500; letter-spacing: .01em;
+  white-space: nowrap;
+  cursor: none;
+  transition: background .25s, color .25s, border-color .25s, transform .25s;
+}
+.switch-pill:hover { background: var(--accent); border-color: var(--accent); color: #080808; transform: translateY(-1px); }
+.switch-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 0 rgba(13,207,190,.6); animation: switchPulse 2.4s infinite; }
+.switch-pill:hover .switch-dot { background: #080808; animation: none; }
+.switch-pill .sp-short { display: none; }
+@keyframes switchPulse { 0% { box-shadow: 0 0 0 0 rgba(13,207,190,.55); } 70% { box-shadow: 0 0 0 7px rgba(13,207,190,0); } 100% { box-shadow: 0 0 0 0 rgba(13,207,190,0); } }
+@media (max-width: 900px) {
+  .nav-cta { display: flex !important; margin-left: auto; margin-right: 58px; }
+  .switch-pill { padding: 7px 11px; font-size: 12px; gap: 6px; cursor: pointer; }
+  .switch-pill > span[aria-hidden] { display: none; }
+  .switch-pill .sp-full { display: none; }
+  .switch-pill .sp-short { display: inline; }
+}
 </style>
 </head>
 <body>
@@ -1222,9 +1247,9 @@ footer {
     <li><a href="#experience">Experience</a></li>
     <li><a href="#about">About</a></li>
     <li><a href="#contact">Contact</a></li>
-    <li><a href="studio.html" class="nav-switch" title="Looking for a freelance designer? See the 4LDESIGN studio">Switch view</a></li>
   </ul>
   <div class="nav-cta">
+    <a href="studio.html" class="switch-pill" title="Looking for a freelance designer? See the 4LDESIGN studio"><span class="switch-dot"></span><span class="sp-full">Need a freelancer? See the studio</span><span class="sp-short">Freelance?</span><span aria-hidden="true">→</span></a>
     <a href="#contact" class="btn-nav">Get in Touch</a>
   </div>
   <button class="nav-hamburger" id="hamburger" aria-label="Menu">

@@ -278,6 +278,10 @@ img { display: block; max-width: 100%; }
 }
 
 .cs-right .decision-list { margin-top: 0; }
+
+.app-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: #0a0a0a; border-bottom: 1px solid var(--border-d); }
+.app-grid img { width: 100%; height: auto; display: block; }
+@media (max-width: 900px) { .app-grid { grid-template-columns: 1fr; gap: 16px; padding: 0 20px 16px; } }
 </style>
 </head>
 <body>
@@ -535,6 +539,21 @@ img { display: block; max-width: 100%; }
     </div>
   </div>
 </section>
+
+<!-- ═══ IOS APP ══════════════════════════════════════════════ -->
+<section class="blk alt reveal" style="padding-bottom:0;border-bottom:none;">
+  <div class="blk-head" style="margin-bottom:0;">
+    <p class="blk-label">Beyond the web</p>
+    <h3 class="blk-title">Omni on iPhone: chat, history, tasks, meetings and files.</h3>
+  </div>
+  <p class="overview-body" style="margin:28px 0 56px;max-width:46em;">The first phase of the Omni app was iOS only. The chat, the presentation artifacts, scheduled tasks, meetings and files of the web product, redesigned for the phone.</p>
+</section>
+<div class="app-grid reveal">
+  <img src="./assets/omni/app-chat.webp" alt="Omni iOS app chat and presentation artifact" loading="lazy">
+  <img src="./assets/omni/app-history-tasks.png" alt="Omni iOS app history and scheduled tasks" loading="lazy">
+  <img src="./assets/omni/app-meetings.png" alt="Omni iOS app meetings calendar" loading="lazy">
+  <img src="./assets/omni/app-details-files.png" alt="Omni iOS app meeting details and files" loading="lazy">
+</div>
 
 <!-- ═══ IMPACT ═══════════════════════════════════════════════ -->
 <section class="blk reveal">
