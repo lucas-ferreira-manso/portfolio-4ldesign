@@ -207,6 +207,20 @@ img { display: block; max-width: 100%; }
     color: rgba(255,255,255,.85);
   }
 }
+
+/* ─── PERSONA BLOCKS ────────────────────────────────────── */
+[data-for][hidden] { display: none !important; }
+.persona-strip { display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; padding: 48px 80px; border-bottom: 1px solid var(--border-d); }
+.persona-strip-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 8px; }
+.persona-strip-text { font-size: clamp(18px, 1.8vw, 24px); font-weight: 300; line-height: 1.5; color: rgba(255,255,255,.85); max-width: 900px; }
+.persona-cta { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 80px; border-bottom: 1px solid var(--border-d); }
+.persona-cta-heading { font-size: clamp(28px, 3.5vw, 48px); font-weight: 700; letter-spacing: -.04em; line-height: 1.1; color: #fff; max-width: 14em; }
+.persona-cta-link { display: inline-flex; align-items: center; gap: 12px; padding: 16px 28px; background: var(--accent); color: #080808; font-size: 14px; font-weight: 600; border-radius: 100px; white-space: nowrap; cursor: none; transition: transform .25s cubic-bezier(0.16, 1, 0.3, 1); }
+.persona-cta-link:hover { transform: translateY(-2px); }
+@media (max-width: 900px) {
+  .persona-strip { grid-template-columns: 1fr; gap: 12px; padding: 32px 20px; }
+  .persona-cta { flex-direction: column; align-items: flex-start; gap: 24px; padding: 56px 20px; }
+}
 </style>
 </head>
 <body>
@@ -280,6 +294,16 @@ img { display: block; max-width: 100%; }
 <!-- ═══ CASE WRAP ═══════════════════════════════════════════════ -->
 <div class="case-wrap">
 
+<!-- ═══ PERSONA STRIP ═════════════════════════════════════════ -->
+<div class="persona-strip reveal" data-for="studio" hidden>
+  <div class="persona-strip-label">Business result</div>
+  <p class="persona-strip-text">Shipped to production. Three interaction models, one coherent experience, and a design system built from the ground up.</p>
+</div>
+<div class="persona-strip reveal" data-for="hire" hidden>
+  <div class="persona-strip-label">Role and collaboration</div>
+  <p class="persona-strip-text">Principal Product Designer (AI) at Airia. End to end UX and UI, interaction design and design system architecture, with engineering handoff.</p>
+</div>
+
 <!-- ═══ 4. OVERVIEW ════════════════════════════════════════════ -->
 <section id="overview">
   <div class="overview-left reveal">
@@ -346,6 +370,16 @@ img { display: block; max-width: 100%; }
   <h3 class="outcome-statement reveal reveal-d1">Shipped to production. Three interaction models, one coherent experience, <em>and a design system built from the ground up</em>.</h3>
 </section>
 
+<!-- ═══ PERSONA CTA ═══════════════════════════════════════════ -->
+<section class="persona-cta reveal" data-for="studio" hidden>
+  <h3 class="persona-cta-heading">Have a product like this in mind?</h3>
+  <a class="persona-cta-link" href="mailto:lucasartdirector@gmail.com?subject=Project%20Brief">Send a brief →</a>
+</section>
+<section class="persona-cta reveal" data-for="hire" hidden>
+  <h3 class="persona-cta-heading">Want to talk about the role?</h3>
+  <a class="persona-cta-link" href="mailto:lucasartdirector@gmail.com?subject=Hello%20Lucas">Get in touch →</a>
+</section>
+
 <!-- ═══ 9. NEXT ════════════════════════════════════════════════ -->
 <section id="next-project">
   <p class="next-label">Next Case Study</p>
@@ -401,5 +435,6 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
 })();
 </script>
 
+<script src="./assets/persona.js"></script>
 </body>
 </html>
