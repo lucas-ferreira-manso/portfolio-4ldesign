@@ -309,6 +309,9 @@ img { display: block; max-width: 100%; }
 .blk-head { display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; margin-bottom: 56px; }
 .blk-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 14px; }
 .blk-title { font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; color: #fff; max-width: 18em; }
+.feature-metric { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--border-d); padding-top: 16px; }
+.feature-metric-val { font-family: var(--ff-display); font-size: clamp(36px, 4vw, 56px); font-weight: 700; letter-spacing: -.04em; color: var(--accent); line-height: 1; }
+.feature-metric-lbl { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.5); line-height: 1.4; }
 .glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .glance .feature-metric-lbl { font-size: 14px; }
 .ctx-grid { display: grid; grid-template-columns: 280px 1fr; gap: 80px; }
@@ -366,6 +369,59 @@ img { display: block; max-width: 100%; }
   .plan-steps.five { grid-template-columns: 1fr; gap: 28px; }
   .impact-row.three { grid-template-columns: 1fr 2fr; }
   .impact-row.three > :first-child { grid-column: 1 / -1; }
+}
+
+/* ─── NAV: keep the menu centered on the screen ───────────── */
+@media (min-width: 901px) {
+  nav, #nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  nav > .nav-logo, #nav > .nav-logo { justify-self: start; }
+  nav > .nav-links, #nav > .nav-links { justify-self: center; }
+  nav > .nav-cta, #nav > .nav-cta, nav > div:not(.nav-links), #nav > div:not(.nav-links) { justify-self: end; }
+}
+@media (min-width: 901px) and (max-width: 1260px) {
+  .switch-pill .sp-full { display: none; }
+  .switch-pill .sp-short { display: inline; }
+}
+
+/* ─── RHYTHM: grouped context and plan, decisions, impact cards ─── */
+.blk-head.compact { margin-bottom: 36px; }
+.blk-title.compact { font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.03em; max-width: 26em; }
+.cp-intro { max-width: 52em; margin: 0 0 40px; }
+.cp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.cp-col-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.cp-col-sub { font-family: var(--ff-display); font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: #fff; margin-bottom: 20px; }
+.cp-col .ctx-list { margin-top: 0; }
+.cp-col .ctx-list li { display: grid; grid-template-columns: 20px 1fr; padding: 16px 0; font-size: 16px; }
+.cp-col .ctx-list li > span { display: none; }
+.cp-col .ctx-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 9px; }
+.cp-col .plan-steps, .cp-col .plan-steps.five { grid-template-columns: 1fr; gap: 0; }
+.cp-col .plan-step { display: grid; grid-template-columns: 44px 1fr; column-gap: 0; row-gap: 4px; padding: 16px 0; }
+.cp-col .plan-step:last-child { border-bottom: 1px solid var(--border-d); }
+.cp-col .plan-step-num { grid-row: 1 / 3; padding-top: 4px; }
+.cp-col .plan-step-title { font-size: 20px; }
+.cp-col .plan-step-sub { font-size: 14px; }
+.cp-method { margin-top: 48px; }
+.decision-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.decision-row { display: flex; flex-direction: column; gap: 6px; padding: 16px 0 0; border-top: none; border-bottom: none; }
+.decision-row:first-child { grid-column: 1 / -1; padding: 0 0 20px; }
+.decision-row:first-child .decision-val { font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.8); }
+.decision-row:not(:first-child) { border-top: 1px solid var(--border-d); }
+.decision-row:not(:first-child) .decision-val { font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.6); }
+.decision-row:nth-child(2):last-child { grid-column: 1 / -1; }
+.decision-row:last-child { border-bottom: none; }
+.decision-key { padding-top: 0; }
+.impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: start; }
+.impact-grid .impact-group, .impact-grid .impact-group + .impact-group { margin-top: 0; }
+.imp-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06); align-items: baseline; }
+.imp-name { font-size: 15px; font-weight: 400; color: #fff; line-height: 1.35; }
+.imp-delta { font-size: 16px; font-weight: 600; color: var(--accent); text-align: right; white-space: nowrap; }
+.imp-detail { grid-column: 1 / -1; font-size: 13px; font-weight: 300; color: rgba(255,255,255,.5); line-height: 1.45; }
+.learning-text { font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.65); }
+@media (max-width: 900px) {
+  .cp-grid { grid-template-columns: 1fr; gap: 40px; }
+  .cp-intro { margin-bottom: 28px; }
+  .decision-list { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr; gap: 32px; }
 }
 </style>
 </head>
@@ -472,29 +528,27 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- ═══ CONTEXT ══════════════════════════════════════════════ -->
-<section class="blk alt reveal">
-  <div class="ctx-grid">
-    <p class="blk-label">Context</p>
-    <div>
-      <h3 class="blk-title">68% of users dropped off in the first 30 days.</h3>
-      <p class="overview-body" style="margin-top:28px;">HELIOS had the science right, built by former pro coaches and exercise physiologists. The product did not reflect it. I was the only designer, working with the CEO, Head of Marketing and Head of Tech to close that gap, in three parts:</p>
+<!-- ═══ CONTEXT AND PLAN ═════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head compact">
+    <p class="blk-label">Context and plan</p>
+    <h3 class="blk-title compact">68% of users dropped off in the first 30 days.</h3>
+  </div>
+  <p class="overview-body cp-intro">HELIOS had the science right, built by former pro coaches and exercise physiologists. The product did not reflect it. I was the only designer, working with the CEO, Head of Marketing and Head of Tech to close that gap, in three parts:</p>
+  <div class="cp-grid">
+    <div class="cp-col">
+      <p class="cp-col-label">The problem</p>
+      <p class="cp-col-sub">Where it broke</p>
       <ul class="ctx-list">
-        <li><span>01</span>Users could not see why these drills, in this order, at this intensity</li>
-        <li><span>02</span>The session player felt like a prototype and the design system was inconsistent</li>
-        <li><span>03</span>Onboarding was a wall of text with no momentum</li>
+        <li><span></span>Users could not see why these drills, in this order, at this intensity</li>
+        <li><span></span>The session player felt like a prototype and the design system was inconsistent</li>
+        <li><span></span>Onboarding was a wall of text with no momentum</li>
       </ul>
     </div>
-  </div>
-</section>
-
-<!-- ═══ PLAN ═════════════════════════════════════════════════ -->
-<section class="blk reveal">
-  <div class="blk-head">
-    <p class="blk-label">Plan</p>
-    <h3 class="blk-title">Ten weeks, with research first.</h3>
-  </div>
-  <div class="plan-steps five">
+    <div class="cp-col">
+      <p class="cp-col-label">The plan</p>
+      <p class="cp-col-sub">Ten weeks, with research first.</p>
+      <div class="plan-steps">
     <div class="plan-step">
       <span class="plan-step-num">01</span>
       <span class="plan-step-title">Research</span>
@@ -521,7 +575,9 @@ img { display: block; max-width: 100%; }
       <span class="plan-step-sub">Tags, playlists and a new Videos section.</span>
     </div>
   </div>
-  <p class="plan-method"><strong>What research showed:</strong> users did not need more content. They needed to feel the progression. Every artifact was documented and stress tested with engineering before handoff.</p>
+    </div>
+  </div>
+  <p class="plan-method cp-method"><strong>What research showed:</strong> users did not need more content. They needed to feel the progression. Every artifact was documented and stress tested with engineering before handoff.</p>
 </section>
 
 <!-- ═══ KEY DECISIONS ════════════════════════════════════════ -->
@@ -666,47 +722,44 @@ img { display: block; max-width: 100%; }
 </div>
 <!-- ═══ IMPACT ═══════════════════════════════════════════════ -->
 <section class="blk reveal">
-  <div class="blk-head">
+  <div class="blk-head compact">
     <p class="blk-label">Impact</p>
-    <h3 class="blk-title">Product results, delivery speed and reach.</h3>
+    <h3 class="blk-title compact">Product results, delivery speed and reach.</h3>
   </div>
 
-  <div class="impact-group">
-    <div class="impact-group-head">
+    <div class="impact-grid">
+    <div class="impact-group">
+      <div class="impact-group-head">
       <span class="impact-group-name">Product</span>
       <span class="impact-group-src"><b>Measured</b></span>
     </div>
-    <div class="impact-row three impact-cols"><span>Metric</span><span>Result</span><span>Context</span></div>
-    <div class="impact-row three"><span>Onboarding conversion rate</span><span class="impact-delta">+40%</span><span>Onboarding rebuilt around a 7 day commitment curve</span></div>
-    <div class="impact-row three"><span>30 day churn rate</span><span class="impact-delta">34% lower</span><span>Starting point: 68% drop off in the first 30 days</span></div>
-  </div>
-
-  <div class="impact-group">
-    <div class="impact-group-head">
+      <div class="imp-row"><span class="imp-name">Onboarding conversion rate</span><span class="imp-delta">+40%</span><span class="imp-detail">Onboarding rebuilt around a 7 day commitment curve</span></div>
+      <div class="imp-row"><span class="imp-name">30 day churn rate</span><span class="imp-delta">34% lower</span><span class="imp-detail">Starting point: 68% drop off in the first 30 days</span></div>
+    </div>
+    <div class="impact-group">
+      <div class="impact-group-head">
       <span class="impact-group-name">Delivery</span>
       <span class="impact-group-src"><b>Delivery</b></span>
     </div>
-    <div class="impact-row three impact-cols"><span>Metric</span><span>Result</span><span>Context</span></div>
-    <div class="impact-row three"><span>Feature shipping cycle</span><span class="impact-delta">4× faster</span><span>From 2 week design cycles to 4 days</span></div>
-    <div class="impact-row three"><span>Design system</span><span class="impact-delta">180+</span><span>Components, four themes, Figma to Code documentation</span></div>
-  </div>
-
-  <div class="impact-group">
-    <div class="impact-group-head">
+      <div class="imp-row"><span class="imp-name">Feature shipping cycle</span><span class="imp-delta">4× faster</span><span class="imp-detail">From 2 week design cycles to 4 days</span></div>
+      <div class="imp-row"><span class="imp-name">Design system</span><span class="imp-delta">180+</span><span class="imp-detail">Components, four themes, Figma to Code documentation</span></div>
+    </div>
+    <div class="impact-group">
+      <div class="impact-group-head">
       <span class="impact-group-name">Reach</span>
       <span class="impact-group-src"><b>Qualitative</b></span>
     </div>
-    <div class="impact-row three impact-cols"><span>Area</span><span>Outcome</span><span>Context</span></div>
-    <div class="impact-row three"><span>Video player</span><span class="impact-delta">Heavy access</span><span>New commercial opportunities for the company with TVs</span></div>
-    <div class="impact-row three"><span>Sharing</span><span class="impact-delta">Top usage</span><span>One of the most used parts of the product</span></div>
+      <div class="imp-row"><span class="imp-name">Video player</span><span class="imp-delta">Heavy access</span><span class="imp-detail">New commercial opportunities for the company with TVs</span></div>
+      <div class="imp-row"><span class="imp-name">Sharing</span><span class="imp-delta">Top usage</span><span class="imp-detail">One of the most used parts of the product</span></div>
+    </div>
   </div>
 </section>
 
 <!-- ═══ LEARNINGS ════════════════════════════════════════════ -->
 <section class="blk alt reveal">
-  <div class="blk-head">
+  <div class="blk-head compact">
     <p class="blk-label">Learnings</p>
-    <h3 class="blk-title">What worked, what I would change, what comes next.</h3>
+    <h3 class="blk-title compact">What worked, what I would change, what comes next.</h3>
   </div>
   <div class="learnings">
     <div class="learning">

@@ -1223,6 +1223,18 @@ footer {
   .switch-pill .sp-full { display: none; }
   .switch-pill .sp-short { display: inline; }
 }
+
+/* ─── NAV: keep the menu centered on the screen ───────────── */
+@media (min-width: 901px) {
+  nav, #nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  nav > .nav-logo, #nav > .nav-logo { justify-self: start; }
+  nav > .nav-links, #nav > .nav-links { justify-self: center; }
+  nav > .nav-cta, #nav > .nav-cta, nav > div:not(.nav-links), #nav > div:not(.nav-links) { justify-self: end; }
+}
+@media (min-width: 901px) and (max-width: 1260px) {
+  .switch-pill .sp-full { display: none; }
+  .switch-pill .sp-short { display: inline; }
+}
 </style>
 </head>
 <body>

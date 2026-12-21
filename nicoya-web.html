@@ -283,6 +283,9 @@ img { display: block; max-width: 100%; }
 .blk-head { display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; margin-bottom: 56px; }
 .blk-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 14px; }
 .blk-title { font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; color: #fff; max-width: 18em; }
+.feature-metric { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--border-d); padding-top: 16px; }
+.feature-metric-val { font-family: var(--ff-display); font-size: clamp(36px, 4vw, 56px); font-weight: 700; letter-spacing: -.04em; color: var(--accent); line-height: 1; }
+.feature-metric-lbl { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.5); line-height: 1.4; }
 .glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .glance .feature-metric-lbl { font-size: 14px; }
 .ctx-grid { display: grid; grid-template-columns: 280px 1fr; gap: 80px; }
@@ -338,6 +341,65 @@ img { display: block; max-width: 100%; }
 .plan-steps.five { grid-template-columns: repeat(5, 1fr); gap: 28px; }
 .learnings.two { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 900px) { .plan-steps.five { grid-template-columns: 1fr; } .cs-section.no-img { grid-template-columns: 1fr; } .learnings.two { grid-template-columns: 1fr; } }
+
+/* ─── NAV: keep the menu centered on the screen ───────────── */
+@media (min-width: 901px) {
+  nav, #nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  nav > .nav-logo, #nav > .nav-logo { justify-self: start; }
+  nav > .nav-links, #nav > .nav-links { justify-self: center; }
+  nav > .nav-cta, #nav > .nav-cta, nav > div:not(.nav-links), #nav > div:not(.nav-links) { justify-self: end; }
+}
+@media (min-width: 901px) and (max-width: 1260px) {
+  .switch-pill .sp-full { display: none; }
+  .switch-pill .sp-short { display: inline; }
+}
+
+/* ─── RHYTHM: grouped context and plan, decisions, impact cards ─── */
+.blk-head.compact { margin-bottom: 36px; }
+.blk-title.compact { font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.03em; max-width: 26em; }
+.cp-intro { max-width: 52em; margin: 0 0 40px; }
+.cp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.cp-col-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.cp-col-sub { font-family: var(--ff-display); font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: #fff; margin-bottom: 20px; }
+.cp-col .ctx-list { margin-top: 0; }
+.cp-col .ctx-list li { display: grid; grid-template-columns: 20px 1fr; padding: 16px 0; font-size: 16px; }
+.cp-col .ctx-list li > span { display: none; }
+.cp-col .ctx-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 9px; }
+.cp-col .plan-steps, .cp-col .plan-steps.five { grid-template-columns: 1fr; gap: 0; }
+.cp-col .plan-step { display: grid; grid-template-columns: 44px 1fr; column-gap: 0; row-gap: 4px; padding: 16px 0; }
+.cp-col .plan-step:last-child { border-bottom: 1px solid var(--border-d); }
+.cp-col .plan-step-num { grid-row: 1 / 3; padding-top: 4px; }
+.cp-col .plan-step-title { font-size: 20px; }
+.cp-col .plan-step-sub { font-size: 14px; }
+.cp-method { margin-top: 48px; }
+.decision-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.decision-row { display: flex; flex-direction: column; gap: 6px; padding: 16px 0 0; border-top: none; border-bottom: none; }
+.decision-row:first-child { grid-column: 1 / -1; padding: 0 0 20px; }
+.decision-row:first-child .decision-val { font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.8); }
+.decision-row:not(:first-child) { border-top: 1px solid var(--border-d); }
+.decision-row:not(:first-child) .decision-val { font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.6); }
+.decision-row:nth-child(2):last-child { grid-column: 1 / -1; }
+.decision-row:last-child { border-bottom: none; }
+.decision-key { padding-top: 0; }
+.impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: start; }
+.impact-grid .impact-group, .impact-grid .impact-group + .impact-group { margin-top: 0; }
+.imp-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06); align-items: baseline; }
+.imp-name { font-size: 15px; font-weight: 400; color: #fff; line-height: 1.35; }
+.imp-delta { font-size: 16px; font-weight: 600; color: var(--accent); text-align: right; white-space: nowrap; }
+.imp-detail { grid-column: 1 / -1; font-size: 13px; font-weight: 300; color: rgba(255,255,255,.5); line-height: 1.45; }
+.learning-text { font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.65); }
+@media (max-width: 900px) {
+  .cp-grid { grid-template-columns: 1fr; gap: 40px; }
+  .cp-intro { margin-bottom: 28px; }
+  .decision-list { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+.shot-grid { grid-column: 1 / -1; display: grid; grid-template-columns: 1.18fr 1fr; gap: 16px; align-items: start; margin-top: 24px; }
+.shot-grid img { width: 100%; height: auto; display: block; border-radius: 12px; background: #0a0a0a; }
+.shot-grid .shot-tall { grid-row: 1 / 3; }
+.settings-grid { grid-template-columns: 1fr 1fr; }
+.settings-grid .shot-wide { grid-column: 1 / -1; }
+@media (max-width: 900px) { .shot-grid { grid-template-columns: 1fr; } .shot-grid .shot-tall { grid-row: auto; } }
 </style>
 </head>
 <body>
@@ -444,29 +506,27 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- ═══ CONTEXT ══════════════════════════════════════════════ -->
-<section class="blk alt reveal">
-  <div class="ctx-grid">
-    <p class="blk-label">Context</p>
-    <div>
-      <h3 class="blk-title">A provider console that needed a redesign.</h3>
-      <p class="overview-body" style="margin-top:28px;">The Nicoya provider console is where clinicians manage their patients: lab results, care programs, chat and reports. It already existed. I redesigned it in pair with another product designer and a PM, interviewing providers and using a benchmark the PM brought. It had to serve three white label brands, in light and dark themes, from one codebase. The redesign focused on three things:</p>
+<!-- ═══ CONTEXT AND PLAN ═════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head compact">
+    <p class="blk-label">Context and plan</p>
+    <h3 class="blk-title compact">A provider console that needed a redesign.</h3>
+  </div>
+  <p class="overview-body cp-intro">The Nicoya provider console is where clinicians manage their patients: lab results, care programs, chat and reports. It already existed. I redesigned it in pair with another product designer and a PM, interviewing providers and using a benchmark the PM brought. It had to serve three white label brands, in light and dark themes, from one codebase. The redesign focused on three things:</p>
+  <div class="cp-grid">
+    <div class="cp-col">
+      <p class="cp-col-label">The problem</p>
+      <p class="cp-col-sub">Where it broke</p>
       <ul class="ctx-list">
-        <li><span>01</span>Easier navigation across the console</li>
-        <li><span>02</span>A better flow for monitoring patients</li>
-        <li><span>03</span>Clearer permission and setup flows for administrators</li>
+        <li><span></span>Easier navigation across the console</li>
+        <li><span></span>A better flow for monitoring patients</li>
+        <li><span></span>Clearer permission and setup flows for administrators</li>
       </ul>
     </div>
-  </div>
-</section>
-
-<!-- ═══ PLAN ═════════════════════════════════════════════════ -->
-<section class="blk reveal">
-  <div class="blk-head">
-    <p class="blk-label">Plan</p>
-    <h3 class="blk-title">From provider interviews to a coded system.</h3>
-  </div>
-  <div class="plan-steps five">
+    <div class="cp-col">
+      <p class="cp-col-label">The plan</p>
+      <p class="cp-col-sub">From provider interviews to a coded system.</p>
+      <div class="plan-steps">
     <div class="plan-step">
       <span class="plan-step-num">01</span>
       <span class="plan-step-title">Research</span>
@@ -493,7 +553,8 @@ img { display: block; max-width: 100%; }
       <span class="plan-step-sub">A Figma to CSS token pipeline and CI checks.</span>
     </div>
   </div>
-  <p class="plan-method"><strong>My screens:</strong> Patient Overview, Care Programs, All Settings, Notification Center, Main Chat and Charts.</p>
+    </div>
+  </div>
 </section>
 
 <!-- ═══ KEY DECISIONS ════════════════════════════════════════ -->
@@ -551,6 +612,11 @@ img { display: block; max-width: 100%; }
       </div>
     </div>
   </div>
+  <div class="shot-grid reveal">
+    <img class="shot-tall" src="./assets/nicoya-web/patient-overview.webp" alt="Patient Overview with profile summary, daily timeline, markers, assessments and the last chart created" loading="lazy">
+    <img src="./assets/nicoya-web/body-view.webp" alt="Body view of a patient across health domains, with longevity score and status counts" loading="lazy">
+    <img src="./assets/nicoya-web/main-chat.webp" alt="Main Chat with a prompt box, result cards and quick actions" loading="lazy">
+  </div>
 </section>
 
 <section class="cs-section no-img">
@@ -570,9 +636,16 @@ img { display: block; max-width: 100%; }
       </div>
     </div>
   </div>
+  <div class="shot-grid settings-grid reveal">
+    <img class="shot-wide" src="./assets/nicoya-web/settings-today-screen.png" alt="All Settings, Today Screen: default widgets, their order and what the patient sees" loading="lazy">
+    <img src="./assets/nicoya-web/settings-reference-ranges.png" alt="All Settings, Reference ranges: organization level overrides for markers" loading="lazy">
+    <img src="./assets/nicoya-web/settings-marker-groups.png" alt="All Settings, Marker groups: custom categories with per marker status" loading="lazy">
+    <img src="./assets/nicoya-web/settings-ai-chat.png" alt="All Settings, AI Chat: whether patients can chat with AI and which agents they can use" loading="lazy">
+    <img src="./assets/nicoya-web/settings-patient-tags.png" alt="All Settings, Patient tags: tags the team can create and show" loading="lazy">
+  </div>
 </section>
 
-<section class="cs-section">
+<section class="cs-section no-img">
   <div class="cs-left reveal">
     <p class="cs-section-label">Decision 04</p>
     <h3 class="cs-heading">Multi brand system</h3>
@@ -597,12 +670,9 @@ img { display: block; max-width: 100%; }
       </div>
     </div>
   </div>
-  <div class="cs-img reveal reveal-d3">
-    <img src="./assets/nicoya-web/img-1920x1600.png" alt="Multi brand design system">
-  </div>
 </section>
 
-<section class="cs-section">
+<section class="cs-section no-img">
   <div class="cs-left reveal">
     <p class="cs-section-label">Decision 05</p>
     <h3 class="cs-heading">Living documentation</h3>
@@ -623,48 +693,44 @@ img { display: block; max-width: 100%; }
       </div>
     </div>
   </div>
-  <div class="cs-img reveal reveal-d3">
-    <img src="./assets/nicoya-web/img-960x800-b.png" alt="Living documentation storybook">
-  </div>
 </section>
 
 <!-- ═══ IMPACT ═══════════════════════════════════════════════ -->
 <section class="blk reveal">
-  <div class="blk-head">
+  <div class="blk-head compact">
     <p class="blk-label">Impact</p>
-    <h3 class="blk-title">What changed for providers, and what shipped.</h3>
+    <h3 class="blk-title compact">What changed for providers, and what shipped.</h3>
   </div>
 
-  <div class="impact-group">
-    <div class="impact-group-head">
+    <div class="impact-grid">
+    <div class="impact-group">
+      <div class="impact-group-head">
       <span class="impact-group-name">Experience</span>
       <span class="impact-group-src"><b>Qualitative</b></span>
     </div>
-    <div class="impact-row three impact-cols"><span>Area</span><span>Outcome</span><span>Context</span></div>
-    <div class="impact-row three"><span>Task speed</span><span class="impact-delta">Faster</span><span>Improved speed to complete tasks</span></div>
-    <div class="impact-row three"><span>Interface</span><span class="impact-delta">More modern</span><span>Received with very positive feedback from stakeholders</span></div>
-    <div class="impact-row three"><span>Patient information</span><span class="impact-delta">Clearer</span><span>A more visual way to consult patient data</span></div>
-    <div class="impact-row three"><span>Administration</span><span class="impact-delta">Improved</span><span>Permission and setup flows</span></div>
-  </div>
-
-  <div class="impact-group">
-    <div class="impact-group-head">
+      <div class="imp-row"><span class="imp-name">Task speed</span><span class="imp-delta">Faster</span><span class="imp-detail">Improved speed to complete tasks</span></div>
+      <div class="imp-row"><span class="imp-name">Interface</span><span class="imp-delta">More modern</span><span class="imp-detail">Received with very positive feedback from stakeholders</span></div>
+      <div class="imp-row"><span class="imp-name">Patient information</span><span class="imp-delta">Clearer</span><span class="imp-detail">A more visual way to consult patient data</span></div>
+      <div class="imp-row"><span class="imp-name">Administration</span><span class="imp-delta">Improved</span><span class="imp-detail">Permission and setup flows</span></div>
+    </div>
+    <div class="impact-group">
+      <div class="impact-group-head">
       <span class="impact-group-name">Delivery</span>
       <span class="impact-group-src"><b>Delivery</b></span>
     </div>
-    <div class="impact-row three impact-cols"><span>Area</span><span>Result</span><span>Context</span></div>
-    <div class="impact-row three"><span>Screens</span><span class="impact-delta">30</span><span>Provider console, redesigned in pair</span></div>
-    <div class="impact-row three"><span>Components</span><span class="impact-delta">49</span><span>About 23k lines of CSS and 15k of JavaScript</span></div>
-    <div class="impact-row three"><span>Brands</span><span class="impact-delta">3</span><span>White label, from one codebase</span></div>
-    <div class="impact-row three"><span>Pull requests</span><span class="impact-delta">95</span><span>Merged and peer reviewed</span></div>
+      <div class="imp-row"><span class="imp-name">Screens</span><span class="imp-delta">30</span><span class="imp-detail">Provider console, redesigned in pair</span></div>
+      <div class="imp-row"><span class="imp-name">Components</span><span class="imp-delta">49</span><span class="imp-detail">About 23k lines of CSS and 15k of JavaScript</span></div>
+      <div class="imp-row"><span class="imp-name">Brands</span><span class="imp-delta">3</span><span class="imp-detail">White label, from one codebase</span></div>
+      <div class="imp-row"><span class="imp-name">Pull requests</span><span class="imp-delta">95</span><span class="imp-detail">Merged and peer reviewed</span></div>
+    </div>
   </div>
 </section>
 
 <!-- ═══ LEARNINGS ════════════════════════════════════════════ -->
 <section class="blk alt reveal">
-  <div class="blk-head">
+  <div class="blk-head compact">
     <p class="blk-label">Learnings</p>
-    <h3 class="blk-title">Where I doubted myself, and what happened.</h3>
+    <h3 class="blk-title compact">Where I doubted myself, and what happened.</h3>
   </div>
   <div class="learnings two">
     <div class="learning">

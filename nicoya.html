@@ -312,6 +312,9 @@ img { display: block; max-width: 100%; }
 .blk-head { display: grid; grid-template-columns: 280px 1fr; gap: 80px; align-items: start; margin-bottom: 56px; }
 .blk-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); padding-top: 14px; }
 .blk-title { font-family: var(--ff-display); font-size: clamp(28px, 3.5vw, 48px); font-weight: 600; letter-spacing: -.04em; line-height: 1.1; color: #fff; max-width: 18em; }
+.feature-metric { display: flex; flex-direction: column; gap: 4px; border-top: 1px solid var(--border-d); padding-top: 16px; }
+.feature-metric-val { font-family: var(--ff-display); font-size: clamp(36px, 4vw, 56px); font-weight: 700; letter-spacing: -.04em; color: var(--accent); line-height: 1; }
+.feature-metric-lbl { font-size: 13px; font-weight: 400; color: rgba(255,255,255,.5); line-height: 1.4; }
 .glance { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
 .glance .feature-metric-lbl { font-size: 14px; }
 .ctx-grid { display: grid; grid-template-columns: 280px 1fr; gap: 80px; }
@@ -367,6 +370,59 @@ img { display: block; max-width: 100%; }
 .plan-steps.five { grid-template-columns: repeat(5, 1fr); gap: 28px; }
 .impact-row.three { grid-template-columns: 2fr 1fr 2fr; }
 @media (max-width: 900px) { .plan-steps.five { grid-template-columns: 1fr; } .cs-section.no-img { grid-template-columns: 1fr; } .impact-row.three { grid-template-columns: 1fr 2fr; } .impact-row.three > :first-child { grid-column: 1 / -1; } }
+
+/* ─── NAV: keep the menu centered on the screen ───────────── */
+@media (min-width: 901px) {
+  nav, #nav { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+  nav > .nav-logo, #nav > .nav-logo { justify-self: start; }
+  nav > .nav-links, #nav > .nav-links { justify-self: center; }
+  nav > .nav-cta, #nav > .nav-cta, nav > div:not(.nav-links), #nav > div:not(.nav-links) { justify-self: end; }
+}
+@media (min-width: 901px) and (max-width: 1260px) {
+  .switch-pill .sp-full { display: none; }
+  .switch-pill .sp-short { display: inline; }
+}
+
+/* ─── RHYTHM: grouped context and plan, decisions, impact cards ─── */
+.blk-head.compact { margin-bottom: 36px; }
+.blk-title.compact { font-size: clamp(22px, 2.4vw, 32px); letter-spacing: -.03em; max-width: 26em; }
+.cp-intro { max-width: 52em; margin: 0 0 40px; }
+.cp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.cp-col-label { font-size: 9px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.cp-col-sub { font-family: var(--ff-display); font-size: 20px; font-weight: 600; letter-spacing: -.02em; line-height: 1.25; color: #fff; margin-bottom: 20px; }
+.cp-col .ctx-list { margin-top: 0; }
+.cp-col .ctx-list li { display: grid; grid-template-columns: 20px 1fr; padding: 16px 0; font-size: 16px; }
+.cp-col .ctx-list li > span { display: none; }
+.cp-col .ctx-list li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-top: 9px; }
+.cp-col .plan-steps, .cp-col .plan-steps.five { grid-template-columns: 1fr; gap: 0; }
+.cp-col .plan-step { display: grid; grid-template-columns: 44px 1fr; column-gap: 0; row-gap: 4px; padding: 16px 0; }
+.cp-col .plan-step:last-child { border-bottom: 1px solid var(--border-d); }
+.cp-col .plan-step-num { grid-row: 1 / 3; padding-top: 4px; }
+.cp-col .plan-step-title { font-size: 20px; }
+.cp-col .plan-step-sub { font-size: 14px; }
+.cp-method { margin-top: 48px; }
+.decision-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
+.decision-row { display: flex; flex-direction: column; gap: 6px; padding: 16px 0 0; border-top: none; border-bottom: none; }
+.decision-row:first-child { grid-column: 1 / -1; padding: 0 0 20px; }
+.decision-row:first-child .decision-val { font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.8); }
+.decision-row:not(:first-child) { border-top: 1px solid var(--border-d); }
+.decision-row:not(:first-child) .decision-val { font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.6); }
+.decision-row:nth-child(2):last-child { grid-column: 1 / -1; }
+.decision-row:last-child { border-bottom: none; }
+.decision-key { padding-top: 0; }
+.impact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; align-items: start; }
+.impact-grid .impact-group, .impact-grid .impact-group + .impact-group { margin-top: 0; }
+.imp-row { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; padding: 14px 0; border-top: 1px solid rgba(255,255,255,.06); align-items: baseline; }
+.imp-name { font-size: 15px; font-weight: 400; color: #fff; line-height: 1.35; }
+.imp-delta { font-size: 16px; font-weight: 600; color: var(--accent); text-align: right; white-space: nowrap; }
+.imp-detail { grid-column: 1 / -1; font-size: 13px; font-weight: 300; color: rgba(255,255,255,.5); line-height: 1.45; }
+.learning-text { font-size: 16px; line-height: 1.55; color: rgba(255,255,255,.65); }
+@media (max-width: 900px) {
+  .cp-grid { grid-template-columns: 1fr; gap: 40px; }
+  .cp-intro { margin-bottom: 28px; }
+  .decision-list { grid-template-columns: 1fr; }
+  .impact-grid { grid-template-columns: 1fr; gap: 32px; }
+}
 </style>
 </head>
 <body>
@@ -473,29 +529,27 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- ═══ CONTEXT ══════════════════════════════════════════════ -->
-<section class="blk alt reveal">
-  <div class="ctx-grid">
-    <p class="blk-label">Context</p>
-    <div>
-      <h3 class="blk-title">The right data, the wrong architecture.</h3>
-      <p class="overview-body" style="margin-top:28px;">Nicoya is Arii Wellness's patient facing health platform. It had the right data (wearables, CGMs, lab results from Quest Diagnostics, care team notes), but data was siloed. I was the principal designer, working with an iOS developer, an Android developer and a PM, with research done with patients. Three things needed to change:</p>
+<!-- ═══ CONTEXT AND PLAN ═════════════════════════════════════ -->
+<section class="blk reveal">
+  <div class="blk-head compact">
+    <p class="blk-label">Context and plan</p>
+    <h3 class="blk-title compact">The right data, the wrong architecture.</h3>
+  </div>
+  <p class="overview-body cp-intro">Nicoya is Arii Wellness's patient facing health platform. It had the right data (wearables, CGMs, lab results from Quest Diagnostics, care team notes), but data was siloed. I was the principal designer, working with an iOS developer, an Android developer and a PM, with research done with patients. Three things needed to change:</p>
+  <div class="cp-grid">
+    <div class="cp-col">
+      <p class="cp-col-label">The problem</p>
+      <p class="cp-col-sub">Where it broke</p>
       <ul class="ctx-list">
-        <li><span>01</span>Onboarding was a gate, with no connection to what the app became</li>
-        <li><span>02</span>My Care was a list of tasks</li>
-        <li><span>03</span>Today showed generic widgets, with numbers and no context</li>
+        <li><span></span>Onboarding was a gate, with no connection to what the app became</li>
+        <li><span></span>My Care was a list of tasks</li>
+        <li><span></span>Today showed generic widgets, with numbers and no context</li>
       </ul>
     </div>
-  </div>
-</section>
-
-<!-- ═══ PLAN ═════════════════════════════════════════════════ -->
-<section class="blk reveal">
-  <div class="blk-head">
-    <p class="blk-label">Plan</p>
-    <h3 class="blk-title">From patient research to a native library.</h3>
-  </div>
-  <div class="plan-steps five">
+    <div class="cp-col">
+      <p class="cp-col-label">The plan</p>
+      <p class="cp-col-sub">From patient research to a native library.</p>
+      <div class="plan-steps">
     <div class="plan-step">
       <span class="plan-step-num">01</span>
       <span class="plan-step-title">Research</span>
@@ -522,7 +576,9 @@ img { display: block; max-width: 100%; }
       <span class="plan-step-sub">Motion and Xcode handoff to the iOS and Android developers.</span>
     </div>
   </div>
-  <p class="plan-method"><strong>North star:</strong> an app where patients genuinely understand their health, and where every screen reflects what their provider wants them to focus on.</p>
+    </div>
+  </div>
+  <p class="plan-method cp-method"><strong>North star:</strong> an app where patients genuinely understand their health, and where every screen reflects what their provider wants them to focus on.</p>
 </section>
 
 <!-- ═══ KEY DECISIONS ════════════════════════════════════════ -->
@@ -655,40 +711,39 @@ img { display: block; max-width: 100%; }
 
 <!-- ═══ IMPACT ═══════════════════════════════════════════════ -->
 <section class="blk reveal">
-  <div class="blk-head">
+  <div class="blk-head compact">
     <p class="blk-label">Impact</p>
-    <h3 class="blk-title">What changed for the team, and what shipped.</h3>
+    <h3 class="blk-title compact">What changed for the team, and what shipped.</h3>
   </div>
 
-  <div class="impact-group">
-    <div class="impact-group-head">
+    <div class="impact-grid">
+    <div class="impact-group">
+      <div class="impact-group-head">
       <span class="impact-group-name">Product and team</span>
       <span class="impact-group-src"><b>Qualitative</b></span>
     </div>
-    <div class="impact-row three impact-cols"><span>Area</span><span>Outcome</span><span>Context</span></div>
-    <div class="impact-row three"><span>Source of truth</span><span class="impact-delta">Adopted</span><span>The design and the UI library</span></div>
-    <div class="impact-row three"><span>Changes</span><span class="impact-delta">Easier</span><span>Everything is componentized in SwiftUI</span></div>
-    <div class="impact-row three"><span>Handoff</span><span class="impact-delta">Faster</span><span>UI delivered to the developers more effectively and with more agility</span></div>
-  </div>
-
-  <div class="impact-group">
-    <div class="impact-group-head">
+      <div class="imp-row"><span class="imp-name">Source of truth</span><span class="imp-delta">Adopted</span><span class="imp-detail">The design and the UI library</span></div>
+      <div class="imp-row"><span class="imp-name">Changes</span><span class="imp-delta">Easier</span><span class="imp-detail">Everything is componentized in SwiftUI</span></div>
+      <div class="imp-row"><span class="imp-name">Handoff</span><span class="imp-delta">Faster</span><span class="imp-detail">UI delivered to the developers more effectively and with more agility</span></div>
+    </div>
+    <div class="impact-group">
+      <div class="impact-group-head">
       <span class="impact-group-name">Delivery</span>
       <span class="impact-group-src"><b>Delivery</b></span>
     </div>
-    <div class="impact-row three impact-cols"><span>Area</span><span>Result</span><span>Context</span></div>
-    <div class="impact-row three"><span>Components</span><span class="impact-delta">57</span><span>SwiftUI, with a multibrand token pipeline</span></div>
-    <div class="impact-row three"><span>Onboarding</span><span class="impact-delta">8 steps</span><span>A setup flow that feeds Today personalization</span></div>
-    <div class="impact-row three"><span>Screens</span><span class="impact-delta">5 areas</span><span>Today, My Care, Exam and Reports, Assessments, Onboarding</span></div>
-    <div class="impact-row three"><span>Native flows</span><span class="impact-delta">On device</span><span>Running via TestFlight</span></div>
+      <div class="imp-row"><span class="imp-name">Components</span><span class="imp-delta">57</span><span class="imp-detail">SwiftUI, with a multibrand token pipeline</span></div>
+      <div class="imp-row"><span class="imp-name">Onboarding</span><span class="imp-delta">8 steps</span><span class="imp-detail">A setup flow that feeds Today personalization</span></div>
+      <div class="imp-row"><span class="imp-name">Screens</span><span class="imp-delta">5 areas</span><span class="imp-detail">Today, My Care, Exam and Reports, Assessments, Onboarding</span></div>
+      <div class="imp-row"><span class="imp-name">Native flows</span><span class="imp-delta">On device</span><span class="imp-detail">Running via TestFlight</span></div>
+    </div>
   </div>
 </section>
 
 <!-- ═══ LEARNINGS ════════════════════════════════════════════ -->
 <section class="blk alt reveal">
-  <div class="blk-head">
+  <div class="blk-head compact">
     <p class="blk-label">Learnings</p>
-    <h3 class="blk-title">A new technology that sped up handoff.</h3>
+    <h3 class="blk-title compact">A new technology that sped up handoff.</h3>
   </div>
   <div class="learnings">
     <div class="learning">
