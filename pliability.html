@@ -776,6 +776,27 @@ img { display: block; max-width: 100%; }
   .decision-list { grid-template-columns: 1fr; }
   .impact-grid { grid-template-columns: 1fr; gap: 32px; }
 }
+
+/* ─── STACKED HEADS: eyebrow above the title, decisions top to bottom ─── */
+.blk-head { grid-template-columns: 1fr; gap: 14px; }
+.blk-label { padding-top: 0; }
+.cs-section, .cs-section.no-img { grid-template-columns: 1fr 1fr; gap: 28px 60px; padding: 72px 80px; align-items: start; }
+.cs-section .cs-left { grid-column: 1 / -1; }
+.cs-section .cs-right { grid-column: 1 / -1; }
+.cs-section:has(> .cs-img) .cs-right { grid-column: auto; }
+.cs-section .cs-right .decision-list { max-width: 880px; }
+.cs-section:has(> .cs-img) .cs-right .decision-list { max-width: none; }
+.cs-section .cs-right:has(.feature-video) { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+.cs-section .cs-right:has(.feature-video) .decision-list { order: 1; max-width: none; }
+.cs-section .cs-right:has(.feature-video) .feature-video { order: 2; margin-bottom: 0; }
+.cs-section .shot-grid { margin-top: 12px; }
+.decision-row:first-child .decision-key { display: none; }
+@media (max-width: 900px) {
+  .cs-section, .cs-section.no-img { grid-template-columns: 1fr; gap: 24px; padding: 48px 20px; }
+  .cs-section:has(> .cs-img) .cs-right { grid-column: 1 / -1; }
+  .cs-section .cs-right:has(.feature-video) { grid-template-columns: 1fr; gap: 28px; }
+  .cs-section .cs-right:has(.feature-video) .feature-video { order: 0; }
+}
 </style>
 </head>
 <body>
