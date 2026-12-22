@@ -359,6 +359,102 @@ img { display: block; max-width: 100%; }
   .cs-section .cs-right:has(.feature-video) { grid-template-columns: 1fr; gap: 28px; }
   .cs-section .cs-right:has(.feature-video) .feature-video { order: 0; }
 }
+.ag{max-width:1320px;margin:0 auto;padding:0 80px}
+.ag .serif{font-family:var(--ff-display);font-weight:600;letter-spacing:-.04em}
+.ag q.serif{font-weight:500;letter-spacing:-.02em}
+.ag-hero{padding:150px 0 40px}
+.ag-hero h1{font-size:clamp(64px,13vw,176px);line-height:1;margin-bottom:48px}
+.ag-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--border-d);padding-top:18px;font-size:14px;color:rgba(255,255,255,.85)}
+.ag-facts b{display:block;font-weight:500;font-size:12px;color:rgba(255,255,255,.45);margin-bottom:4px}
+.ag-cover{margin:48px 0 0;border-radius:20px;overflow:hidden}
+.ag-cover img{width:100%;height:auto;will-change:transform}
+.ag-stage{will-change:transform;transform-origin:50% 100%}
+.ag-hero h1{will-change:transform}
+.ag-intro{padding:120px 0 40px;display:grid;grid-template-columns:200px 1fr;gap:40px}
+.ag-label{font-size:13px;color:rgba(255,255,255,.55)}
+.ag-statement{font-size:clamp(28px,3.3vw,46px);line-height:1.2;font-weight:400;letter-spacing:-.02em;max-width:24em}
+.ag-ch{padding:110px 0 0}
+.ag-ch .ag-label{margin-bottom:18px}
+.ag-line{font-size:clamp(28px,3.2vw,44px);line-height:1.15;font-weight:400;letter-spacing:-.02em;max-width:19em}
+.ag-stage{margin-top:44px;border-radius:24px;padding:64px 48px 0;overflow:hidden;background:linear-gradient(160deg,#323235 0%,#1d1d20 100%);will-change:transform;transform-origin:50% 100%}
+.ag-track{--w:min(1160px,100vw - 160px);--h:calc((var(--w) - 96px - 20px*3) / var(--rs));display:flex;justify-content:center;gap:20px;align-items:flex-end}
+.ph{flex:none;height:var(--h);overflow:hidden;margin:0;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
+.ph img{height:100%;width:auto;max-width:none;display:block}
+.ph.l,.ph.r{aspect-ratio:390/844}
+.ph.r img{margin-left:calc(var(--h) * -.5806)}
+.ph.card{border-radius:18px 18px 0 0}
+.ag-hint{display:none}
+.ag-side{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-top:22px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.7)}
+.ag-side p{max-width:34em;border-top:1px solid var(--border-d);padding-top:12px}
+.ag-side strong{color:var(--accent);font-weight:500}
+.ag-out{padding:130px 0 0}
+.ag-out h2{font-size:clamp(40px,5vw,72px);line-height:1.05;margin-bottom:36px}
+.ag-row{display:grid;grid-template-columns:200px 1fr;gap:40px;border-top:1px solid var(--border-d);padding:26px 0;align-items:baseline}
+.ag-num{display:flex;gap:28px;align-items:baseline;flex-wrap:wrap}
+.ag-num b{font-size:clamp(64px,8vw,112px);line-height:1;color:var(--white)}
+.ag-num span{font-size:17px;color:rgba(255,255,255,.7)}
+.ag-num small{display:block;font-size:13px;color:rgba(255,255,255,.4)}
+.ag-quote{padding:110px 0 0;display:grid;grid-template-columns:200px 1fr;gap:40px}
+.ag-qbox{border:1px dashed rgba(232,199,102,.6);border-radius:16px;padding:32px;background:rgba(232,199,102,.04);max-width:760px}
+.ag-qbox em{display:block;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e8c766;margin-bottom:12px}
+.ag-qbox q{display:block;quotes:none;font-size:30px;line-height:1.25}
+.ag-qbox cite{display:block;margin-top:14px;font-style:normal;font-size:14px;color:rgba(255,255,255,.55)}
+.ag-next{padding:130px 0 0}
+.ag-next a{display:block;border-top:1px solid var(--border-d);padding-top:18px}
+.ag-next .serif{font-size:clamp(72px,12vw,160px);line-height:1;display:block;margin-top:14px;transition:opacity .3s}
+.ag-next a:hover .serif{opacity:.6}
+.ag-cta{padding:150px 0 140px}
+.ag-cta h2{font-size:clamp(72px,11vw,150px);line-height:.98;margin-bottom:36px}
+.ag-cta .btn-nav{padding:14px 28px;font-size:15px}
+@media(max-width:900px){.ag{padding:0 20px}.ag-hero{padding:110px 0 24px}.ag-facts{grid-template-columns:1fr 1fr}.ag-intro,.ag-side,.ag-row,.ag-quote{grid-template-columns:1fr;gap:14px}.ag-stage{padding:36px 0 0;border-radius:20px}.ag-track{--h:min(135vw,560px);justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ag-track::-webkit-scrollbar{display:none}.ph{scroll-snap-align:center}.ag-hint{display:block;margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4)}.ag-ch,.ag-out,.ag-next{padding-top:72px}.ag-cta{padding:90px 0 90px}.ag-intro{padding-top:72px}}
+
+/* cards stage (HELIOS) */
+.ag-track.cards{gap:20px;align-items:stretch;padding-bottom:64px}
+.ag-stage{padding-bottom:0}
+.ph.cardx{height:auto;flex:1 1 0;min-width:0;border-radius:18px;filter:none;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.ph.cardx img{width:100%;height:auto;max-width:none}
+.ph.cardx.ds{flex:1 1 100%;position:relative;aspect-ratio:1280/800}
+.ph.cardx.ds img{position:absolute;width:112.5%;left:-6.25%;top:-10%;height:auto}
+@media(max-width:900px){.ag-track.cards{padding-bottom:36px}.ph.cardx{flex:0 0 82vw;scroll-snap-align:center}.ph.cardx.ds{flex:0 0 150vw}}
+
+/* full compositions: stage takes the artwork background so there is no box in a box */
+.ag-cover picture{display:block}
+.ag-stage.comp,.ag-stage.s3{background:#161814}
+.ag-stage.comp{padding:0}
+.ag-stage.comp img{display:block;width:100%;height:auto;max-width:none;filter:none}
+.ag-stage.wide img{height:min(880px,calc(100vh - 120px),calc((100vw - 160px) * 1.25));object-fit:contain}
+.ag-stage.pair{display:grid;grid-template-columns:1fr 1fr}
+.ag-stage.next{margin-top:20px}
+.ag-break{padding-top:130px}
+.ag-break picture{display:block;border-radius:24px;overflow:hidden}
+.ag-break img{display:block;width:100%;height:auto}
+@media(max-width:900px){.ag-stage.comp{padding:0}.ag-stage.pair{grid-template-columns:1fr}.ag-stage.pair img,.ag-stage.wide img{height:auto;aspect-ratio:4/5;object-fit:cover}.ag-stage.next{margin-top:14px}.ag-break{padding-top:72px}}
+.ag-quote[hidden]{display:none}
+/* four phone compositions keep their full width on mobile */
+@media(max-width:900px){.ag-stage.pair img[width="2000"]{aspect-ratio:16/15}}
+/* wide desktop screens: trim the empty top and bottom, never the sides */
+.ag .ag-stage.comp img.full{height:auto;aspect-ratio:16/15;object-fit:cover}
+.ag .ag-stage.comp img.wd{height:auto;aspect-ratio:4/3;object-fit:cover}
+.ag .ag-stage.comp img.sq{height:auto;aspect-ratio:7/6;object-fit:cover}
+.ag .ag-stage.comp img.sq{aspect-ratio:1}
+.ag-stage.vid{padding:48px}
+.ag-stage.vid video{display:block;width:100%;height:auto;aspect-ratio:16/10;border-radius:12px}
+@media(max-width:900px){.ag-stage.comp.vid{padding:12px}.ag-stage.vid video{border-radius:8px}}
+/* previous and next case side by side */
+.ag .ag-next{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;text-align:left}
+.ag .ag-next a:last-child{margin-left:auto;text-align:right}
+.ag .ag-next a .serif{font-size:clamp(32px,6vw,88px);line-height:1.05}
+.ag .ih-lead{margin-bottom:48px;font-size:clamp(19px,2.3vw,34px);line-height:1.35}
+.ag .ag-hero h1{font-size:clamp(56px,10vw,144px);line-height:1.02}
+.ag .blk{padding:110px 0 0;border:0}
+.ag .persona-strip{margin:96px 0 0;padding-left:0;padding-right:0}
+.ih-dec{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-top:28px}
+.ih-dec .decision-list{max-width:760px}
+.ag-stage.gif{margin-top:20px;display:flex;justify-content:center;padding:48px}
+.ag-stage.comp.gif img{width:auto;max-width:100%;max-height:min(760px,calc(100vh - 160px));border-radius:16px}
+.ag .ag-ch.ih-tight{padding-top:0}
+.ag .ag-cta h2{font-size:clamp(48px,7vw,104px)}
+@media(max-width:900px){.ih-dec{grid-template-columns:1fr;gap:0}.ag-stage.gif{padding:20px}}
 </style>
 </head>
 <body>
@@ -391,48 +487,11 @@ img { display: block; max-width: 100%; }
 </nav>
 
 
-<!-- ═══ 2. PROJECT HEADER ══════════════════════════════════════ -->
-<section id="project-header">
-  <a href="./#work" class="ph-back reveal">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-    Back to Work
-  </a>
-  <div class="ph-title-row reveal">
-    <h2 class="ph-name">Omni</h2>
-    <span class="ph-date">2025</span>
-  </div>
-  <p class="ph-description reveal reveal-d1">
-    I owned the design of three capabilities of Omni, Airia's AI assistant for knowledge workers, and unified them into a single, trustworthy tool without overwhelming the user.
-  </p>
-  <div class="ph-meta-row reveal reveal-d2">
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">Role</div>
-      <div class="ph-meta-val">Principal Product Designer (AI)</div>
-    </div>
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">Team</div>
-      <div class="ph-meta-val">2 other designers and 1 PM. Owner of three features</div>
-    </div>
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">Timeline</div>
-      <div class="ph-meta-val">13 months at Airia</div>
-    </div>
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">Platform</div>
-      <div class="ph-meta-val">Web and iOS</div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 3. COVER ═══════════════════════════════════════════════ -->
-<div id="case-cover">
-  <img src="./assets/omni/cover.png" alt="Omni AI Assistant">
-</div>
-
-<!-- ═══ CASE WRAP ═══════════════════════════════════════════════ -->
-<div class="case-wrap">
-
-<!-- ═══ PERSONA STRIP ═════════════════════════════════════════ -->
+<main class="ag">
+<header class="ag-hero"><p class="ag-label">2025</p><h1 class="serif">Omni</h1>
+<p class="ag-statement ih-lead">I owned the design of three capabilities of Omni, Airia's AI assistant for knowledge workers, and unified them into a single, trustworthy tool without overwhelming the user.</p>
+<div class="ag-facts"><div><b>Role</b>Principal Product Designer (AI)</div><div><b>Team</b>2 other designers and 1 PM. Owner of three features</div><div><b>Timeline</b>13 months at Airia</div><div><b>Platform</b>Web and iOS</div></div>
+<div class="ag-cover"><picture><source media="(max-width: 900px)" srcset="./assets/omni/agency/capa-top-case-mobile.jpg" width="780" height="1688"><img src="./assets/omni/agency/capa-top-case.jpg" width="2400" height="800" alt="Omni on a laptop and a phone on a desk"></picture></div></header>
 <div class="persona-strip reveal" data-for="studio" hidden>
   <div class="persona-strip-label">Business result</div>
   <p class="persona-strip-text">Shipped to production. Three interaction models, one coherent experience, and a simplified design system.</p>
@@ -442,28 +501,11 @@ img { display: block; max-width: 100%; }
   <p class="persona-strip-text">Principal Product Designer (AI) at Airia. Owner of Deep Research, Presentations and Scheduled Tasks, working with two designers and a PM, with engineering handoff.</p>
 </div>
 
-<!-- ═══ IMPACT AT A GLANCE ═══════════════════════════════════ -->
-<section class="blk reveal">
-  <div class="blk-head">
-    <p class="blk-label">Impact at a glance</p>
-    <h3 class="blk-title">Shipped, and designed to be trusted.</h3>
-  </div>
-  <div class="glance">
-    <div class="feature-metric">
-      <span class="feature-metric-val">3</span>
-      <span class="feature-metric-lbl">Capabilities in one coherent experience<br>Deep Research, Presentations, Scheduled Tasks</span>
-    </div>
-    <div class="feature-metric">
-      <span class="feature-metric-val">Live</span>
-      <span class="feature-metric-lbl">Shipped to production</span>
-    </div>
-    <div class="feature-metric">
-      <span class="feature-metric-val">iOS</span>
-      <span class="feature-metric-lbl">App built in a first phase, beyond the web product</span>
-    </div>
-  </div>
+<section class="ag-out reveal"><h2 class="serif">Shipped, and designed to be trusted.</h2>
+<div class="ag-row"><p class="ag-label">Impact at a glance</p><div class="ag-num"><b class="serif" data-count="3">3</b><span>Capabilities in one coherent experience<small>Deep Research, Presentations, Scheduled Tasks</small></span></div></div>
+<div class="ag-row"><span></span><div class="ag-num"><b class="serif">Live</b><span>Shipped to production</span></div></div>
+<div class="ag-row"><span></span><div class="ag-num"><b class="serif">iOS</b><span>App built in a first phase, beyond the web product</span></div></div>
 </section>
-
 <!-- ═══ CONTEXT AND PLAN ═════════════════════════════════════ -->
 <section class="blk reveal">
   <div class="blk-head compact">
@@ -506,26 +548,15 @@ img { display: block; max-width: 100%; }
   <p class="plan-method cp-method"><strong>The hardest part:</strong> building feedback loops that keep users in control when the AI does the heavy lifting. Surface the process, not just the result, and make it easy to course correct at any step.</p>
 </section>
 
-<!-- ═══ KEY DECISIONS ════════════════════════════════════════ -->
-<section class="blk alt reveal" style="padding-bottom:0;border-bottom:none;">
+<section class="blk reveal" style="padding-bottom:0;border-bottom:none;">
   <div class="blk-head" style="margin-bottom:0;">
     <p class="blk-label">Key decisions</p>
     <h3 class="blk-title">Four decisions that kept the user in control.</h3>
   </div>
 </section>
-
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Decision 01</p>
-    <h3 class="cs-heading">Deep Research</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <div class="feature-video">
-      <video autoplay muted loop playsinline webkit-playsinline preload="auto">
-        <source src="./assets/omni/deep-research.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="decision-list">
+<section class="ag-ch reveal"><p class="ag-label">Decision 01</p><h2 class="ag-line">Deep Research</h2>
+<div class="ag-stage comp vid"><video autoplay muted loop playsinline preload="metadata" width="1792" height="1120" aria-label="Deep Research showing sources and reasoning"><source src="./assets/omni/deep-research.mp4" type="video/mp4"></video></div>
+<div class="ih-dec"><span></span><div class="decision-list">
       <div class="decision-row">
         <span class="decision-key">Decision</span>
         <p class="decision-val"><strong>Surface the process, not just the answer.</strong> Sources being explored and reasoning being built, so the AI is transparent and not a black box.</p>
@@ -538,22 +569,10 @@ img { display: block; max-width: 100%; }
         <span class="decision-key">Result</span>
         <p class="decision-val">The thinking process was one of the chat interactions that worked better than expected.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Decision 02</p>
-    <h3 class="cs-heading">Presentations</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <div class="feature-video">
-      <video autoplay muted loop playsinline webkit-playsinline preload="auto">
-        <source src="./assets/omni/presentations.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="decision-list">
+    </div></div></section>
+<section class="ag-ch reveal"><p class="ag-label">Decision 02</p><h2 class="ag-line">Presentations</h2>
+<div class="ag-stage comp vid"><video autoplay muted loop playsinline preload="metadata" width="1792" height="1120" aria-label="Creating and editing slides with Omni"><source src="./assets/omni/presentations.mp4" type="video/mp4"></video></div>
+<div class="ih-dec"><span></span><div class="decision-list">
       <div class="decision-row">
         <span class="decision-key">Decision</span>
         <p class="decision-val"><strong>AI proposes, the user owns the result.</strong> A propose and refine model where every output is immediately editable and transparent.</p>
@@ -566,22 +585,10 @@ img { display: block; max-width: 100%; }
         <span class="decision-key">Result</span>
         <p class="decision-val">Slide creation and editing worked better than expected.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Decision 03</p>
-    <h3 class="cs-heading">Scheduled Tasks</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <div class="feature-video">
-      <video autoplay muted loop playsinline webkit-playsinline preload="auto">
-        <source src="./assets/omni/scheduled-task.mp4" type="video/mp4">
-      </video>
-    </div>
-    <div class="decision-list">
+    </div></div></section>
+<section class="ag-ch reveal"><p class="ag-label">Decision 03</p><h2 class="ag-line">Scheduled Tasks</h2>
+<div class="ag-stage comp vid"><video autoplay muted loop playsinline preload="metadata" width="1792" height="1120" aria-label="Setting up a scheduled task"><source src="./assets/omni/scheduled-task.mp4" type="video/mp4"></video></div>
+<div class="ih-dec"><span></span><div class="decision-list">
       <div class="decision-row">
         <span class="decision-key">Decision</span>
         <p class="decision-val"><strong>Prioritize transparency over power.</strong> Every scheduled task shows its trigger, its action and its last run, and can be changed at any point.</p>
@@ -594,17 +601,10 @@ img { display: block; max-width: 100%; }
         <span class="decision-key">Result</span>
         <p class="decision-val">Scheduled tasks worked better than expected.</p>
       </div>
-    </div>
-  </div>
-</section>
+    </div></div></section>
+<section class="ag-ch reveal"><p class="ag-label">Decision 04</p><h2 class="ag-line">Design System</h2>
 
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Decision 04</p>
-    <h3 class="cs-heading">Design System</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <div class="decision-list">
+<div class="ih-dec"><span></span><div class="decision-list">
       <div class="decision-row">
         <span class="decision-key">Decision</span>
         <p class="decision-val"><strong>Update and simplify the existing system.</strong> Airia already had a very large design system, but it was hard to use. We simplified it and improved the UI.</p>
@@ -613,25 +613,17 @@ img { display: block; max-width: 100%; }
         <span class="decision-key">Result</span>
         <p class="decision-val">A simpler system and an improved UI across the product.</p>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ IOS APP ══════════════════════════════════════════════ -->
-<section class="blk alt reveal" style="padding-bottom:0;border-bottom:none;">
+    </div></div></section>
+<section class="blk reveal">
   <div class="blk-head" style="margin-bottom:0;">
     <p class="blk-label">Beyond the web</p>
     <h3 class="blk-title">Omni on iPhone: chat, history, tasks, meetings and files.</h3>
   </div>
   <p class="overview-body" style="margin:28px 0 56px;max-width:46em;">The first phase of the Omni app was iOS only. The chat, the presentation artifacts, scheduled tasks, meetings and files of the web product, redesigned for the phone.</p>
 </section>
-<div class="app-grid reveal">
-  <img src="./assets/omni/app-chat.webp" alt="Omni iOS app chat and presentation artifact" loading="lazy">
-  <img src="./assets/omni/app-history-tasks.png" alt="Omni iOS app history and scheduled tasks" loading="lazy">
-  <img src="./assets/omni/app-meetings.png" alt="Omni iOS app meetings calendar" loading="lazy">
-  <img src="./assets/omni/app-details-files.png" alt="Omni iOS app meeting details and files" loading="lazy">
-</div>
+<section class="ag-ch ih-tight reveal"><div class="ag-stage comp wide"><img class="sq" src="./assets/omni/agency/compo-tripla-3.jpg" width="2000" height="2500" alt="Omni for iPhone with chat, history, tasks, meetings and files" loading="lazy"></div></section>
 
+<section class="ag-break reveal"><picture><source media="(max-width: 900px)" srcset="./assets/omni/agency/capa-mobile.jpg" width="1080" height="1350"><img src="./assets/omni/agency/capa.jpg" width="2400" height="1500" alt="Omni open on a laptop and a phone on a wooden desk" loading="lazy"></picture></section>
 <!-- ═══ IMPACT ═══════════════════════════════════════════════ -->
 <section class="blk reveal">
   <div class="blk-head compact">
@@ -662,7 +654,7 @@ img { display: block; max-width: 100%; }
 </section>
 
 <!-- ═══ LEARNINGS ════════════════════════════════════════════ -->
-<section class="blk alt reveal">
+<section class="blk reveal">
   <div class="blk-head compact">
     <p class="blk-label">Learnings</p>
     <h3 class="blk-title compact">What worked, what I would change, what comes next.</h3>
@@ -683,28 +675,12 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- ═══ PERSONA CTA ═══════════════════════════════════════════ -->
-<section class="persona-cta reveal" data-for="studio" hidden>
-  <h3 class="persona-cta-heading">Have a product like this in mind?</h3>
-  <a class="persona-cta-link" href="mailto:lucasartdirector@gmail.com?subject=Project%20Brief">Send a brief →</a>
-</section>
-<section class="persona-cta reveal" data-for="hire" hidden>
-  <h3 class="persona-cta-heading">Want to talk about the role?</h3>
-  <a class="persona-cta-link" href="mailto:lucasartdirector@gmail.com?subject=Hello%20Lucas">Get in touch →</a>
-</section>
+<section class="ag-next reveal"><a class="prev" href="./pliability.html"><span class="ag-label">Back</span><span class="serif">Pliability</span></a><a href="./nicoya.html"><span class="ag-label">Up next</span><span class="serif">Nicoya</span></a></section>
 
-<!-- ═══ 9. NEXT ════════════════════════════════════════════════ -->
-<section id="next-project">
-  <p class="next-label">Next Case Study</p>
-  <a href="./nicoya.html" class="next-link reveal">
-    <span class="next-name">Nicoya App</span>
-    <span class="next-arrow">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </span>
-  </a>
-</section>
+<section class="ag-cta reveal" data-for="studio" hidden><h2 class="serif">Have a product like this in mind?</h2><a href="mailto:lucasartdirector@gmail.com?subject=Project%20Brief" class="btn-nav ih-cta">Send a brief</a></section>
+<section class="ag-cta reveal" data-for="hire" hidden><h2 class="serif">Want to talk about the role?</h2><a href="mailto:lucasartdirector@gmail.com?subject=Hello%20Lucas" class="btn-nav ih-cta">Get in touch</a></section>
+</main>
 
-</div><!-- /case-wrap -->
 
 <!-- ═══ 10. FOOTER ════════════════════════════════════════════ -->
 <footer id="footer">
@@ -749,5 +725,90 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
 </script>
 
 <script src="./assets/persona.js?v=3"></script>
+<script>
+/* ─── FLUID SCROLL + SCROLL LINKED MOTION (agency case) ─── */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var cur = window.scrollY, target = cur, self = false, raf;
+  var max = function(){ return document.documentElement.scrollHeight - innerHeight; };
+  if (fine) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    addEventListener('wheel', function(e){
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      var dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      target = Math.max(0, Math.min(max(), target + dy * 0.8));
+    }, { passive: false });
+    addEventListener('scroll', function(){ if (Math.abs(window.scrollY - cur) > 3) { cur = target = window.scrollY; } }, { passive: true });
+  }
+  var cover = document.querySelector('.ag-cover img');
+  var h1 = document.querySelector('.ag-hero h1');
+  var stages = [].slice.call(document.querySelectorAll('.ag-stage'));
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  function frame(){
+    if (fine) {
+      var d = target - cur;
+      target = clamp(target, 0, max());
+      if (Math.abs(d) > .5) { cur += d * 0.05; window.scrollTo(0, cur); }
+      else if (d !== 0) { cur = target; window.scrollTo(0, cur); }
+    }
+    var y = window.scrollY, vh = innerHeight;
+    if (h1) h1.style.transform = 'translate3d(0,' + (y * 0.12) + 'px,0)';
+    if (cover) {
+      var cr = cover.parentNode.getBoundingClientRect();
+      var cp = clamp((vh - cr.top) / (vh + cr.height), 0, 1);
+      cover.style.transform = 'scale(' + (1.12 - cp * 0.12) + ')';
+    }
+    stages.forEach(function(st){
+      var r = st.getBoundingClientRect();
+      var enter = clamp((vh - r.top) / (vh * 0.7), 0, 1);
+      var center = (r.top + r.height / 2 - vh / 2) / vh;
+      st.style.transform = 'scale(' + (0.92 + enter * 0.08) + ')';
+      if (innerWidth > 900) { st.querySelectorAll('.ph').forEach(function(im, i){
+        im.style.transform = 'translate3d(0,' + (center * (40 + (i % 2) * 36)) + 'px,0)';
+      }); }
+    });
+    raf = requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+
+<script>
+/* ─── COUNT UP ─── */
+(function(){
+  var els = [].slice.call(document.querySelectorAll('[data-count]'));
+  if (!els.length) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(el, v){
+    var dec = +(el.getAttribute('data-dec') || 0);
+    el.textContent = (el.getAttribute('data-prefix') || '') + v.toFixed(dec) + (el.getAttribute('data-suffix') || '');
+  }
+  els.forEach(function(el){
+    var end = +el.getAttribute('data-count');
+    fmt(el, end);
+    el.style.display = 'inline-block';
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';
+    if (reduce) return;
+    fmt(el, 0);
+  });
+  if (reduce) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, end = +el.getAttribute('data-count'), t0 = performance.now(), dur = 1900;
+      (function tick(now){
+        var t = Math.min(1, (now - t0) / dur);
+        var k = 1 - Math.pow(1 - t, 4);
+        fmt(el, end * k);
+        if (t < 1) requestAnimationFrame(tick); else fmt(el, end);
+      })(t0);
+    });
+  }, { threshold: 0.6 });
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>

@@ -421,6 +421,98 @@ img { display: block; max-width: 100%; }
   .cs-section .cs-right:has(.feature-video) { grid-template-columns: 1fr; gap: 28px; }
   .cs-section .cs-right:has(.feature-video) .feature-video { order: 0; }
 }
+.ag{max-width:1320px;margin:0 auto;padding:0 80px}
+.ag .serif{font-family:var(--ff-display);font-weight:600;letter-spacing:-.04em}
+.ag q.serif{font-weight:500;letter-spacing:-.02em}
+.ag-hero{padding:150px 0 40px}
+.ag-hero h1{font-size:clamp(64px,13vw,176px);line-height:1;margin-bottom:48px}
+.ag-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--border-d);padding-top:18px;font-size:14px;color:rgba(255,255,255,.85)}
+.ag-facts b{display:block;font-weight:500;font-size:12px;color:rgba(255,255,255,.45);margin-bottom:4px}
+.ag-cover{margin:48px 0 0;border-radius:20px;overflow:hidden}
+.ag-cover img{width:100%;height:auto;will-change:transform}
+.ag-stage{will-change:transform;transform-origin:50% 100%}
+.ag-hero h1{will-change:transform}
+.ag-intro{padding:120px 0 40px;display:grid;grid-template-columns:200px 1fr;gap:40px}
+.ag-label{font-size:13px;color:rgba(255,255,255,.55)}
+.ag-statement{font-size:clamp(28px,3.3vw,46px);line-height:1.2;font-weight:400;letter-spacing:-.02em;max-width:24em}
+.ag-ch{padding:110px 0 0}
+.ag-ch .ag-label{margin-bottom:18px}
+.ag-line{font-size:clamp(28px,3.2vw,44px);line-height:1.15;font-weight:400;letter-spacing:-.02em;max-width:19em}
+.ag-stage{margin-top:44px;border-radius:24px;padding:64px 48px 0;overflow:hidden;background:linear-gradient(160deg,#323235 0%,#1d1d20 100%);will-change:transform;transform-origin:50% 100%}
+.ag-track{--w:min(1160px,100vw - 160px);--h:calc((var(--w) - 96px - 20px*3) / var(--rs));display:flex;justify-content:center;gap:20px;align-items:flex-end}
+.ph{flex:none;height:var(--h);overflow:hidden;margin:0;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
+.ph img{height:100%;width:auto;max-width:none;display:block}
+.ph.l,.ph.r{aspect-ratio:390/844}
+.ph.r img{margin-left:calc(var(--h) * -.5806)}
+.ph.card{border-radius:18px 18px 0 0}
+.ag-hint{display:none}
+.ag-side{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-top:22px;font-size:15px;line-height:1.55;color:rgba(255,255,255,.7)}
+.ag-side p{max-width:34em;border-top:1px solid var(--border-d);padding-top:12px}
+.ag-side strong{color:var(--accent);font-weight:500}
+.ag-out{padding:130px 0 0}
+.ag-out h2{font-size:clamp(40px,5vw,72px);line-height:1.05;margin-bottom:36px}
+.ag-row{display:grid;grid-template-columns:200px 1fr;gap:40px;border-top:1px solid var(--border-d);padding:26px 0;align-items:baseline}
+.ag-num{display:flex;gap:28px;align-items:baseline;flex-wrap:wrap}
+.ag-num b{font-size:clamp(64px,8vw,112px);line-height:1;color:var(--white)}
+.ag-num span{font-size:17px;color:rgba(255,255,255,.7)}
+.ag-num small{display:block;font-size:13px;color:rgba(255,255,255,.4)}
+.ag-quote{padding:110px 0 0;display:grid;grid-template-columns:200px 1fr;gap:40px}
+.ag-qbox{border:1px dashed rgba(232,199,102,.6);border-radius:16px;padding:32px;background:rgba(232,199,102,.04);max-width:760px}
+.ag-qbox em{display:block;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#e8c766;margin-bottom:12px}
+.ag-qbox q{display:block;quotes:none;font-size:30px;line-height:1.25}
+.ag-qbox cite{display:block;margin-top:14px;font-style:normal;font-size:14px;color:rgba(255,255,255,.55)}
+.ag-next{padding:130px 0 0}
+.ag-next a{display:block;border-top:1px solid var(--border-d);padding-top:18px}
+.ag-next .serif{font-size:clamp(72px,12vw,160px);line-height:1;display:block;margin-top:14px;transition:opacity .3s}
+.ag-next a:hover .serif{opacity:.6}
+.ag-cta{padding:150px 0 140px}
+.ag-cta h2{font-size:clamp(72px,11vw,150px);line-height:.98;margin-bottom:36px}
+.ag-cta .btn-nav{padding:14px 28px;font-size:15px}
+@media(max-width:900px){.ag{padding:0 20px}.ag-hero{padding:110px 0 24px}.ag-facts{grid-template-columns:1fr 1fr}.ag-intro,.ag-side,.ag-row,.ag-quote{grid-template-columns:1fr;gap:14px}.ag-stage{padding:36px 0 0;border-radius:20px}.ag-track{--h:min(135vw,560px);justify-content:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:0 20px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.ag-track::-webkit-scrollbar{display:none}.ph{scroll-snap-align:center}.ag-hint{display:block;margin-top:12px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4)}.ag-ch,.ag-out,.ag-next{padding-top:72px}.ag-cta{padding:90px 0 90px}.ag-intro{padding-top:72px}}
+
+/* cards stage (HELIOS) */
+.ag-track.cards{gap:20px;align-items:stretch;padding-bottom:64px}
+.ag-stage{padding-bottom:0}
+.ph.cardx{height:auto;flex:1 1 0;min-width:0;border-radius:18px;filter:none;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.4)}
+.ph.cardx img{width:100%;height:auto;max-width:none}
+.ph.cardx.ds{flex:1 1 100%;position:relative;aspect-ratio:1280/800}
+.ph.cardx.ds img{position:absolute;width:112.5%;left:-6.25%;top:-10%;height:auto}
+@media(max-width:900px){.ag-track.cards{padding-bottom:36px}.ph.cardx{flex:0 0 82vw;scroll-snap-align:center}.ph.cardx.ds{flex:0 0 150vw}}
+
+/* full compositions: stage takes the artwork background so there is no box in a box */
+.ag-cover picture{display:block}
+.ag-stage.comp,.ag-stage.s3{background:#161814}
+.ag-stage.comp{padding:0}
+.ag-stage.comp img{display:block;width:100%;height:auto;max-width:none;filter:none}
+.ag-stage.wide img{height:min(880px,calc(100vh - 120px),calc((100vw - 160px) * 1.25));object-fit:contain}
+.ag-stage.pair{display:grid;grid-template-columns:1fr 1fr}
+.ag-stage.next{margin-top:20px}
+.ag-break{padding-top:130px}
+.ag-break picture{display:block;border-radius:24px;overflow:hidden}
+.ag-break img{display:block;width:100%;height:auto}
+@media(max-width:900px){.ag-stage.comp{padding:0}.ag-stage.pair{grid-template-columns:1fr}.ag-stage.pair img,.ag-stage.wide img{height:auto;aspect-ratio:4/5;object-fit:cover}.ag-stage.next{margin-top:14px}.ag-break{padding-top:72px}}
+.ag-quote[hidden]{display:none}
+/* four phone compositions keep their full width on mobile */
+@media(max-width:900px){.ag-stage.pair img[width="2000"]{aspect-ratio:16/15}}
+/* wide desktop screens: trim the empty top and bottom, never the sides */
+.ag .ag-stage.comp img.full{height:auto;aspect-ratio:16/15;object-fit:cover}
+.ag .ag-stage.comp img.wd{height:auto;aspect-ratio:4/3;object-fit:cover}
+.ag .ag-stage.comp img.sq{height:auto;aspect-ratio:7/6;object-fit:cover}
+/* previous and next case side by side */
+.ag .ag-next{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;text-align:left}
+.ag .ag-next a:last-child{margin-left:auto;text-align:right}
+.ag .ag-next a .serif{font-size:clamp(32px,6vw,88px);line-height:1.05}
+.ag .ih-lead{margin-bottom:48px;font-size:clamp(19px,2.3vw,34px);line-height:1.35}
+.ag .ag-hero h1{font-size:clamp(56px,10vw,144px);line-height:1.02}
+.ag .blk{padding:110px 0 0;border:0}
+.ag .persona-strip{margin:96px 0 0;padding-left:0;padding-right:0}
+.ih-dec{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-top:28px}
+.ih-dec .decision-list{max-width:760px}
+.ag-stage.gif{margin-top:20px;display:flex;justify-content:center;padding:48px}
+.ag-stage.comp.gif img{width:auto;max-width:100%;max-height:min(760px,calc(100vh - 160px));border-radius:16px}
+.ag .ag-ch.ih-tight{padding-top:0}
+.ag .ag-cta h2{font-size:clamp(48px,7vw,104px)}
+@media(max-width:900px){.ih-dec{grid-template-columns:1fr;gap:0}.ag-stage.gif{padding:20px}}
 </style>
 </head>
 <body>
@@ -453,48 +545,11 @@ img { display: block; max-width: 100%; }
 </nav>
 
 
-<!-- ═══ 2. PROJECT HEADER ══════════════════════════════════════ -->
-<section id="project-header">
-  <a href="./#work" class="ph-back reveal">
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
-    Back to Work
-  </a>
-  <div class="ph-title-row reveal">
-    <h2 class="ph-name">Nicoya Web</h2>
-    <span class="ph-date">2026</span>
-  </div>
-  <p class="ph-description reveal reveal-d1">
-    A redesign of the Nicoya provider console, paired with another product designer, with me as principal designer for the design system. Easier navigation, clearer patient information, and a multi brand system coded in plain HTML, CSS and JavaScript.
-  </p>
-  <div class="ph-meta-row reveal reveal-d2">
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">Role</div>
-      <div class="ph-meta-val">Principal Product Designer</div>
-    </div>
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">Team</div>
-      <div class="ph-meta-val">A paired product designer and a PM. Principal designer for the design system</div>
-    </div>
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">Timeline</div>
-      <div class="ph-meta-val">4 months</div>
-    </div>
-    <div class="ph-meta-item">
-      <div class="ph-meta-label">Platform</div>
-      <div class="ph-meta-val">Web</div>
-    </div>
-  </div>
-</section>
-
-<!-- ═══ 3. COVER ═══════════════════════════════════════════════ -->
-<div id="case-cover">
-  <img src="./assets/nicoya-web/cover.png" alt="Nicoya Web App">
-</div>
-
-<!-- ═══ CASE WRAP ═══════════════════════════════════════════════ -->
-<div class="case-wrap">
-
-<!-- ═══ PERSONA STRIP ═════════════════════════════════════════ -->
+<main class="ag">
+<header class="ag-hero"><p class="ag-label">2026</p><h1 class="serif">Nicoya Web</h1>
+<p class="ag-statement ih-lead">A redesign of the Nicoya provider console, paired with another product designer, with me as principal designer for the design system. Easier navigation, clearer patient information, and a multi brand system coded in plain HTML, CSS and JavaScript.</p>
+<div class="ag-facts"><div><b>Role</b>Principal Product Designer</div><div><b>Team</b>A paired product designer and a PM. Principal designer for the design system</div><div><b>Timeline</b>4 months</div><div><b>Platform</b>Web</div></div>
+<div class="ag-cover"><picture><source media="(max-width: 900px)" srcset="./assets/nicoya-web/agency/capa-top-case-mobile.jpg" width="780" height="1688"><img src="./assets/nicoya-web/agency/capa-top-case.jpg" width="2400" height="800" alt="Nicoya provider console on a laptop"></picture></div></header>
 <div class="persona-strip reveal" data-for="studio" hidden>
   <div class="persona-strip-label">Business result</div>
   <p class="persona-strip-text">30 screens, 49 components and three white label brands, all from one codebase.</p>
@@ -504,29 +559,11 @@ img { display: block; max-width: 100%; }
   <p class="persona-strip-text">Principal Product Designer. Redesign paired with another product designer, principal designer for the design system, with 95 pull requests merged and peer reviewed.</p>
 </div>
 
-<!-- ═══ 4. OVERVIEW ════════════════════════════════════════════ -->
-<!-- ═══ IMPACT AT A GLANCE ═══════════════════════════════════ -->
-<section class="blk reveal">
-  <div class="blk-head">
-    <p class="blk-label">Impact at a glance</p>
-    <h3 class="blk-title">A redesigned console, delivered as a coded system.</h3>
-  </div>
-  <div class="glance">
-    <div class="feature-metric">
-      <span class="feature-metric-val">30</span>
-      <span class="feature-metric-lbl">Provider console screens<br>Redesigned in pair with another designer</span>
-    </div>
-    <div class="feature-metric">
-      <span class="feature-metric-val">3</span>
-      <span class="feature-metric-lbl">White label brands<br>One design system, one codebase</span>
-    </div>
-    <div class="feature-metric">
-      <span class="feature-metric-val">49</span>
-      <span class="feature-metric-lbl">Components<br>Documented and checked by CI</span>
-    </div>
-  </div>
+<section class="ag-out reveal"><h2 class="serif">A redesigned console, delivered as a coded system.</h2>
+<div class="ag-row"><p class="ag-label">Impact at a glance</p><div class="ag-num"><b class="serif" data-count="30">30</b><span>Provider console screens<small>Redesigned in pair with another designer</small></span></div></div>
+<div class="ag-row"><span></span><div class="ag-num"><b class="serif" data-count="3">3</b><span>White label brands<small>One design system, one codebase</small></span></div></div>
+<div class="ag-row"><span></span><div class="ag-num"><b class="serif" data-count="49">49</b><span>Components<small>Documented and checked by CI</small></span></div></div>
 </section>
-
 <!-- ═══ CONTEXT AND PLAN ═════════════════════════════════════ -->
 <section class="blk reveal">
   <div class="blk-head compact">
@@ -578,21 +615,16 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- ═══ KEY DECISIONS ════════════════════════════════════════ -->
-<section class="blk alt reveal" style="padding-bottom:0;border-bottom:none;">
+<section class="blk reveal" style="padding-bottom:0;border-bottom:none;">
   <div class="blk-head" style="margin-bottom:0;">
     <p class="blk-label">Key decisions</p>
     <h3 class="blk-title">Three for the provider, two for the system.</h3>
   </div>
 </section>
-
-<section class="cs-section">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Decision 01</p>
-    <h3 class="cs-heading">Navigation</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <div class="decision-list">
+<section class="ag-ch reveal"><p class="ag-label">Decision 01</p><h2 class="ag-line">Navigation</h2>
+<div class="ag-stage comp wide"><img class="full" src="./assets/nicoya-web/agency/compo-dupla-1.jpg" width="2400" height="2250" alt="Sidebar navigation, collapsed and expanded" loading="lazy"></div>
+<div class="ag-stage comp wide next"><img class="wd" src="./assets/nicoya-web/agency/compo-tripla-1.jpg" width="1600" height="2000" alt="Console home with chat and shortcuts" loading="lazy"></div>
+<div class="ih-dec"><span></span><div class="decision-list">
       <div class="decision-row">
         <span class="decision-key">Decision</span>
         <p class="decision-val"><strong>Make the console easier to navigate.</strong></p>
@@ -605,20 +637,10 @@ img { display: block; max-width: 100%; }
         <span class="decision-key">Result</span>
         <p class="decision-val">Providers complete tasks faster.</p>
       </div>
-    </div>
-  </div>
-  <div class="cs-img reveal reveal-d3">
-    <img src="./assets/nicoya-web/img-960x800.png" alt="Provider console screens">
-  </div>
-</section>
-
-<section class="cs-section no-img">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Decision 02</p>
-    <h3 class="cs-heading">Patient monitoring</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <div class="decision-list">
+    </div></div></section>
+<section class="ag-ch reveal"><p class="ag-label">Decision 02</p><h2 class="ag-line">Patient monitoring</h2>
+<div class="ag-stage comp wide"><img class="full" src="./assets/nicoya-web/agency/compo-dupla-2.jpg" width="2400" height="2250" alt="Patient overview with body view and markers" loading="lazy"></div>
+<div class="ih-dec"><span></span><div class="decision-list">
       <div class="decision-row">
         <span class="decision-key">Decision</span>
         <p class="decision-val"><strong>Improve the flow providers use to monitor patients.</strong> Patient Overview, Care Programs, Charts, Main Chat and Notification Center, with a clearer and more visual way to check patient information.</p>
@@ -631,22 +653,11 @@ img { display: block; max-width: 100%; }
         <span class="decision-key">Result</span>
         <p class="decision-val">A clearer and more visual way to consult patient information.</p>
       </div>
-    </div>
-  </div>
-  <div class="shot-grid reveal">
-    <img class="shot-tall" src="./assets/nicoya-web/patient-overview.webp" alt="Patient Overview with profile summary, daily timeline, markers, assessments and the last chart created" loading="lazy">
-    <img src="./assets/nicoya-web/body-view.webp" alt="Body view of a patient across health domains, with longevity score and status counts" loading="lazy">
-    <img src="./assets/nicoya-web/main-chat.webp" alt="Main Chat with a prompt box, result cards and quick actions" loading="lazy">
-  </div>
-</section>
-
-<section class="cs-section no-img">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Decision 03</p>
-    <h3 class="cs-heading">Administration</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <div class="decision-list">
+    </div></div></section>
+<section class="ag-ch reveal"><p class="ag-label">Decision 03</p><h2 class="ag-line">Administration</h2>
+<div class="ag-stage comp wide"><img class="sq" src="./assets/nicoya-web/agency/compo-tripla-2.jpg" width="1600" height="2000" alt="Default widgets and reference ranges settings" loading="lazy"></div>
+<div class="ag-stage comp wide next"><img class="sq" src="./assets/nicoya-web/agency/compo-tripla-3.jpg" width="1600" height="2000" alt="AI chat and patient tags settings" loading="lazy"></div>
+<div class="ih-dec"><span></span><div class="decision-list">
       <div class="decision-row">
         <span class="decision-key">Decision</span>
         <p class="decision-val"><strong>Rework the permission and setup flows for administrators.</strong> Designed in All Settings.</p>
@@ -655,24 +666,10 @@ img { display: block; max-width: 100%; }
         <span class="decision-key">Result</span>
         <p class="decision-val">A large improvement to the permission and setup flows.</p>
       </div>
-    </div>
-  </div>
-  <div class="shot-grid settings-grid reveal">
-    <img class="shot-wide" src="./assets/nicoya-web/settings-today-screen.png" alt="All Settings, Today Screen: default widgets, their order and what the patient sees" loading="lazy">
-    <img src="./assets/nicoya-web/settings-reference-ranges.png" alt="All Settings, Reference ranges: organization level overrides for markers" loading="lazy">
-    <img src="./assets/nicoya-web/settings-marker-groups.png" alt="All Settings, Marker groups: custom categories with per marker status" loading="lazy">
-    <img src="./assets/nicoya-web/settings-ai-chat.png" alt="All Settings, AI Chat: whether patients can chat with AI and which agents they can use" loading="lazy">
-    <img src="./assets/nicoya-web/settings-patient-tags.png" alt="All Settings, Patient tags: tags the team can create and show" loading="lazy">
-  </div>
-</section>
+    </div></div></section>
+<section class="ag-ch reveal"><p class="ag-label">Decision 04</p><h2 class="ag-line">Multi brand system</h2>
 
-<section class="cs-section no-img">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Decision 04</p>
-    <h3 class="cs-heading">Multi brand system</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <div class="decision-list">
+<div class="ih-dec"><span></span><div class="decision-list">
       <div class="decision-row">
         <span class="decision-key">Decision</span>
         <p class="decision-val"><strong>One cascade, three brands.</strong> Design tokens, layout, components, pages and responsive, each layer building on the previous one. Nicoya, Arii and HeadsUp, each in light and dark.</p>
@@ -689,17 +686,10 @@ img { display: block; max-width: 100%; }
         <span class="decision-key">Result</span>
         <p class="decision-val">Three brands from one codebase.</p>
       </div>
-    </div>
-  </div>
-</section>
+    </div></div></section>
+<section class="ag-ch reveal"><p class="ag-label">Decision 05</p><h2 class="ag-line">Living documentation</h2>
 
-<section class="cs-section no-img">
-  <div class="cs-left reveal">
-    <p class="cs-section-label">Decision 05</p>
-    <h3 class="cs-heading">Living documentation</h3>
-  </div>
-  <div class="cs-right reveal reveal-d2">
-    <div class="decision-list">
+<div class="ih-dec"><span></span><div class="decision-list">
       <div class="decision-row">
         <span class="decision-key">Decision</span>
         <p class="decision-val"><strong>Make documentation a gate, not a habit.</strong> A 12k line storybook of every component, and a sync script that checks it on every pull request.</p>
@@ -712,10 +702,9 @@ img { display: block; max-width: 100%; }
         <span class="decision-key">Result</span>
         <p class="decision-val">The build fails when a component and its documentation diverge, so the storybook stays current.</p>
       </div>
-    </div>
-  </div>
-</section>
+    </div></div></section>
 
+<section class="ag-break reveal"><picture><source media="(max-width: 900px)" srcset="./assets/nicoya-web/agency/capa-mobile.jpg" width="1080" height="1350"><img src="./assets/nicoya-web/agency/capa.jpg" width="2400" height="1500" alt="Nicoya console on a laptop in a dark studio" loading="lazy"></picture></section>
 <!-- ═══ IMPACT ═══════════════════════════════════════════════ -->
 <section class="blk reveal">
   <div class="blk-head compact">
@@ -748,7 +737,7 @@ img { display: block; max-width: 100%; }
 </section>
 
 <!-- ═══ LEARNINGS ════════════════════════════════════════════ -->
-<section class="blk alt reveal">
+<section class="blk reveal">
   <div class="blk-head compact">
     <p class="blk-label">Learnings</p>
     <h3 class="blk-title compact">Where I doubted myself, and what happened.</h3>
@@ -765,28 +754,12 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<!-- ═══ PERSONA CTA ═══════════════════════════════════════════ -->
-<section class="persona-cta reveal" data-for="studio" hidden>
-  <h3 class="persona-cta-heading">Have a product like this in mind?</h3>
-  <a class="persona-cta-link" href="mailto:lucasartdirector@gmail.com?subject=Project%20Brief">Send a brief →</a>
-</section>
-<section class="persona-cta reveal" data-for="hire" hidden>
-  <h3 class="persona-cta-heading">Want to talk about the role?</h3>
-  <a class="persona-cta-link" href="mailto:lucasartdirector@gmail.com?subject=Hello%20Lucas">Get in touch →</a>
-</section>
+<section class="ag-next reveal"><a class="prev" href="./nicoya.html"><span class="ag-label">Back</span><span class="serif">Nicoya</span></a><a href="./helios.html"><span class="ag-label">Up next</span><span class="serif">HELIOS</span></a></section>
 
-<!-- ═══ 11. NEXT ════════════════════════════════════════════════ -->
-<section id="next-project">
-  <p class="next-label">Next Case Study</p>
-  <a href="./helios.html" class="next-link reveal">
-    <span class="next-name">HELIOS Hockey</span>
-    <span class="next-arrow">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M11 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </span>
-  </a>
-</section>
+<section class="ag-cta reveal" data-for="studio" hidden><h2 class="serif">Have a product like this in mind?</h2><a href="mailto:lucasartdirector@gmail.com?subject=Project%20Brief" class="btn-nav ih-cta">Send a brief</a></section>
+<section class="ag-cta reveal" data-for="hire" hidden><h2 class="serif">Want to talk about the role?</h2><a href="mailto:lucasartdirector@gmail.com?subject=Hello%20Lucas" class="btn-nav ih-cta">Get in touch</a></section>
+</main>
 
-</div><!-- /case-wrap -->
 
 <!-- ═══ 12. FOOTER ═════════════════════════════════════════════ -->
 <footer id="footer">
@@ -832,5 +805,90 @@ requestAnimationFrame(() => requestAnimationFrame(() => {
 </script>
 
 <script src="./assets/persona.js?v=3"></script>
+<script>
+/* ─── FLUID SCROLL + SCROLL LINKED MOTION (agency case) ─── */
+(function(){
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var fine = matchMedia('(pointer: fine)').matches;
+  var cur = window.scrollY, target = cur, self = false, raf;
+  var max = function(){ return document.documentElement.scrollHeight - innerHeight; };
+  if (fine) {
+    document.documentElement.style.scrollBehavior = 'auto';
+    addEventListener('wheel', function(e){
+      if (e.ctrlKey) return;
+      e.preventDefault();
+      var dy = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaY;
+      target = Math.max(0, Math.min(max(), target + dy * 0.8));
+    }, { passive: false });
+    addEventListener('scroll', function(){ if (Math.abs(window.scrollY - cur) > 3) { cur = target = window.scrollY; } }, { passive: true });
+  }
+  var cover = document.querySelector('.ag-cover img');
+  var h1 = document.querySelector('.ag-hero h1');
+  var stages = [].slice.call(document.querySelectorAll('.ag-stage'));
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  function frame(){
+    if (fine) {
+      var d = target - cur;
+      target = clamp(target, 0, max());
+      if (Math.abs(d) > .5) { cur += d * 0.05; window.scrollTo(0, cur); }
+      else if (d !== 0) { cur = target; window.scrollTo(0, cur); }
+    }
+    var y = window.scrollY, vh = innerHeight;
+    if (h1) h1.style.transform = 'translate3d(0,' + (y * 0.12) + 'px,0)';
+    if (cover) {
+      var cr = cover.parentNode.getBoundingClientRect();
+      var cp = clamp((vh - cr.top) / (vh + cr.height), 0, 1);
+      cover.style.transform = 'scale(' + (1.12 - cp * 0.12) + ')';
+    }
+    stages.forEach(function(st){
+      var r = st.getBoundingClientRect();
+      var enter = clamp((vh - r.top) / (vh * 0.7), 0, 1);
+      var center = (r.top + r.height / 2 - vh / 2) / vh;
+      st.style.transform = 'scale(' + (0.92 + enter * 0.08) + ')';
+      if (innerWidth > 900) { st.querySelectorAll('.ph').forEach(function(im, i){
+        im.style.transform = 'translate3d(0,' + (center * (40 + (i % 2) * 36)) + 'px,0)';
+      }); }
+    });
+    raf = requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+
+<script>
+/* ─── COUNT UP ─── */
+(function(){
+  var els = [].slice.call(document.querySelectorAll('[data-count]'));
+  if (!els.length) return;
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fmt(el, v){
+    var dec = +(el.getAttribute('data-dec') || 0);
+    el.textContent = (el.getAttribute('data-prefix') || '') + v.toFixed(dec) + (el.getAttribute('data-suffix') || '');
+  }
+  els.forEach(function(el){
+    var end = +el.getAttribute('data-count');
+    fmt(el, end);
+    el.style.display = 'inline-block';
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';
+    if (reduce) return;
+    fmt(el, 0);
+  });
+  if (reduce) return;
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      var el = e.target, end = +el.getAttribute('data-count'), t0 = performance.now(), dur = 1900;
+      (function tick(now){
+        var t = Math.min(1, (now - t0) / dur);
+        var k = 1 - Math.pow(1 - t, 4);
+        fmt(el, end * k);
+        if (t < 1) requestAnimationFrame(tick); else fmt(el, end);
+      })(t0);
+    });
+  }, { threshold: 0.6 });
+  els.forEach(function(el){ io.observe(el); });
+})();
+</script>
 </body>
 </html>
