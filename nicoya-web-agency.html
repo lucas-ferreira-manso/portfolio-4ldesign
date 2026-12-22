@@ -881,6 +881,24 @@ img { display: block; max-width: 100%; }
 .ag .ag-next{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;text-align:left}
 .ag .ag-next a:last-child{margin-left:auto;text-align:right}
 .ag .ag-next a .serif{font-size:clamp(32px,6vw,88px);line-height:1.05}
+.ag .ag-cta{padding:140px 0 100px}
+.ag .ag-cta .btn-nav{display:inline-flex !important;align-items:center}
+.ag .ag-cta h2{font-size:clamp(34px,4vw,56px);line-height:1.1;margin-bottom:28px;text-wrap:balance}
+.ag .ag-cta .btn-nav::after{content:"→";display:inline-block;margin-left:10px;transition:transform .25s}
+.ag .ag-cta .btn-nav:hover::after{transform:translateX(4px)}
+.ih-pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--border-d);padding:40px 0 100px}
+.ih-pager a{display:flex;align-items:center;gap:20px;padding:14px;border:1px solid var(--border-d);border-radius:18px;transition:border-color .25s,background .25s}
+.ih-pager a:hover,.ih-pager a:focus-visible{border-color:var(--accent);background:rgba(255,255,255,.03)}
+.ih-pager a.next{flex-direction:row-reverse;text-align:right}
+.ih-thumb{flex:0 0 160px;aspect-ratio:16/10;border-radius:10px;overflow:hidden}
+.ih-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out-expo)}
+.ih-pager a:hover img{transform:scale(1.07)}
+.ih-txt{display:flex;flex-direction:column;gap:6px}
+.ih-txt .ag-label i{display:inline-block;font-style:normal;transition:transform .25s}
+.ih-pager a.prev:hover i{transform:translateX(-4px)}
+.ih-pager a.next:hover i{transform:translateX(4px)}
+.ag .ih-txt .serif{font-size:clamp(22px,2.2vw,30px);line-height:1.15}
+@media(max-width:900px){.ag .ag-cta{padding:100px 0 72px}.ih-pager{grid-template-columns:1fr;gap:12px;padding-bottom:72px}.ih-thumb{flex-basis:112px}}
 </style>
 </head>
 <body>
@@ -944,9 +962,11 @@ img { display: block; max-width: 100%; }
 <!-- hidden until the real testimonial arrives -->
 <section class="ag-quote reveal" hidden><p class="ag-label">What they said</p><div class="ag-qbox"><em>Placeholder, add a real quote</em><q class="serif">Short quote from the client or the CEO about the results and about working together.</q><cite>Name, role, company</cite></div></section>
 
-<section class="ag-next reveal"><a class="prev" href="./nicoya-agency.html"><span class="ag-label">Back</span><span class="serif">Nicoya</span></a><a href="./helios-agency.html"><span class="ag-label">Up next</span><span class="serif">HELIOS</span></a></section>
+<section class="ag-cta reveal"><h2 class="serif">How can we help?</h2><a href="./#contact" class="btn-nav">Book a call</a></section>
 
-<section class="ag-cta reveal"><h2 class="serif">How can<br>we help?</h2><a href="./#contact" class="btn-nav">Book a call</a></section>
+<nav class="ih-pager reveal" aria-label="Other case studies"><a class="prev" href="./nicoya-agency.html"><span class="ih-thumb"><img src="./assets/nicoya/agency/capa.jpg" alt="" loading="lazy"></span><span class="ih-txt"><span class="ag-label"><i aria-hidden="true">←</i> Back</span><span class="serif">Nicoya</span></span></a><a class="next" href="./helios-agency.html"><span class="ih-thumb"><img src="./assets/helios/agency/capa.jpg" alt="" loading="lazy"></span><span class="ih-txt"><span class="ag-label">Up next <i aria-hidden="true">→</i></span><span class="serif">HELIOS</span></span></a></nav>
+
+
 </main>
 
 <!-- ═══ 12. FOOTER ═══════════════════════════════════════════ -->

@@ -455,6 +455,24 @@ img { display: block; max-width: 100%; }
 .ag .ag-ch.ih-tight{padding-top:0}
 .ag .ag-cta h2{font-size:clamp(48px,7vw,104px)}
 @media(max-width:900px){.ih-dec{grid-template-columns:1fr;gap:0}.ag-stage.gif{padding:20px}}
+.ag .ag-cta{padding:140px 0 100px}
+.ag .ag-cta .btn-nav{display:inline-flex !important;align-items:center}
+.ag .ag-cta h2{font-size:clamp(34px,4vw,56px);line-height:1.1;margin-bottom:28px;text-wrap:balance}
+.ag .ag-cta .btn-nav::after{content:"→";display:inline-block;margin-left:10px;transition:transform .25s}
+.ag .ag-cta .btn-nav:hover::after{transform:translateX(4px)}
+.ih-pager{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-top:1px solid var(--border-d);padding:40px 0 100px}
+.ih-pager a{display:flex;align-items:center;gap:20px;padding:14px;border:1px solid var(--border-d);border-radius:18px;transition:border-color .25s,background .25s}
+.ih-pager a:hover,.ih-pager a:focus-visible{border-color:var(--accent);background:rgba(255,255,255,.03)}
+.ih-pager a.next{flex-direction:row-reverse;text-align:right}
+.ih-thumb{flex:0 0 160px;aspect-ratio:16/10;border-radius:10px;overflow:hidden}
+.ih-thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out-expo)}
+.ih-pager a:hover img{transform:scale(1.07)}
+.ih-txt{display:flex;flex-direction:column;gap:6px}
+.ih-txt .ag-label i{display:inline-block;font-style:normal;transition:transform .25s}
+.ih-pager a.prev:hover i{transform:translateX(-4px)}
+.ih-pager a.next:hover i{transform:translateX(4px)}
+.ag .ih-txt .serif{font-size:clamp(22px,2.2vw,30px);line-height:1.15}
+@media(max-width:900px){.ag .ag-cta{padding:100px 0 72px}.ih-pager{grid-template-columns:1fr;gap:12px;padding-bottom:72px}.ih-thumb{flex-basis:112px}}
 </style>
 </head>
 <body>
@@ -675,10 +693,12 @@ img { display: block; max-width: 100%; }
   </div>
 </section>
 
-<section class="ag-next reveal"><a class="prev" href="./pliability.html"><span class="ag-label">Back</span><span class="serif">Pliability</span></a><a href="./nicoya.html"><span class="ag-label">Up next</span><span class="serif">Nicoya</span></a></section>
-
 <section class="ag-cta reveal" data-for="studio" hidden><h2 class="serif">Have a product like this in mind?</h2><a href="mailto:lucasartdirector@gmail.com?subject=Project%20Brief" class="btn-nav ih-cta">Send a brief</a></section>
 <section class="ag-cta reveal" data-for="hire" hidden><h2 class="serif">Want to talk about the role?</h2><a href="mailto:lucasartdirector@gmail.com?subject=Hello%20Lucas" class="btn-nav ih-cta">Get in touch</a></section>
+
+<nav class="ih-pager reveal" aria-label="Other case studies"><a class="prev" href="./pliability.html"><span class="ih-thumb"><img src="./assets/pliability/agency/capa.jpg" alt="" loading="lazy"></span><span class="ih-txt"><span class="ag-label"><i aria-hidden="true">←</i> Back</span><span class="serif">Pliability</span></span></a><a class="next" href="./nicoya.html"><span class="ih-thumb"><img src="./assets/nicoya/agency/capa.jpg" alt="" loading="lazy"></span><span class="ih-txt"><span class="ag-label">Up next <i aria-hidden="true">→</i></span><span class="serif">Nicoya</span></span></a></nav>
+
+
 </main>
 
 
